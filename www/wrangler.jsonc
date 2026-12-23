@@ -1,0 +1,10 @@
+// www.antctl.com: sends every address on to antctl.com. Publish with `npx wrangler deploy -c www/wrangler.jsonc`.
+{
+  "name": "antctl-www",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "www.antctl.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false
+}

@@ -1,10 +1,12 @@
 # antctl.com
 
 The website of [antctl](https://github.com/antctl/antctl). Static files in `public/`, no build step; Cloudflare serves them
-(`wrangler.jsonc`, `public/_headers`). `npx wrangler deploy` publishes.
+(`wrangler.jsonc`, `public/_headers`). `npx wrangler deploy` publishes; `www/` only sends
+www.antctl.com to antctl.com.
 
 - `public/stories.js`: the scenes the page plays: which recording, from which second to which, how fast, and the words.
-- `public/data/`: the recordings, as what changed on screen. Made from `tools/casts/` by `tools/frames.mjs`.
+- `public/data/`: the recordings, as what changed on screen. Made by `tools/frames.mjs` from
+  raw recordings, which stay out of this repo.
 - `public/term.js`, `player.js`: draw a recording as text, and play a scene.
 - `pictures/`: the GIFs, videos and stills made from the same scenes, for the README and posts.
 

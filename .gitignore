@@ -2,3 +2,6 @@
 node_modules/
 AGENTS.md
 CLAUDE.md
+*.stackdump
+# Raw recordings: everything that was on screen, also what the page leaves out.
+tools/casts/
