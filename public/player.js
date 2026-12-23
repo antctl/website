@@ -94,7 +94,6 @@
       toggle.textContent = playing ? 'Pause' : 'Play';
     };
     function play() {
-      root.querySelector('.begin')?.remove();
       if (!playing) {
         playing = true;
         last = performance.now();
@@ -112,32 +111,13 @@
       if (playing) pause();
       else play();
     };
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    seek(calm || !auto ? (rest ?? 0) : 0);
+    seek(auto ? 0 : (rest ?? 0));
     label();
-    const watch = () => {
-      // Plays only while it can be seen.
+    if (auto) {
+      // Plays only while it can be seen, also with animations off in the system: it is text, and Pause is next to it.
+      // The ants and the sliding windows do keep still then.
       const seen = new IntersectionObserver(([e]) => (e.isIntersecting && !held ? play() : pause()), { threshold: 0.25 });
       seen.observe(root);
-    };
-    if (auto && !calm) watch();
-    if (auto && calm) {
-      // The visitor's system asks for less motion: nothing moves until they press Play, then all of the page does.
-      const begin = el('button', 'begin');
-      begin.type = 'button';
-      begin.append(el('span', '', 'Play the recording'));
-      begin.onclick = () => {
-        document.documentElement.dataset.motion = 'on';
-        dispatchEvent(new Event('antmotion'));
-        toggle.focus({ preventScroll: true });
-      };
-      windows.append(begin);
-      addEventListener('antmotion', () => {
-        begin.remove();
-        held = false;
-        seek(0);
-        watch();
-      }, { once: true });
     }
     return { seek, length, play, pause };
   }

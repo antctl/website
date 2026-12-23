@@ -46,7 +46,7 @@
   // Tunnels between the chambers, with ants in them.
   const nest = $('#tunnels');
   const svg = $('svg', nest);
-  let calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let wide = 0;
   const dig = () => {
     const box = nest.getBoundingClientRect();
@@ -75,11 +75,6 @@
       ${calm ? '' : [0, 1, 2, 3, 4, 5].map((n) => `<g color="#0a1a13"><use href="#ant" width="42" height="28" x="-21" y="-8"/><animateMotion dur="26s" begin="${-n * 4.4}s" repeatCount="indefinite" rotate="auto" path="${d}"/></g>`).join('')}`;
   };
   dig();
-  addEventListener('antmotion', () => {
-    calm = false;
-    wide = 0;
-    dig();
-  });
   const digger = new ResizeObserver(dig);
   digger.observe(nest);
   document.fonts?.ready.then(() => {
