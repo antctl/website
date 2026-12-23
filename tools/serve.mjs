@@ -1,0 +1,3 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const T = { html: 'text/html', css: 'text/css', js: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', gif: 'image/gif', mp4: 'video/mp4', woff2: 'font/woff2' };
+export const serve = (root, port = 0) => new Promise((r) => { const s = http.createServer((q, a) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep)) f += 'index.html'; fs.readFile(f, (e, b) => { if (e) { a.writeHead(404); a.end(); } else { a.writeHead(200, { 'content-type': T[f.split('.').pop()] ?? 'text/plain' }); a.end(b); } }); }).listen(port, '127.0.0.1', () => r({ url: `http://127.0.0.1:${s.address().port}/`, close: () => s.close() })); });

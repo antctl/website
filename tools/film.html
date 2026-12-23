@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>film</title><link rel="stylesheet" href="../public/site.css">
+<style>
+body { background: var(--leaf); color: var(--ink); width: 1000px; padding: 20px 22px 22px; }
+.win, .steps button { transition: none; }
+.stage { display: flex; flex-direction: column; }
+.foot { order: -2; margin: 0 0 12px; min-height: 0; } .toggle, .line { display: none; }
+.say { font: 400 29px/1.2 Dela; color: var(--ink); }
+.steps { order: -1; margin-bottom: 14px; } .steps button { font-size: 17px; }
+.win.you { width: 100%; bottom: 0; } .win { box-shadow: none; }
+.stage[data-who=ui] .you { display: none; } .windows { overflow: hidden; border-radius: 12px; }
+.win.you, .win.ui { height: 100%; }
+/* stills */
+body.still { width: 1440px; padding: 0; background: var(--night); } .still .steps, .still .foot { display: none; } .still .win { border-radius: 0; }
+body.card { width: 1200px; height: 630px; padding: 0; position: relative; overflow: hidden; }
+.card h1 { font-size: 66px; position: absolute; left: 60px; top: 122px; width: 700px; }
+.card .b { position: absolute; left: 60px; top: 46px; font: 400 34px/1 Dela; display: flex; gap: 14px; align-items: center; } .card .b img { width: 52px; }
+.card #s { position: absolute; left: 60px; top: 362px; width: 1080px; } .card .steps, .card .foot { display: none; }
+.card .h { position: absolute; right: -60px; top: -50px; width: 520px; opacity: .3; filter: brightness(.45); }
+</style><body><div id="x"></div><div id="s"></div>
+<script src="../public/term.js"></script><script src="../public/stories.js"></script><script src="../public/player.js"></script>
+<script>
+const q = new URLSearchParams(location.search), kind = q.get('kind') ?? 'film', name = q.get('story') ?? 'flow';
+if (kind !== 'film') document.body.classList.add(kind);
+if (kind === 'card') x.innerHTML = '<img class="h" src="../public/assets/icon.svg"><div class="b"><img src="../public/assets/logo.png">antctl</div><h1>Run your coding agents as one team</h1>';
+const wide = kind === 'still';
+const crop = { ui: { rows: [0, wide ? 22 : 20], ...(wide ? {} : { cols: 82 }) }, you: { rows: name === 'flow' ? [9, 30] : [6, 30] } };
+if (name === 'three') STORIES.three.forEach((s) => { if (s.rows) s.rows = s.rows[0] ? [6, 30] : [0, 24]; });
+window.ready = AntStage(s, STORIES[name], { crop, base: '../public/', auto: false, titles: { you: name === 'flow' ? 'Claude Code' : 'PowerShell', ui: 'antctl' } }).then((a) => { window.stage = a; return document.fonts.ready.then(() => a.length); });
+</script></body></html>

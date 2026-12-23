@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://antctl.com/sitemap.xml

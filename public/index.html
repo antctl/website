@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>antctl: run your coding agents as one team</title>
+<meta name="claude:search" content="The website of antctl, a command-line tool that runs Claude Code, Codex, Antigravity and OpenCode agents as one team. Visitors watch real terminal recordings replayed as text, see the steps of one request as chambers of an ant nest, and copy the install command. Green, soil brown and sand colours, with walking ants. A product landing page or homepage.">
+<meta name="description" content="Claude Code, Codex, Antigravity and OpenCode, working together on the subscriptions you already pay for. Ask in plain words and watch every agent work. Free and open source.">
+<link rel="canonical" href="https://antctl.com/">
+<meta property="og:title" content="antctl: run your coding agents as one team">
+<meta property="og:description" content="Claude Code, Codex, Antigravity and OpenCode, working together on the subscriptions you already pay for.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:url" content="https://antctl.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol>
+  <symbol id="ant" viewBox="0 0 92 60">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <g class="legs" style="transform-origin:46px 34px"><path d="M42 36 32 46 28 57M47 37 47 47 43 57M52 36 60 45 63 57"/></g>
+      <path d="M72 23C76 15 80 12 87 12M74 25C80 19 85 19 90 21"/>
+    </g>
+    <g fill="currentColor"><ellipse cx="21" cy="29" rx="18" ry="11.5" transform="rotate(-10 21 29)"/><ellipse cx="47" cy="32" rx="10" ry="7"/><ellipse cx="67" cy="28" rx="10.5" ry="8.5"/></g>
+    <ellipse cx="17" cy="24" rx="8" ry="3" fill="#fff" opacity=".16" transform="rotate(-14 17 24)"/>
+  </symbol>
+</svg>
+
+<header class="sky">
+  <svg class="bighead" viewBox="0 0 430 392" aria-hidden="true"><use href="#head" width="430" height="392"/></svg>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top" aria-label="antctl"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/antctl/antctl/blob/main/docs/getting-started.md">Docs</a>
+      <a href="https://www.npmjs.com/package/antctl">npm</a>
+      <a href="https://github.com/antctl/antctl">GitHub</a>
+    </nav>
+    <div class="top" id="top">
+      <h1>Run your coding agents as one team</h1>
+      <div>
+        <p class="lead">Claude Code, Codex, Antigravity and OpenCode, working together on the subscriptions you already pay for. Ask in plain words, and watch every agent work.</p>
+        <div class="install"><code>npm i -g antctl</code><button class="copy" type="button">Copy</button></div>
+        <p class="fine">Free and open source. Needs Node 24 or newer.</p>
+      </div>
+    </div>
+  </div>
+  <svg class="horizon" viewBox="0 0 1600 240" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#0f8f5e" d="M0 92C180 40 330 44 520 78S900 120 1120 66s360-34 480 10v164H0Z"/>
+    <path fill="#0c7a50" d="M0 128c150-30 300-20 470 6s330 18 520-14 420-28 610 12v108H0Z"/>
+    <path fill="#2c1a10" d="M0 170c120-16 230-12 340-4 70 4 100-44 160-44s92 46 160 48c260 8 520-20 940 2v68H0Z"/>
+  </svg>
+</header>
+
+<main>
+<section class="ground">
+  <div class="wrap on-ground">
+    <div id="flow" aria-label="A recorded run: a request becomes a plan, a build, a test, a review and a question for you"></div>
+    <p class="note">A real run of antctl 0.3.0 on a small sample project, replayed as text. Waiting is sped up and the windows are cropped; the words are exactly what was on screen. The flow was saved before the recording started.</p>
+    <noscript><img src="assets/ui.png" alt="The antctl UI: a flow of five steps, four done and one waiting for you"></noscript>
+  </div>
+</section>
+
+<section class="nest" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>One request, five steps, three vendors</h2>
+      <p class="lead">This is the run above. Each step went to the agent chosen for it, and passed its result to the next. You were needed twice: to ask, and to decide.</p>
+    </div>
+    <div class="tunnels" id="tunnels">
+      <svg aria-hidden="true"></svg>
+      <article class="room"><h3>Plan</h3><b>Claude Sonnet, 8 seconds</b><p>Reads the project and says which files to touch. It can’t change anything.</p></article>
+      <article class="room"><h3>Build</h3><b>GPT-6 Luna, 24 seconds</b><p>Gets the plan, writes the code and its tests.</p></article>
+      <article class="room"><h3>Test</h3><b>npm test, 2 seconds</b><p>A plain command. A failure goes back to Build.</p></article>
+      <article class="room"><h3>Review</h3><b>Gemini 4 Hydrogen, 14 seconds</b><p>Checks the changes against the plan. A fail goes back to Build too.</p></article>
+      <article class="room"><h3>You decide</h3><b>“Keep it?”</b><p>The question comes to the session you asked in.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="three">
+  <div class="wrap">
+    <div class="head">
+      <h2>Or send three agents at once</h2>
+      <p>Give an agent a name, a model and its rules once. After that, a job is one line, and the terminal is yours again.</p>
+    </div>
+    <div id="three" aria-label="A recorded run: three jobs given to three agents that work at the same time"></div>
+    <p class="note">Also a real run. The reviewer is on Claude, the tester on GPT and the writer on Gemini.</p>
+  </div>
+</section>
+
+<section class="get">
+  <div class="wrap">
+    <h2>What antctl does for you</h2>
+    <div class="list">
+      <div><h3>Makes agents from a request</h3><p>Ask your session for a reviewer, a tester or a nightly check. It creates them with antctl, and you can change them later.</p></div>
+      <div><h3>Lets one vendor check another</h3><p>A flow says who does each step and where to go when a check fails.</p></div>
+      <div><h3>Shows everything in one tree</h3><p>Who started what, what is running, what it said. Pick an agent to see its live terminal.</p></div>
+      <div><h3>Keeps working when you leave</h3><p>Runs belong to a background helper. Close the terminal or the UI and the work goes on.</p></div>
+      <div><h3>Brings questions to you</h3><p>An agent that needs a decision asks in the session its work came from.</p></div>
+      <div><h3>Stays inside your limits</h3><p>Pause a model, limit an agent, or run <code>antctl lane cap all cheap</code> to use only cheap models. Nothing is limited until you say so.</p></div>
+      <div><h3>Remembers what happened</h3><p>Every run, answer and change is in a ledger on your machine. Compare or undo a file’s changes with <code>antctl history</code>.</p></div>
+      <div><h3>Leaves your project clean</h3><p>antctl keeps its own files in <code>~/.antctl</code>, not in your repo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="wrap grid">
+    <div>
+      <h2>Start in three commands</h2>
+      <p class="lead">You need Node 24 or newer, and at least one of Claude Code, Codex, Antigravity CLI or OpenCode, installed and logged in.</p>
+      <p class="lead">Windows is the main platform. Linux works. macOS has support in the code but isn’t tested yet; reports are welcome.</p>
+    </div>
+    <ol>
+      <li><p>Install it</p><div class="install"><code>npm i -g antctl</code><button class="copy" type="button">Copy</button></div></li>
+      <li><p>See which agent tools and models are ready</p><div class="install"><code>antctl doctor</code><button class="copy" type="button">Copy</button></div></li>
+      <li><p>Open the UI in a window of its own, then ask your agent session for something</p><div class="install"><code>antctl</code><button class="copy" type="button">Copy</button></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap grid">
+    <h2>Questions</h2>
+    <div>
+      <details open><summary>Do I need API keys?</summary><p>No. antctl starts the agent tools you have installed and logged in to, so the work runs on the plans you already have.</p></details>
+      <details><summary>Where does my code go?</summary><p>antctl itself sends it nowhere, and its records stay on your machine. Each agent tool talks to its own vendor, as it does when you use it yourself. Once a day the background helper asks npm whether there is a newer antctl; you can turn that off.</p></details>
+      <details><summary>Will it save me money?</summary><p>It depends on the work. Simple jobs can go to cheap models, and unused plans can take some of the load. A flow with several agents can also use more tokens than one prompt: what you get for that is a plan, a test and a second opinion.</p></details>
+      <details><summary>What can the agents do on my machine?</summary><p>An agent can do what you can, unless you give it less. A flow’s step or a job can be limited to no tools, reading, editing or running commands.</p></details>
+      <details><summary>Is it ready?</summary><p>It is an early release, so expect rough edges. <a href="https://github.com/antctl/antctl/issues">Tell us what breaks.</a></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="antctl, back to the top"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a>
+    <a href="https://github.com/antctl/antctl">GitHub</a>
+    <a href="https://www.npmjs.com/package/antctl">npm</a>
+    <a href="https://github.com/antctl/antctl/blob/main/docs/commands.md">Commands</a>
+    <a href="https://github.com/antctl/antctl/blob/main/SECURITY.md">Security</a>
+    <a href="https://github.com/antctl/antctl/blob/main/LICENSE">Apache-2.0</a>
+    <p class="small">This site sets no cookies and has no tracking. antctl is an independent project. Claude Code, Codex, Antigravity, OpenCode and the models named here belong to their owners, who have no part in it.</p>
+  </div>
+</footer>
+
+<script src="term.js"></script>
+<script src="stories.js"></script>
+<script src="player.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

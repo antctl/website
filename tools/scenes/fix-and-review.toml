@@ -1,0 +1,40 @@
+name = "fix-and-review"
+
+[[step]]
+id = "plan"
+who = "claude-code/sonnet"
+does = "Plan the change in at most five short lines: the files to touch and how to tell it works. Change nothing."
+gets = ["input"]
+gives = ["plan"]
+tools = "read"
+
+[[step]]
+id = "build"
+who = "codex/gpt-6-luna"
+does = "Build the change as planned, with tests. If a review is given, fix what it names first."
+gets = ["plan", "review"]
+gives = ["work"]
+tools = "edit"
+
+[[step]]
+id = "test"
+cmd = "npm test"
+next = { pass = "review", fail = "build" }
+loop = { max = 2 }
+
+[[step]]
+id = "review"
+who = "antigravity/gemini-4-hydrogen"
+does = "Review the changes against the plan. Answer pass when they do what the plan says; otherwise answer fail and name what to fix."
+gets = ["plan", "changes"]
+gives = ["review"]
+tools = "read"
+answers = ["pass", "fail"]
+next = { pass = "ship", fail = "build" }
+loop = { max = 2 }
+
+[[step]]
+id = "ship"
+who = "you"
+does = "The change is built, tested and reviewed. Keep it?"
+answers = ["yes", "no"]
