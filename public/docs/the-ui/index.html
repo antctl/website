@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The antctl UI: every coding agent in one tree</title>
+<meta name="description" content="How to read the antctl terminal UI: sessions, agents, tasks and flow runs in one tree, what each icon means, and all the keys.">
+<link rel="canonical" href="https://antctl.com/docs/the-ui/">
+<link rel="alternate" type="text/markdown" href="/docs/the-ui.md">
+<meta property="og:title" content="The antctl UI: every coding agent in one tree">
+<meta property="og:description" content="How to read the antctl terminal UI: sessions, agents, tasks and flow runs in one tree, what each icon means, and all the keys.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/the-ui/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The antctl UI: every coding agent in one tree","description":"How to read the antctl terminal UI: sessions, agents, tasks and flow runs in one tree, what each icon means, and all the keys.","url":"https://antctl.com/docs/the-ui/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"The UI","item":"https://antctl.com/docs/the-ui/"}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/" aria-current="page">The UI</a><ul><li><a href="#what-it-shows">What it shows</a></li><li><a href="#keys">Keys</a></li><li><a href="#setup">Setup</a></li><li><a href="#answering">Answering</a></li><li><a href="#sessions">Sessions</a></li></ul></li></ul></nav>
+<main id="text">
+<h1>The UI</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#what-it-shows">What it shows</a></li><li><a href="#keys">Keys</a></li><li><a href="#setup">Setup</a></li><li><a href="#answering">Answering</a></li><li><a href="#sessions">Sessions</a></li></ul></details>
+<div class="code"><pre tabindex="0"><code>antctl</code></pre><button class="copy" type="button">Copy</button></div>
+<p>The antctl UI shows, in a terminal, what all your coding agents are doing: Claude Code, Codex, Antigravity CLI and OpenCode, in one tree. <code>antctl</code> with no command opens it. <code>antctl ui [folder]</code> opens it for another folder. The UI works in any terminal. Open it in a terminal window of its own, such as a second PowerShell window, next to your agent session.</p>
+<p>The UI is for watching. It starts nothing. Closing it stops nothing, and opening it again shows everything as it is. The window must be at least 60 columns wide and 12 rows high.</p>
+<h2 id="what-it-shows"><a href="#what-it-shows">What it shows</a></h2>
+<p>The UI shows the work of one folder&#39;s project: the tree of agents, tasks and flow runs on the left, and the one you select on the right.</p>
+<p><strong>The header</strong> shows the folder, how many agent sessions are open, how many agents are working (and how many are queued), how many things wait for you, the tokens used, and the clock. It warns when the background helper is not running. The <code>[ Setup ]</code> button at its right end opens <a href="#setup">Setup</a>. In a narrow window the header shortens or leaves out the less needed words; the button, what waits for you and the warning stay.</p>
+<p><strong>The tree</strong> starts with sessions: the agent sessions you work in. Work hangs under the session that started it. Work started from a terminal with no session shows under <code>started without a session</code>.</p>
+<p>Under each session the work is in groups, in this order:</p>
+<ul>
+<li><code>waits for you</code>: a live agent is waiting for an answer from you.</li>
+<li><code>working now</code>: what runs or is queued.</li>
+<li><code>done</code>: everything that ended, failed and stopped included. Work that waits for your accept, retry or drop is marked <code>to decide</code>.</li>
+</ul>
+<p>Flow runs show their steps, one row per step.</p>
+<p>Each row has two lines. The first starts with a state icon:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>●</code></td>
+<td>working</td>
+</tr>
+<tr>
+<td><code>○</code></td>
+<td>queued</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>waits for you</td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>held</td>
+</tr>
+<tr>
+<td><code>✓</code></td>
+<td>done</td>
+</tr>
+<tr>
+<td><code>×</code></td>
+<td>failed</td>
+</tr>
+<tr>
+<td><code>■</code></td>
+<td>stopped</td>
+</tr>
+</tbody></table>
+</div><p>At the end of an ended row&#39;s first line you see how it ended, for instance <code>→ done</code> or <code>→ failed</code>.</p>
+<p>The second line is dim: the time span, why it failed if it did, what started it, and more.</p>
+<p><strong>The right side</strong> shows the selected agent, step or run. An agent reads like a chat, while it works and after: what it says in full, and the tools it used between two messages as one line with their count:</p>
+<div class="code"><pre tabindex="0"><code>The tests need a small change first.
+▸ 25 tool uses · 1 failed
+Now the login page.
+▸ 8 tool uses</code></pre></div>
+<p>Click a count to see each use and what came back, or press <code>t</code> to open or close them all. While the agent works, the view follows the newest line. Scroll up and it stays where you are; scroll to the end to follow again.</p>
+<p>A command step shows its command and what it prints while it runs. Press <code>enter</code> to see the right side full size.</p>
+<h2 id="keys"><a href="#keys">Keys</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>Pick a row.</td>
+</tr>
+<tr>
+<td><code>←</code> <code>→</code></td>
+<td>Fold or open a branch.</td>
+</tr>
+<tr>
+<td><code>enter</code></td>
+<td>Show the right side full size. <code>esc</code> goes back.</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>Open or close every count of tool uses.</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>Stop the agent, or the flow run, and everything under it. It asks first.</td>
+</tr>
+<tr>
+<td><code>pgup</code> <code>pgdn</code></td>
+<td>Page the tree. In the full-size view, scroll it.</td>
+</tr>
+<tr>
+<td><code>[</code> <code>]</code></td>
+<td>Scroll the right side. The mouse wheel works there too.</td>
+</tr>
+<tr>
+<td><code>home</code> <code>end</code></td>
+<td>The first and the last row (<code>g</code> and <code>G</code> do the same).</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>Hide the row and everything under it. Only the view changes.</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>Show or hide the hidden items.</td>
+</tr>
+<tr>
+<td><code>tab</code></td>
+<td>Open Setup, and go back. A click on <code>[ Setup ]</code> opens it too.</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Show the icons and keys.</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>Close the UI. The work goes on.</td>
+</tr>
+</tbody></table>
+</div><p>In a narrow window the key bar at the bottom leaves some keys out; <code>?</code> lists them all. A click on a key in the bar does the same as pressing it, on Setup too.</p>
+<p>A click selects a row. A click on an arrow or a group row folds it. Older sessions show 10 at a time under a row <code>show 10 more</code>.</p>
+<h2 id="setup"><a href="#setup">Setup</a></h2>
+<p>Setup is a second screen, for looking at what you have set up. Open it with <code>tab</code> or the <code>[ Setup ]</code> button. The list is on the left, and what you pick shows on the right:</p>
+<ul>
+<li><strong>Runs by itself:</strong> jobs that start on a schedule or on an event, the next one first. The group shows only when there is one.</li>
+<li><strong>Agents:</strong> the model and the ones it falls back to, each with how much of its plan is used, where it works, its limits, how often it was used, its rules, what it can do, and the flows that use it.</li>
+<li><strong>Flows:</strong> every step in order, who does it, and where it can go back or end. Click a step to see what it is told, what it gets and gives, and what happens when it takes too long.</li>
+<li><strong>Jobs:</strong> how a job starts, its model, where it works and who it reports to.</li>
+<li><strong>Models and plans:</strong> how much of each plan is used, and who uses which model.</li>
+</ul>
+<p>Agents and jobs that work only in other projects are behind <code>▸ N more in other projects</code> at the end of their group.</p>
+<p>An agent takes a fallback when its own model can&#39;t be used, for example because its plan is used up. <code>picked by antctl</code> means the agent names no fallback, so antctl takes another model of the same vendor. On the work screen, the first line of such an agent says which model it runs on and why.</p>
+<p>Setup only reads. To change something, tell your session.</p>
+<p>A line that starts with <code>▸</code> has more behind it: press <code>enter</code> or click it to open it. An underlined name takes you to that agent, flow or job; <code>←</code> and <code>→</code> go between the names on one line. <code>[ ← Work ]</code> or <code>tab</code> takes you back to the work, which is as you left it; <code>esc</code> goes back one step at a time. <code>!</code> marks something that can&#39;t run; the right side says why.</p>
+<p>In a narrow window one side shows at a time: pick a row to see it, and <code>[ ← List ]</code> goes back to the list.</p>
+<h2 id="answering"><a href="#answering">Answering</a></h2>
+<p>The UI does not take answers. A question shows as <code>waits for you</code> with the session to answer in. Answer there, or with <code>antctl answer &lt;id&gt; &quot;&lt;answer&gt;&quot;</code>.</p>
+<h2 id="sessions"><a href="#sessions">Sessions</a></h2>
+<p><code>antctl here</code> lists what runs in a folder and what waits for each open session. <code>antctl leave</code> takes the current session out of antctl without closing it; its open questions go to another session. <code>antctl join</code> brings it back.</p>
+<p>The UI also opens by itself, once, when an agent session starts work in a folder and no UI is open for it: in a new PowerShell window on Windows, in Terminal on macOS, and in the desktop&#39;s terminal on Linux (skipped when none is found). To turn this off, set <code>ui_auto_open = false</code> in <code>~/.antctl/colonies/main/antctl.toml</code>.</p>
+<footer><p>For antctl 0.4.0. <a href="/docs/the-ui.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.4.0/docs/the-ui.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

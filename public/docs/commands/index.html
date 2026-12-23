@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>antctl commands: every command for running coding agents</title>
+<meta name="description" content="Every antctl command and what it does: give work to coding agents, look at runs, make agents, set limits, and run flows.">
+<link rel="canonical" href="https://antctl.com/docs/commands/">
+<link rel="alternate" type="text/markdown" href="/docs/commands.md">
+<meta property="og:title" content="antctl commands: every command for running coding agents">
+<meta property="og:description" content="Every antctl command and what it does: give work to coding agents, look at runs, make agents, set limits, and run flows.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/commands/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"antctl commands: every command for running coding agents","description":"Every antctl command and what it does: give work to coding agents, look at runs, make agents, set limits, and run flows.","url":"https://antctl.com/docs/commands/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Commands","item":"https://antctl.com/docs/commands/"}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/" aria-current="page">Commands</a><ul><li><a href="#work">Work</a></li><li><a href="#look">Look</a></li><li><a href="#your-team">Your team</a></li><li><a href="#code-and-projects">Code and projects</a></li><li><a href="#setup-and-limits">Setup and limits</a></li><li><a href="#running">Running</a></li><li><a href="#flows-and-fleets">Flows and fleets</a></li><li><a href="#used-by-agents">Used by agents</a></li></ul></li><li><a href="/docs/the-ui/">The UI</a></li></ul></nav>
+<main id="text">
+<h1>Commands</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#work">Work</a></li><li><a href="#look">Look</a></li><li><a href="#your-team">Your team</a></li><li><a href="#code-and-projects">Code and projects</a></li><li><a href="#setup-and-limits">Setup and limits</a></li><li><a href="#running">Running</a></li><li><a href="#flows-and-fleets">Flows and fleets</a></li><li><a href="#used-by-agents">Used by agents</a></li></ul></details>
+<p>antctl runs coding agents (Claude Code, Codex, Antigravity CLI and OpenCode) together on your own machine. These are its commands. New here? Start with <a href="/docs/getting-started/">Getting started</a>.</p>
+<p><code>antctl --help</code> shows the start. <code>antctl --help all</code> lists every command. <code>antctl &lt;command&gt; --help</code> shows one.</p>
+<p>These options work on every command:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--colony &lt;name or path&gt;</code></td>
+<td>Use this colony: a name or a folder (default: <code>$ANTCTL_COLONY</code>, then <code>main</code>).</td>
+</tr>
+<tr>
+<td><code>--safe</code></td>
+<td>Start with only the built-in parts.</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>Print JSON instead of text.</td>
+</tr>
+<tr>
+<td><code>--debug</code></td>
+<td>Add the stack to errors.</td>
+</tr>
+</tbody></table>
+</div><h2 id="work"><a href="#work">Work</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>assign</code></td>
+<td>Give a job to an agent: in plain words, to a person, a process or a model.</td>
+</tr>
+<tr>
+<td><code>task &lt;id&gt; [decision]</code></td>
+<td>Show a task, or decide on one: <code>retry</code>, <code>accept</code>, <code>fail</code> or <code>drop</code>.</td>
+</tr>
+<tr>
+<td><code>wait &lt;id&gt;</code></td>
+<td>Wait until a task, goal or flow run is done or needs someone.</td>
+</tr>
+<tr>
+<td><code>goal</code></td>
+<td>Add a goal, set its priority, cancel it or close it.</td>
+</tr>
+<tr>
+<td><code>plan &lt;goal&gt;</code></td>
+<td>Write or change a goal&#39;s plan.</td>
+</tr>
+<tr>
+<td><code>inbox</code></td>
+<td>List your inbox, or dismiss an item.</td>
+</tr>
+<tr>
+<td><code>decide &lt;id&gt; &lt;answer&gt;</code></td>
+<td>Answer a request addressed to you.</td>
+</tr>
+<tr>
+<td><code>answer &lt;id&gt; [answer]</code></td>
+<td>Answer a question an agent asked you.</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>Send a message to a person, a process or yourself.</td>
+</tr>
+<tr>
+<td><code>outputs</code></td>
+<td>List what tasks produced and where each output is.</td>
+</tr>
+<tr>
+<td><code>watch</code></td>
+<td>Follow an agent live.</td>
+</tr>
+</tbody></table>
+</div><p><code>assign</code> options include <code>--lane &lt;model&gt;</code> (for example <code>claude-code/haiku</code>), <code>--effort</code>, <code>--tools</code> (<code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code>, <code>full</code>), <code>--done-when</code>, <code>--waits-for</code> and <code>--worktree &lt;which&gt;</code>. By default a job works in the project&#39;s folder; <code>--worktree fresh</code> gives it a new copy to work in (also <code>own</code>, <code>mine</code> or <code>on:&lt;task&gt;</code>). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see <a href="https://github.com/antctl/antctl/blob/docs-0.4.0/SECURITY.md">Security</a>). <code>--expect &lt;time&gt;</code> (<code>90s</code>, <code>10m</code>, <code>2h</code>) says how long the job should take, so you are told when it runs far longer.</p>
+<p>A process given a job with <code>assign</code> does it for whoever asked: the report goes to them. Without <code>--task</code> it does its usual job.</p>
+<p><code>answer</code> and <code>flow answer</code> take <code>--note &quot;&lt;text&gt;&quot;</code>: when a flow&#39;s step waits for you, the next step gets your note too, for example what to change.</p>
+<p>While a task runs, <code>task &lt;id&gt;</code> shows what its agent does now and did last. <code>watch &lt;task&gt; --last &lt;n&gt;</code> also lists what it did in the turn it is in, and the commands still running.</p>
+<h3 id="helpers-that-look-odd"><a href="#helpers-that-look-odd">Helpers that look odd</a></h3>
+<p>A helper is a task that another task or session started. It looks odd when one command runs for over 5 minutes, the same command or error comes 3 times, or it takes twice its expected time (without <code>--expect</code>, twice what the helpers started beside it took). Whoever started it is told, and <code>wait</code> comes back with exit code 1 and <code>looks odd</code>.</p>
+<p>Look with <code>task &lt;id&gt;</code>, then do one of these:</p>
+<ul>
+<li>Leave it: wait again.</li>
+<li>Tell it something: <code>antctl message --run &lt;run&gt; &quot;&lt;text&gt;&quot;</code>. It reads that only when its turn ends.</li>
+<li>Stop it: <code>antctl stop &lt;task&gt;</code> works at once. Then assign the job again with a better brief. You get no message about your own stop.</li>
+</ul>
+<p>Without a reaction in 5 minutes, the one above you is told, up to you.</p>
+<p>The numbers are settings, under <code>[watch]</code> in <code>~/.antctl/colonies/main/antctl.toml</code>:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>enabled</code></td>
+<td>true</td>
+<td><code>false</code> turns the warnings off: nobody is told when an agent looks odd.</td>
+</tr>
+<tr>
+<td><code>command_minutes</code></td>
+<td>5</td>
+<td>Minutes one command may run.</td>
+</tr>
+<tr>
+<td><code>repeat_times</code></td>
+<td>3</td>
+<td>Times the same command or error comes before it counts as a loop (2 or more).</td>
+</tr>
+<tr>
+<td><code>repeat_min_seconds</code></td>
+<td>30</td>
+<td>Seconds each run takes, at least, for commands that are only much the same.</td>
+</tr>
+<tr>
+<td><code>expected_times</code></td>
+<td>2</td>
+<td>Times the expected time after which it is far over time (1 or more).</td>
+</tr>
+<tr>
+<td><code>react_minutes</code></td>
+<td>5</td>
+<td>Minutes to write to it or leave it be before the next one up is told.</td>
+</tr>
+</tbody></table>
+</div><h2 id="look"><a href="#look">Look</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>status</code></td>
+<td>What runs, what needs you, goals, the team and the models per tool.</td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td>A folder&#39;s work as a tree.</td>
+</tr>
+<tr>
+<td><code>here</code></td>
+<td>What runs in this folder, what waits, what&#39;s new. <code>--full</code> shows all.</td>
+</tr>
+<tr>
+<td><code>ui</code></td>
+<td>Open the UI.</td>
+</tr>
+<tr>
+<td><code>stats</code></td>
+<td>The scorecard per model, effort, person and kind; <code>--tokens</code> for tokens.</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td>A file&#39;s or a run&#39;s changes: list, compare or undo.</td>
+</tr>
+<tr>
+<td><code>ledger</code></td>
+<td>List history rows.</td>
+</tr>
+<tr>
+<td><code>takeover</code></td>
+<td>Take the open questions of closed or left sessions.</td>
+</tr>
+<tr>
+<td><code>leave</code></td>
+<td>Take this session out of antctl without closing it.</td>
+</tr>
+<tr>
+<td><code>join</code></td>
+<td>Bring this session back.</td>
+</tr>
+</tbody></table>
+</div><h2 id="your-team"><a href="#your-team">Your team</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>create</code></td>
+<td>Create a person, a process or a flow.</td>
+</tr>
+<tr>
+<td><code>person</code>, <code>process</code></td>
+<td>Show or change one.</td>
+</tr>
+<tr>
+<td><code>rule</code></td>
+<td>Add, list, remove rules: person, project, everyone.</td>
+</tr>
+<tr>
+<td><code>retire</code></td>
+<td>Retire a person or a process.</td>
+</tr>
+<tr>
+<td><code>handoff</code></td>
+<td>Move a person to another model.</td>
+</tr>
+<tr>
+<td><code>pause</code>, <code>resume</code></td>
+<td>Pause an agent, or let it run again.</td>
+</tr>
+<tr>
+<td><code>fire &lt;process&gt;</code></td>
+<td>Fire a process now.</td>
+</tr>
+<tr>
+<td><code>review</code>, <code>rate</code></td>
+<td>Review lessons; rate a task.</td>
+</tr>
+<tr>
+<td><code>analyze</code></td>
+<td>Have an agent read the history and propose changes.</td>
+</tr>
+<tr>
+<td><code>knowledge find</code></td>
+<td>Find notes by words: knowledge, lessons, procedures.</td>
+</tr>
+</tbody></table>
+</div><p>Every agent gets the rules for everyone, an agent working in a project also gets that project&#39;s, and a person gets its own, in general and in that project. When they disagree the job wins, then the person in that project, the project, the person and everyone, but a rule for everyone that starts with <code>always:</code> is never overridden. A rule is something an agent reads and follows, so what must never happen belongs in a limit or in the tools an agent gets.</p>
+<p>Rules load whole at each start. Everything else an agent knows (knowledge, lessons, procedures) is a list with one line per file, and it opens what its job needs. The list has 30 lines at most (<code>list_lines</code> under <code>[context]</code> in <code>antctl.toml</code>); <code>antctl knowledge find &quot;&lt;words&gt;&quot;</code> searches all of it. <code>antctl person show &lt;name&gt; --project &lt;project&gt;</code> shows what an agent gets. <code>antctl doctor</code> names a rules file that has grown long, and settings that change nothing, for example a misspelled one.</p>
+<h2 id="code-and-projects"><a href="#code-and-projects">Code and projects</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>diff</code></td>
+<td>Show what a task or run changed.</td>
+</tr>
+<tr>
+<td><code>merge</code></td>
+<td>Merge the commit a task handed in. <code>--undo</code> reverts a local merge.</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>Add, change, remove, list or show projects.</td>
+</tr>
+<tr>
+<td><code>helpers</code></td>
+<td>List the helpers (subagents) of every agent session in the folder.</td>
+</tr>
+<tr>
+<td><code>browser</code></td>
+<td>antctl&#39;s browser profile: log in once, or finish a step by hand.</td>
+</tr>
+</tbody></table>
+</div><p>A job that needs its own copy of the project works in a git worktree. New worktrees go in antctl&#39;s own folder; <code>antctl project set &lt;name&gt; --worktrees &lt;folder&gt;</code> puts them in <code>&lt;folder&gt;/&lt;name&gt;</code> instead, and <code>--worktrees default</code> goes back.</p>
+<h2 id="setup-and-limits"><a href="#setup-and-limits">Setup and limits</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>doctor</code></td>
+<td>Check this machine and your agent tools.</td>
+</tr>
+<tr>
+<td><code>init</code></td>
+<td>Set antctl up, or add what is missing. Your first command does it.</td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>Run a tiny test task on each agent tool&#39;s cheapest model.</td>
+</tr>
+<tr>
+<td><code>lane</code></td>
+<td>Pause or resume a model or a tool. <code>lane tier</code> sets a model&#39;s tier. <code>lane cap all cheap</code> uses only cheap models.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>Set or remove a limit on a person, process or project.</td>
+</tr>
+<tr>
+<td><code>grant</code>, <code>revoke</code>, <code>credential</code></td>
+<td>Give an agent a credential, a site or a person to run as; take it back; store a value in your OS credential store.</td>
+</tr>
+<tr>
+<td><code>mods</code></td>
+<td>List modifications.</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>Set this folder up from its history, or sync what is new.</td>
+</tr>
+</tbody></table>
+</div><h2 id="running"><a href="#running">Running</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>daemon</code></td>
+<td>Run the background helper. <code>--detach</code> runs it with no console.</td>
+</tr>
+<tr>
+<td><code>daemon stop</code></td>
+<td>Stop it. Its runs end interrupted.</td>
+</tr>
+<tr>
+<td><code>stop [task]</code></td>
+<td>Stop a task and everything under it, or everything with <code>--all</code>.</td>
+</tr>
+<tr>
+<td><code>resume</code></td>
+<td>Start again after <code>stop --all</code>.</td>
+</tr>
+</tbody></table>
+</div><h2 id="flows-and-fleets"><a href="#flows-and-fleets">Flows and fleets</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>flow</code></td>
+<td>Check, explain, list, start and follow flows. See <a href="/docs/flows/">Flows</a>.</td>
+</tr>
+<tr>
+<td><code>fleet</code></td>
+<td>Apply or save a whole fleet as one file.</td>
+</tr>
+<tr>
+<td><code>guide</code></td>
+<td>One page for agents: how to turn a request into a flow or a fleet.</td>
+</tr>
+</tbody></table>
+</div><h2 id="used-by-agents"><a href="#used-by-agents">Used by agents</a></h2>
+<p><code>report</code>, <code>request</code>, <code>escalate</code> and <code>lesson</code> are for the agents antctl runs: they hand in a report, ask for a decision, pass a problem up, or write a lesson.</p>
+<footer><p>For antctl 0.4.0. <a href="/docs/commands.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.4.0/docs/commands.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

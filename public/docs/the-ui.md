@@ -1,0 +1,110 @@
+# The UI
+
+```sh
+antctl
+```
+
+The antctl UI shows, in a terminal, what all your coding agents are doing: Claude Code, Codex, Antigravity CLI and OpenCode, in one tree. `antctl` with no command opens it. `antctl ui [folder]` opens it for another folder. The UI works in any terminal. Open it in a terminal window of its own, such as a second PowerShell window, next to your agent session.
+
+The UI is for watching. It starts nothing. Closing it stops nothing, and opening it again shows everything as it is. The window must be at least 60 columns wide and 12 rows high.
+
+## What it shows
+
+The UI shows the work of one folder's project: the tree of agents, tasks and flow runs on the left, and the one you select on the right.
+
+**The header** shows the folder, how many agent sessions are open, how many agents are working (and how many are queued), how many things wait for you, the tokens used, and the clock. It warns when the background helper is not running. The `[ Setup ]` button at its right end opens [Setup](#setup). In a narrow window the header shortens or leaves out the less needed words; the button, what waits for you and the warning stay.
+
+**The tree** starts with sessions: the agent sessions you work in. Work hangs under the session that started it. Work started from a terminal with no session shows under `started without a session`.
+
+Under each session the work is in groups, in this order:
+
+- `waits for you`: a live agent is waiting for an answer from you.
+- `working now`: what runs or is queued.
+- `done`: everything that ended, failed and stopped included. Work that waits for your accept, retry or drop is marked `to decide`.
+
+Flow runs show their steps, one row per step.
+
+Each row has two lines. The first starts with a state icon:
+
+| Icon | State         |
+| ---- | ------------- |
+| `●`  | working       |
+| `○`  | queued        |
+| `?`  | waits for you |
+| `!`  | held          |
+| `✓`  | done          |
+| `×`  | failed        |
+| `■`  | stopped       |
+
+At the end of an ended row's first line you see how it ended, for instance `→ done` or `→ failed`.
+
+The second line is dim: the time span, why it failed if it did, what started it, and more.
+
+**The right side** shows the selected agent, step or run. An agent reads like a chat, while it works and after: what it says in full, and the tools it used between two messages as one line with their count:
+
+```
+The tests need a small change first.
+▸ 25 tool uses · 1 failed
+Now the login page.
+▸ 8 tool uses
+```
+
+Click a count to see each use and what came back, or press `t` to open or close them all. While the agent works, the view follows the newest line. Scroll up and it stays where you are; scroll to the end to follow again.
+
+A command step shows its command and what it prints while it runs. Press `enter` to see the right side full size.
+
+## Keys
+
+| Key           | What it does                                                               |
+| ------------- | -------------------------------------------------------------------------- |
+| `↑` `↓`       | Pick a row.                                                                |
+| `←` `→`       | Fold or open a branch.                                                     |
+| `enter`       | Show the right side full size. `esc` goes back.                            |
+| `t`           | Open or close every count of tool uses.                                    |
+| `s`           | Stop the agent, or the flow run, and everything under it. It asks first.   |
+| `pgup` `pgdn` | Page the tree. In the full-size view, scroll it.                           |
+| `[` `]`       | Scroll the right side. The mouse wheel works there too.                    |
+| `home` `end`  | The first and the last row (`g` and `G` do the same).                      |
+| `x`           | Hide the row and everything under it. Only the view changes.               |
+| `X`           | Show or hide the hidden items.                                             |
+| `tab`         | Open Setup, and go back. A click on `[ Setup ]` opens it too.              |
+| `?`           | Show the icons and keys.                                                   |
+| `q`           | Close the UI. The work goes on.                                            |
+
+In a narrow window the key bar at the bottom leaves some keys out; `?` lists them all. A click on a key in the bar does the same as pressing it, on Setup too.
+
+A click selects a row. A click on an arrow or a group row folds it. Older sessions show 10 at a time under a row `show 10 more`.
+
+## Setup
+
+Setup is a second screen, for looking at what you have set up. Open it with `tab` or the `[ Setup ]` button. The list is on the left, and what you pick shows on the right:
+
+- **Runs by itself:** jobs that start on a schedule or on an event, the next one first. The group shows only when there is one.
+- **Agents:** the model and the ones it falls back to, each with how much of its plan is used, where it works, its limits, how often it was used, its rules, what it can do, and the flows that use it.
+- **Flows:** every step in order, who does it, and where it can go back or end. Click a step to see what it is told, what it gets and gives, and what happens when it takes too long.
+- **Jobs:** how a job starts, its model, where it works and who it reports to.
+- **Models and plans:** how much of each plan is used, and who uses which model.
+
+Agents and jobs that work only in other projects are behind `▸ N more in other projects` at the end of their group.
+
+An agent takes a fallback when its own model can't be used, for example because its plan is used up. `picked by antctl` means the agent names no fallback, so antctl takes another model of the same vendor. On the work screen, the first line of such an agent says which model it runs on and why.
+
+Setup only reads. To change something, tell your session.
+
+A line that starts with `▸` has more behind it: press `enter` or click it to open it. An underlined name takes you to that agent, flow or job; `←` and `→` go between the names on one line. `[ ← Work ]` or `tab` takes you back to the work, which is as you left it; `esc` goes back one step at a time. `!` marks something that can't run; the right side says why.
+
+In a narrow window one side shows at a time: pick a row to see it, and `[ ← List ]` goes back to the list.
+
+## Answering
+
+The UI does not take answers. A question shows as `waits for you` with the session to answer in. Answer there, or with `antctl answer <id> "<answer>"`.
+
+## Sessions
+
+`antctl here` lists what runs in a folder and what waits for each open session. `antctl leave` takes the current session out of antctl without closing it; its open questions go to another session. `antctl join` brings it back.
+
+The UI also opens by itself, once, when an agent session starts work in a folder and no UI is open for it: in a new PowerShell window on Windows, in Terminal on macOS, and in the desktop's terminal on Linux (skipped when none is found). To turn this off, set `ui_auto_open = false` in `~/.antctl/colonies/main/antctl.toml`.
+
+---
+
+For antctl 0.4.0. This page: https://antctl.com/docs/the-ui/

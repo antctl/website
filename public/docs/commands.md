@@ -1,0 +1,145 @@
+# Commands
+
+antctl runs coding agents (Claude Code, Codex, Antigravity CLI and OpenCode) together on your own machine. These are its commands. New here? Start with [Getting started](https://antctl.com/docs/getting-started.md).
+
+`antctl --help` shows the start. `antctl --help all` lists every command. `antctl <command> --help` shows one.
+
+These options work on every command:
+
+| Option                    | What it does                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `--colony <name or path>` | Use this colony: a name or a folder (default: `$ANTCTL_COLONY`, then `main`). |
+| `--safe`                  | Start with only the built-in parts.                                           |
+| `--json`                  | Print JSON instead of text.                                                   |
+| `--debug`                 | Add the stack to errors.                                                      |
+
+## Work
+
+| Command                | What it does                                                        |
+| ---------------------- | ------------------------------------------------------------------- |
+| `assign`               | Give a job to an agent: in plain words, to a person, a process or a model. |
+| `task <id> [decision]` | Show a task, or decide on one: `retry`, `accept`, `fail` or `drop`. |
+| `wait <id>`            | Wait until a task, goal or flow run is done or needs someone.       |
+| `goal`                 | Add a goal, set its priority, cancel it or close it.                |
+| `plan <goal>`          | Write or change a goal's plan.                                      |
+| `inbox`                | List your inbox, or dismiss an item.                                |
+| `decide <id> <answer>` | Answer a request addressed to you.                                  |
+| `answer <id> [answer]` | Answer a question an agent asked you.                               |
+| `message`              | Send a message to a person, a process or yourself.                  |
+| `outputs`              | List what tasks produced and where each output is.                  |
+| `watch`                | Follow an agent live.                                               |
+
+`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/docs-0.4.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer.
+
+A process given a job with `assign` does it for whoever asked: the report goes to them. Without `--task` it does its usual job.
+
+`answer` and `flow answer` take `--note "<text>"`: when a flow's step waits for you, the next step gets your note too, for example what to change.
+
+While a task runs, `task <id>` shows what its agent does now and did last. `watch <task> --last <n>` also lists what it did in the turn it is in, and the commands still running.
+
+### Helpers that look odd
+
+A helper is a task that another task or session started. It looks odd when one command runs for over 5 minutes, the same command or error comes 3 times, or it takes twice its expected time (without `--expect`, twice what the helpers started beside it took). Whoever started it is told, and `wait` comes back with exit code 1 and `looks odd`.
+
+Look with `task <id>`, then do one of these:
+
+- Leave it: wait again.
+- Tell it something: `antctl message --run <run> "<text>"`. It reads that only when its turn ends.
+- Stop it: `antctl stop <task>` works at once. Then assign the job again with a better brief. You get no message about your own stop.
+
+Without a reaction in 5 minutes, the one above you is told, up to you.
+
+The numbers are settings, under `[watch]` in `~/.antctl/colonies/main/antctl.toml`:
+
+| Setting              | Default | What it sets                                                                        |
+| -------------------- | ------- | ----------------------------------------------------------------------------------- |
+| `enabled`            | true    | `false` turns the warnings off: nobody is told when an agent looks odd.             |
+| `command_minutes`    | 5       | Minutes one command may run.                                                        |
+| `repeat_times`       | 3       | Times the same command or error comes before it counts as a loop (2 or more).       |
+| `repeat_min_seconds` | 30      | Seconds each run takes, at least, for commands that are only much the same.         |
+| `expected_times`     | 2       | Times the expected time after which it is far over time (1 or more).                |
+| `react_minutes`      | 5       | Minutes to write to it or leave it be before the next one up is told.               |
+
+## Look
+
+| Command    | What it does                                                             |
+| ---------- | ------------------------------------------------------------------------ |
+| `status`   | What runs, what needs you, goals, the team and the models per tool.      |
+| `tree`     | A folder's work as a tree.                                               |
+| `here`     | What runs in this folder, what waits, what's new. `--full` shows all.    |
+| `ui`       | Open the UI.                                                             |
+| `stats`    | The scorecard per model, effort, person and kind; `--tokens` for tokens. |
+| `history`  | A file's or a run's changes: list, compare or undo.                      |
+| `ledger`   | List history rows.                                                       |
+| `takeover` | Take the open questions of closed or left sessions.                      |
+| `leave`    | Take this session out of antctl without closing it.                      |
+| `join`     | Bring this session back.                                                 |
+
+## Your team
+
+| Command             | What it does                                         |
+| ------------------- | ---------------------------------------------------- |
+| `create`            | Create a person, a process or a flow.                |
+| `person`, `process` | Show or change one.                                  |
+| `rule`              | Add, list, remove rules: person, project, everyone.  |
+| `retire`            | Retire a person or a process.                        |
+| `handoff`           | Move a person to another model.                      |
+| `pause`, `resume`   | Pause an agent, or let it run again.                 |
+| `fire <process>`    | Fire a process now.                                  |
+| `review`, `rate`    | Review lessons; rate a task.                         |
+| `analyze`           | Have an agent read the history and propose changes.  |
+| `knowledge find`    | Find notes by words: knowledge, lessons, procedures. |
+
+Every agent gets the rules for everyone, an agent working in a project also gets that project's, and a person gets its own, in general and in that project. When they disagree the job wins, then the person in that project, the project, the person and everyone, but a rule for everyone that starts with `always:` is never overridden. A rule is something an agent reads and follows, so what must never happen belongs in a limit or in the tools an agent gets.
+
+Rules load whole at each start. Everything else an agent knows (knowledge, lessons, procedures) is a list with one line per file, and it opens what its job needs. The list has 30 lines at most (`list_lines` under `[context]` in `antctl.toml`); `antctl knowledge find "<words>"` searches all of it. `antctl person show <name> --project <project>` shows what an agent gets. `antctl doctor` names a rules file that has grown long, and settings that change nothing, for example a misspelled one.
+
+## Code and projects
+
+| Command   | What it does                                                       |
+| --------- | ------------------------------------------------------------------ |
+| `diff`    | Show what a task or run changed.                                   |
+| `merge`   | Merge the commit a task handed in. `--undo` reverts a local merge. |
+| `project` | Add, change, remove, list or show projects.                        |
+| `helpers` | List the helpers (subagents) of every agent session in the folder. |
+| `browser` | antctl's browser profile: log in once, or finish a step by hand.   |
+
+A job that needs its own copy of the project works in a git worktree. New worktrees go in antctl's own folder; `antctl project set <name> --worktrees <folder>` puts them in `<folder>/<name>` instead, and `--worktrees default` goes back.
+
+## Setup and limits
+
+| Command                         | What it does                                                                                                      |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `doctor`                        | Check this machine and your agent tools.                                                                          |
+| `init`                          | Set antctl up, or add what is missing. Your first command does it.                                                |
+| `check`                         | Run a tiny test task on each agent tool's cheapest model.                                                         |
+| `lane`                          | Pause or resume a model or a tool. `lane tier` sets a model's tier. `lane cap all cheap` uses only cheap models.  |
+| `limit`                         | Set or remove a limit on a person, process or project.                                                            |
+| `grant`, `revoke`, `credential` | Give an agent a credential, a site or a person to run as; take it back; store a value in your OS credential store. |
+| `mods`                          | List modifications.                                                                                               |
+| `sync`                          | Set this folder up from its history, or sync what is new.                                                         |
+
+## Running
+
+| Command       | What it does                                                     |
+| ------------- | ---------------------------------------------------------------- |
+| `daemon`      | Run the background helper. `--detach` runs it with no console.   |
+| `daemon stop` | Stop it. Its runs end interrupted.                               |
+| `stop [task]` | Stop a task and everything under it, or everything with `--all`. |
+| `resume`      | Start again after `stop --all`.                                  |
+
+## Flows and fleets
+
+| Command | What it does                                                         |
+| ------- | -------------------------------------------------------------------- |
+| `flow`  | Check, explain, list, start and follow flows. See [Flows](https://antctl.com/docs/flows.md). |
+| `fleet` | Apply or save a whole fleet as one file.                             |
+| `guide` | One page for agents: how to turn a request into a flow or a fleet.   |
+
+## Used by agents
+
+`report`, `request`, `escalate` and `lesson` are for the agents antctl runs: they hand in a report, ask for a decision, pass a problem up, or write a lesson.
+
+---
+
+For antctl 0.4.0. This page: https://antctl.com/docs/commands/

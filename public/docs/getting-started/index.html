@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started with antctl: install it and give the first job</title>
+<meta name="description" content="Install antctl, check which coding agents are ready, open the UI and give your first job to Claude Code, Codex, Antigravity or OpenCode.">
+<link rel="canonical" href="https://antctl.com/docs/getting-started/">
+<link rel="alternate" type="text/markdown" href="/docs/getting-started.md">
+<meta property="og:title" content="Get started with antctl: install it and give the first job">
+<meta property="og:description" content="Install antctl, check which coding agents are ready, open the UI and give your first job to Claude Code, Codex, Antigravity or OpenCode.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/getting-started/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Get started with antctl: install it and give the first job","description":"Install antctl, check which coding agents are ready, open the UI and give your first job to Claude Code, Codex, Antigravity or OpenCode.","url":"https://antctl.com/docs/getting-started/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Getting started","item":"https://antctl.com/docs/getting-started/"}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/" aria-current="page">Getting started</a><ul><li><a href="#install">Install</a></li><li><a href="#agent-tools">Agent tools</a></li><li><a href="#check-the-machine">Check the machine</a></li><li><a href="#open-the-ui">Open the UI</a></li><li><a href="#your-first-job">Your first job</a></li><li><a href="#watching-it">Watching it</a></li><li><a href="#answering-a-question">Answering a question</a></li><li><a href="#when-the-work-ends">When the work ends</a></li><li><a href="#the-background-helper">The background helper</a></li></ul></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul></nav>
+<main id="text">
+<h1>Getting started</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#install">Install</a></li><li><a href="#agent-tools">Agent tools</a></li><li><a href="#check-the-machine">Check the machine</a></li><li><a href="#open-the-ui">Open the UI</a></li><li><a href="#your-first-job">Your first job</a></li><li><a href="#watching-it">Watching it</a></li><li><a href="#answering-a-question">Answering a question</a></li><li><a href="#when-the-work-ends">When the work ends</a></li><li><a href="#the-background-helper">The background helper</a></li></ul></details>
+<p>antctl is a command-line tool that runs coding agents (Claude Code, Codex, Antigravity CLI and OpenCode) together on your own machine, on the plans you already have. This page takes you from the install to your first finished job.</p>
+<h2 id="install"><a href="#install">Install</a></h2>
+<p>You need Node 24 or newer.</p>
+<div class="code"><pre tabindex="0"><code>npm i -g antctl</code></pre><button class="copy" type="button">Copy</button></div>
+<p>When a newer version is on npm, antctl says so once a day, in one line after a command you run in a terminal, with the command that updates it; the UI&#39;s header and <code>antctl doctor</code> show it too. antctl never updates itself. The background helper asks npm at most once a day; commands never wait on the network. The line never shows with <code>--json</code>, in CI or inside an agent&#39;s run. To turn the check off, set <code>update_check = false</code> in <code>~/.antctl/colonies/main/antctl.toml</code>, or set the <code>NO_UPDATE_NOTIFIER</code> environment variable.</p>
+<h2 id="agent-tools"><a href="#agent-tools">Agent tools</a></h2>
+<p>antctl runs your jobs on agent tools you install and log in to yourself. It supports Claude Code, Codex, Antigravity CLI and OpenCode. Install at least one and log in the way that tool says.</p>
+<p>antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (<code>--tools read</code>, for example), and antctl applies that as far as the agent tool allows. See <a href="https://github.com/antctl/antctl/blob/docs-0.4.0/SECURITY.md">Security</a>.</p>
+<h2 id="check-the-machine"><a href="#check-the-machine">Check the machine</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl doctor</code></pre><button class="copy" type="button">Copy</button></div>
+<p><code>doctor</code> shows which tools are installed and logged in, and which models each one offers. It enables the models that are ready and says how to fix the rest. You can run it any time. <code>antctl doctor --verbose</code> also shows notes you can&#39;t act on.</p>
+<p>The first antctl command on a machine sets up your own folder, <code>~/.antctl</code>, with settings at their defaults and an empty ledger. It does not change your projects.</p>
+<p>To use only cheap models:</p>
+<div class="code"><pre tabindex="0"><code>antctl lane cap all cheap</code></pre><button class="copy" type="button">Copy</button></div>
+<h2 id="open-the-ui"><a href="#open-the-ui">Open the UI</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Open it in a terminal window of its own, such as a second PowerShell window, next to the agent session you work in. See <a href="/docs/the-ui/">The UI</a>.</p>
+<h2 id="your-first-job"><a href="#your-first-job">Your first job</a></h2>
+<p>In an agent session, ask in plain words and say that it should use antctl, for example: &quot;Use antctl to have another model review my last change.&quot; antctl adds nothing to your agent tools, so a session doesn&#39;t use it unless you say so. If the session doesn&#39;t know antctl, tell it to run <code>antctl guide</code> first.</p>
+<p>You can also give a job from a terminal:</p>
+<div class="code"><pre tabindex="0"><code>antctl assign &quot;sum up notes.md in SUMMARY.md&quot;</code></pre><button class="copy" type="button">Copy</button></div>
+<p>The job runs in the background. The command prints an id.</p>
+<p>To pick the model yourself:</p>
+<div class="code"><pre tabindex="0"><code>antctl assign --bare --lane claude-code/haiku --task &quot;list the TODOs&quot;</code></pre><button class="copy" type="button">Copy</button></div>
+<p><code>antctl status --lanes</code> lists the models on this machine.</p>
+<h2 id="watching-it"><a href="#watching-it">Watching it</a></h2>
+<ul>
+<li>Open the UI with <code>antctl</code>. Pick an agent in the tree to follow what it says and does.</li>
+<li><code>antctl status</code> lists what is running, what is done and what needs you.</li>
+<li><code>antctl wait &lt;id&gt;</code> waits until the task is done or needs someone, then prints its result. It exits 0 when the task ended done.</li>
+<li><code>antctl diff &lt;id&gt;</code> shows what a task changed.</li>
+</ul>
+<h2 id="answering-a-question"><a href="#answering-a-question">Answering a question</a></h2>
+<p>An agent that needs a decision asks. The question is for the agent session that started the work: the session sees it while it waits with <code>antctl wait</code>, or the next time it runs an antctl command. The UI shows it at once as <code>waits for you</code>, with the session to answer in.</p>
+<p>You can also answer from any terminal:</p>
+<div class="code"><pre tabindex="0"><code>antctl inbox
+antctl answer &lt;id&gt; &quot;yes, go on&quot;</code></pre></div>
+<p><code>antctl here</code> shows what waits for the session you are in.</p>
+<h2 id="when-the-work-ends"><a href="#when-the-work-ends">When the work ends</a></h2>
+<p>A finished task may wait for your decision. <code>antctl task &lt;id&gt; accept</code> takes it. <code>retry</code>, <code>fail</code> and <code>drop</code> do the other things. To merge what a task handed in, use <code>antctl merge</code>.</p>
+<h2 id="the-background-helper"><a href="#the-background-helper">The background helper</a></h2>
+<p>The background helper runs your jobs, so they go on when you close the terminal. The first <code>antctl assign</code> starts it, and it stops by itself after 30 quiet minutes (<code>daemon_idle_stop</code> in <code>antctl.toml</code>). To keep it running, for example for flows on a schedule, start it yourself:</p>
+<div class="code"><pre tabindex="0"><code>antctl daemon --detach</code></pre><button class="copy" type="button">Copy</button></div>
+<p><code>antctl daemon stop</code> stops it. The runs it started end interrupted.</p>
+<footer><p>For antctl 0.4.0. <a href="/docs/getting-started.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.4.0/docs/getting-started.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

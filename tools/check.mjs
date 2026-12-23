@@ -31,6 +31,25 @@ async function words() {
     const p = await get('http://antctl.com/'); say(p.status === 301 || p.status === 308, 'http goes to https', p.status + ' (Cloudflare: "Always Use HTTPS")');
   }
 }
+/** The docs: every page in the sitemap opens, has words of its own, and its links and headings lead somewhere. */
+async function docs() {
+  const map = [...(await (await get(url + 'sitemap.xml')).text()).matchAll(/<loc>https:\/\/antctl\.com\/(docs\/.*?)<\/loc>/g)].map((m) => m[1]), titles = new Set(), text = new Map();
+  const load = async (at) => { if (!text.has(at)) text.set(at, get(new URL(at, url).href).then(async (r) => [r.status, await r.text()])); return text.get(at); };
+  say(map.length >= 5, 'docs in the sitemap', map.length);
+  for (const at of map) {
+    const wrong = [], [status, html] = await load('/' + at), one = (re) => re.exec(html)?.[1] ?? '';
+    const title = one(/<title>(.*?)<\/title>/), about = one(/<meta name="description" content="(.*?)"/);
+    if (status !== 200) wrong.push(status); if (titles.has(title) || !title || title.length > 65) wrong.push('title: ' + title); titles.add(title);
+    if (about.length < 60 || about.length > 165) wrong.push('description ' + about.length); if (one(/rel="canonical" href="(.*?)"/) !== home + at) wrong.push('canonical');
+    if ((html.match(/<h1/g) ?? []).length !== 1) wrong.push('h1'); try { JSON.parse(one(/ld\+json">([\s\S]*?)<\/script>/)); } catch { wrong.push('structured data'); }
+    const ids = new Set([...html.matchAll(/ id="(.*?)"/g)].map((m) => m[1]));
+    for (const [, h] of html.matchAll(/ href="([^"]+)"/g)) {
+      if (h.startsWith('#')) { if (!ids.has(h.slice(1))) wrong.push(h); } else if (h.startsWith('/')) { const [p, id] = h.split('#'), [s, t] = await load(p); if (s !== 200 || (id && !t.includes(` id="${id}"`))) wrong.push(h); }
+      else if (h.startsWith('https://github.com')) { const x = await fetch(h, { signal: AbortSignal.timeout(15000) }).catch(() => ({})); if (x.status !== 200) wrong.push(h); }
+    }
+    say(!wrong.length, at, wrong.join(', ') || title);
+  }
+}
 async function screens() {
   const b = await chromium.launch({ executablePath: process.env.CHROME });
   await Promise.all([[1440, 900, 'no-preference'], [768, 1024, 'no-preference'], [390, 844, 'reduce']].map(async ([w, h, reducedMotion]) => {
@@ -44,6 +63,10 @@ async function screens() {
     await p.locator('.trail').scrollIntoViewIfNeeded(); const over = await moves('.trail svg'); await p.locator('#three').scrollIntoViewIfNeeded(); await p.waitForTimeout(1200); const three = await line('#three') > 0;
     const side = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     say(flow && three && under && over && side <= 0 && !wrong.length && hosts.size === 1, `${w} wide`, `recordings ${flow && three}, ants ${under && over}, sideways ${side}, hosts ${[...hosts]}, errors ${wrong.join('; ') || 'none'}`);
-  })); void b.close();
+  }));
+  await Promise.all([1440, 390].flatMap((w) => ['docs/', 'docs/commands/', 'docs/the-ui/', 'docs/flows/', 'docs/getting-started/'].map(async (at) => {
+    const p = await b.newPage({ viewport: { width: w, height: 900 } }), wrong = []; p.on('console', (m) => m.type() === 'error' && wrong.push(m.text().slice(0, 120)));
+    await p.goto(url + at); const side = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (side > 0) wrong.push('sideways ' + side); if (wrong.length) say(false, `${at} at ${w}`, wrong.join('; ')); await p.close();
+  }))); void b.close();
 }
-await Promise.all([words(), screens()]); console.log(bad ? `${bad} wrong` : 'all fine'); process.exit(bad ? 1 : 0);
+await Promise.all([words(), docs(), screens()]); console.log(bad ? `${bad} wrong` : 'all fine'); process.exit(bad ? 1 : 0);

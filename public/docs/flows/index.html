@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flows in antctl: several coding agents on one request</title>
+<meta name="description" content="A flow gives each step of a job to an agent or a command, checks the result and asks you when a decision is needed. How to start, follow and schedule one.">
+<link rel="canonical" href="https://antctl.com/docs/flows/">
+<link rel="alternate" type="text/markdown" href="/docs/flows.md">
+<meta property="og:title" content="Flows in antctl: several coding agents on one request">
+<meta property="og:description" content="A flow gives each step of a job to an agent or a command, checks the result and asks you when a decision is needed. How to start, follow and schedule one.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/flows/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flows in antctl: several coding agents on one request","description":"A flow gives each step of a job to an agent or a command, checks the result and asks you when a decision is needed. How to start, follow and schedule one.","url":"https://antctl.com/docs/flows/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Flows","item":"https://antctl.com/docs/flows/"}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/" aria-current="page">Flows</a><ul><li><a href="#an-example-plan-build-test-review">An example: plan, build, test, review</a></li><li><a href="#starting-a-flow">Starting a flow</a></li><li><a href="#the-commands">The commands</a></li><li><a href="#while-it-runs-and-after">While it runs, and after</a></li></ul></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul></nav>
+<main id="text">
+<h1>Flows</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#an-example-plan-build-test-review">An example: plan, build, test, review</a></li><li><a href="#starting-a-flow">Starting a flow</a></li><li><a href="#the-commands">The commands</a></li><li><a href="#while-it-runs-and-after">While it runs, and after</a></li></ul></details>
+<p>A flow is a set of steps for one request. Each step says who does it: a model of Claude Code, Codex, Antigravity CLI or OpenCode, a plain command, or you. So one vendor&#39;s model can build and another&#39;s can review. antctl runs the flow in the background, passes each step&#39;s result to the next, and records it.</p>
+<h2 id="an-example-plan-build-test-review"><a href="#an-example-plan-build-test-review">An example: plan, build, test, review</a></h2>
+<p>This flow has Claude plan a change, GPT build it and Gemini review it. In between it runs the tests, and at the end it asks you. Save it as <code>fix-and-review.toml</code>:</p>
+<div class="code"><pre tabindex="0"><code>name = &quot;fix-and-review&quot;
+
+[[step]]
+id = &quot;plan&quot;
+who = &quot;claude-code/sonnet&quot;
+does = &quot;Plan the change in at most five short lines: the files to touch and how to tell it works. Change nothing.&quot;
+gets = [&quot;input&quot;]
+gives = [&quot;plan&quot;]
+tools = &quot;read&quot;
+
+[[step]]
+id = &quot;build&quot;
+who = &quot;codex/gpt-6-luna&quot;
+does = &quot;Build the change as planned, with tests. If a review is given, fix what it names first.&quot;
+gets = [&quot;plan&quot;, &quot;review&quot;]
+gives = [&quot;work&quot;]
+tools = &quot;edit&quot;
+
+[[step]]
+id = &quot;test&quot;
+cmd = &quot;npm test&quot;
+next = { pass = &quot;review&quot;, fail = &quot;build&quot; }
+loop = { max = 2 }
+
+[[step]]
+id = &quot;review&quot;
+who = &quot;antigravity/gemini-4-hydrogen&quot;
+does = &quot;Review the changes against the plan. Answer pass when they do what the plan says; otherwise answer fail and name what to fix.&quot;
+gets = [&quot;plan&quot;, &quot;changes&quot;]
+gives = [&quot;review&quot;]
+tools = &quot;read&quot;
+answers = [&quot;pass&quot;, &quot;fail&quot;]
+next = { pass = &quot;ship&quot;, fail = &quot;build&quot; }
+loop = { max = 2 }
+
+[[step]]
+id = &quot;ship&quot;
+who = &quot;you&quot;
+does = &quot;The change is built, tested and reviewed. Keep it?&quot;
+answers = [&quot;yes&quot;, &quot;no&quot;]</code></pre><button class="copy corner" type="button">Copy</button></div>
+<p>What the lines mean:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>who</code></td>
+<td>The model that does the step, or <code>you</code>. <code>antctl status --lanes</code> lists the models on your machine.</td>
+</tr>
+<tr>
+<td><code>cmd</code></td>
+<td>A command instead of a model. It passes when it ends with exit code 0 and fails with 1.</td>
+</tr>
+<tr>
+<td><code>does</code></td>
+<td>The job, in your words.</td>
+</tr>
+<tr>
+<td><code>gets</code>, <code>gives</code></td>
+<td>What the step reads and what it hands on. <code>input</code> is your request, <code>changes</code> is the diff so far.</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>What the agent may do: <code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code> or <code>full</code>, as far as its tool allows.</td>
+</tr>
+<tr>
+<td><code>answers</code>, <code>next</code></td>
+<td>The answers a step can give, and the step each one leads to. Without <code>next</code>, the next one follows.</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td>How often the step may send the work back before you are asked.</td>
+</tr>
+</tbody></table>
+</div><p>Change the models to ones you have. Then save the flow, look at it and start it in your project&#39;s folder:</p>
+<div class="code"><pre tabindex="0"><code>antctl create flow fix-and-review -f fix-and-review.toml
+antctl flow explain fix-and-review
+antctl flow start fix-and-review --input &quot;Add a FRIEND5 code that takes 5% off&quot;</code></pre></div>
+<p>A flow with several agents can use more tokens than one prompt. What you get for it is a plan, a test and a second opinion.</p>
+<h2 id="starting-a-flow"><a href="#starting-a-flow">Starting a flow</a></h2>
+<p>A flow starts when you or an agent starts it, or by itself on a schedule in its file:</p>
+<div class="code"><pre tabindex="0"><code>when = { schedule = &quot;0 7 * * 1-5&quot;, project = &quot;shop&quot; }   <i># Monday to Friday at 07:00, in the project shop</i></code></pre></div>
+<p>The schedule has five fields: minute, hour, day of the month, month and day of the week, in your local time. The background helper starts the flow, so it has to run (<code>antctl daemon --detach</code>). A time missed while it was off starts the flow once. A new run waits until the one before has ended. To stop it, remove the line.</p>
+<h2 id="the-commands"><a href="#the-commands">The commands</a></h2>
+<p>Flows are files. antctl comes with examples (for instance <code>summary</code>, <code>nightly-check</code> and <code>plan-build-review</code>).</p>
+<div class="code"><pre tabindex="0"><code>antctl flow list                  <i># your flows, then the examples and how to copy each</i>
+antctl flow explain &lt;name&gt;        <i># the flow in words: who does what, in which order</i>
+antctl flow check &lt;name&gt;          <i># errors and warnings, with the line and how to fix it</i>
+antctl flow start &lt;name&gt;          <i># start a run (--dry-run shows what a start would do)</i>
+antctl flow runs                  <i># your flow runs, newest first</i>
+antctl flow show &lt;run&gt;            <i># each step's state, answer, cost and outputs</i>
+antctl flow wait &lt;run&gt;            <i># wait until the run is done or needs a decision</i>
+antctl flow answer &lt;run&gt; &lt;text&gt;   <i># answer a step that is for you; --note &quot;&lt;text&gt;&quot; tells the next step more</i>
+antctl flow output &lt;run&gt; [name]   <i># a run's latest output of that name</i>
+antctl flow stop &lt;run&gt;            <i># stop a run</i>
+antctl flow schema                <i># a flow file's keys and what they mean</i></code></pre></div>
+<h2 id="while-it-runs-and-after"><a href="#while-it-runs-and-after">While it runs, and after</a></h2>
+<p>Files a run leaves behind (long outputs and what its commands printed) are deleted 30 days after it ended. <code>flow_files_days</code> under <code>[disk]</code> in <code>antctl.toml</code> changes that.</p>
+<p>A flow run shows in the UI under the session that started it, with one row per step. A step that waits for you shows as <code>waits for you</code>.</p>
+<p>Your agent session can also write a flow for you from a plain request. <code>antctl guide</code> gives agents the commands and examples for that.</p>
+<footer><p>For antctl 0.4.0. <a href="/docs/flows.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.4.0/docs/flows.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

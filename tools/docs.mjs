@@ -1,0 +1,107 @@
+// node tools/docs.mjs <the antctl repo> [tag] : makes public/docs/ from antctl's own docs, as they are at a release.
+// Without a tag it takes the newest release in the repo. Corrections to a released version's docs go on the branch
+// docs-<version> (made from its tag, docs only); when there is one, the pages come from it. Needs `marked` in the folder you run it from.
+// Never edit public/docs/ by hand: the text comes from docs/*.md in github.com/antctl/antctl.
+import { execFileSync } from 'node:child_process'; import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const { marked } = await import(pathToFileURL(createRequire(path.join(process.cwd(), 'x.js')).resolve('marked')).href);
+const [, , repo, asked] = process.argv; if (!repo) { console.log('which antctl repo?'); process.exit(1); }
+const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8' });
+const tag = asked ?? git('tag', '--list', 'v*', '--sort=-v:refname').split('\n')[0].trim(), version = tag.replace(/^v/, '');
+const fixed = `docs-${version}`, ref = git('branch', '--list', fixed).trim() ? fixed : tag;
+const here = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public'), out = path.join(here, 'docs'), site = 'https://antctl.com';
+const source = `https://github.com/antctl/antctl/blob/${ref}/`;
+
+// Order, the name in the list, the title and description for search results.
+const pages = [
+  ['getting-started', 'Getting started', 'Get started with antctl: install it and give the first job', 'Install antctl, check which coding agents are ready, open the UI and give your first job to Claude Code, Codex, Antigravity or OpenCode.', 'Install it, check your machine, give the first job and answer a question.'],
+  ['flows', 'Flows', 'Flows in antctl: several coding agents on one request', 'A flow gives each step of a job to an agent or a command, checks the result and asks you when a decision is needed. How to start, follow and schedule one.', 'Several steps for one request, each done by the agent you chose, with checks between them.'],
+  ['commands', 'Commands', 'antctl commands: every command for running coding agents', 'Every antctl command and what it does: give work to coding agents, look at runs, make agents, set limits, and run flows.', 'Every command and what it does.'],
+  ['the-ui', 'The UI', 'The antctl UI: every coding agent in one tree', 'How to read the antctl terminal UI: sessions, agents, tasks and flow runs in one tree, what each icon means, and all the keys.', 'What the tree shows, what the icons mean, and the keys.'],
+];
+const known = new Set(pages.map(([s]) => s));
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const slug = (s) => plain(s).toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
+/** A link in the docs: to another doc it becomes a page here, to anything else in the repo the file on GitHub. */
+const link = (href, md = false) => {
+  if (/^(https?:|mailto:|#)/.test(href)) return href;
+  const [file, hash] = href.split('#'), name = file.replace(/^\.\//, '').replace(/\.md$/, '');
+  if (known.has(name)) return `${md ? site : ''}/docs/${name}${md ? '.md' : '/'}${hash && !md ? '#' + hash : ''}`;
+  return source + path.posix.normalize('docs/' + file) + (hash ? '#' + hash : '');
+};
+const symbol = /<symbol id="head"[\s\S]*?<\/symbol>/.exec(fs.readFileSync(path.join(here, 'index.html'), 'utf8'))[0];
+
+function read(name) {
+  const md = git('show', `${ref}:docs/${name}.md`), heads = [], used = new Map();
+  const r = new marked.Renderer();
+  r.heading = function ({ tokens, depth }) {
+    const html = this.parser.parseInline(tokens); if (depth === 1) return `<h1>${html}</h1>\n`;
+    let id = slug(html); const n = used.get(id) ?? 0; used.set(id, n + 1); if (n) id += '-' + n;
+    if (depth === 2) heads.push([id, html]);
+    return `<h${depth} id="${id}"><a href="#${id}">${html}</a></h${depth}>\n`;
+  };
+  r.link = function ({ href, tokens }) { return `<a href="${esc(link(href))}">${this.parser.parseInline(tokens)}</a>`; };
+  r.code = ({ text, lang }) => `<div class="code"><pre tabindex="0"><code>${esc(text).split('\n').map((l) => (/^(sh|toml|powershell)$/.test(lang ?? '') ? l.replace(/(^|\s{2,})(#.*)$/, '$1<i>$2</i>') : l)).join('\n')}</code></pre>${lang === 'sh' && !text.includes('\n') ? '<button class="copy" type="button">Copy</button>' : lang === 'toml' && text.includes('\n') ? '<button class="copy corner" type="button">Copy</button>' : ''}</div>\n`;
+  const table = r.table; r.table = function (t) { return `<div class="table" tabindex="0">${table.call(this, t)}</div>`; };
+  return { md, heads, html: marked.parse(md, { renderer: r }), date: git('log', '-1', '--format=%cs', ref, '--', `docs/${name}.md`).trim() };
+}
+const frame = ({ at, title, about, body, side, data, md }) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(about)}">
+<link rel="canonical" href="${site}${at}">${md ? `\n<link rel="alternate" type="text/markdown" href="${md}">` : ''}
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(about)}">
+<meta property="og:image" content="${site}/assets/card.png">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="${site}${at}">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+${JSON.stringify({ '@context': 'https://schema.org', '@graph': data })}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">${symbol}</svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs">${side}</nav>
+<main id="text">
+${body}
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>
+`;
+const list = (name, heads = []) => `<ul>${pages.map(([s, n]) => `<li><a href="/docs/${s}/"${s === name ? ' aria-current="page"' : ''}>${n}</a>${s === name && heads.length ? `<ul>${heads.map(([id, h]) => `<li><a href="#${id}">${h}</a></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>`;
+const crumbs = (...c) => ({ '@type': 'BreadcrumbList', itemListElement: [['antctl', '/'], ['Docs', '/docs/'], ...c].map(([name, at], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + at })) });
+const about = { '@id': site + '/#antctl' }, save = (f, s) => { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.writeFileSync(path.join(out, f), s); };
+
+const map = [];
+pages.forEach(([name, label, title, words]) => {
+  const { md, heads, html, date } = read(name), at = `/docs/${name}/`;
+  const foot = `<footer><p>For antctl ${version}. <a href="/docs/${name}.md">This page as Markdown</a>. <a href="${source}docs/${name}.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>`;
+  save(`${name}/index.html`, frame({ at, title, about: words, md: `/docs/${name}.md`, side: list(name, heads), body: (heads.length > 2 ? html.replace('</h1>\n', `</h1>\n<details class="here"><summary>On this page</summary><ul>${heads.map(([id, h]) => `<li><a href="#${id}">${h}</a></li>`).join('')}</ul></details>\n`) : html) + foot, data: [{ '@type': 'TechArticle', headline: title, description: words, url: site + at, dateModified: date, about, author: { '@type': 'Organization', name: 'antctl', url: site + '/' }, isPartOf: { '@id': site + '/#site' } }, crumbs([label, at])] }));
+  save(`${name}.md`, md.replace(/\]\(([^)\s]+)\)/g, (_, h) => `](${h.startsWith('#') ? h : link(h, true)})`).trimEnd() + `\n\n---\n\nFor antctl ${version}. This page: ${site}${at}\n`);
+  map.push([at, date]);
+});
+save('index.html', frame({
+  at: '/docs/', title: 'antctl docs: run coding agents as one team', about: 'The docs of antctl, the command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together: getting started, flows, commands and the UI.', side: list(''),
+  body: `<h1>antctl docs</h1>\n<p>antctl is a free, open-source command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together on your own machine, on the plans you already have.</p>\n<div class="code"><pre tabindex="0"><code>npm i -g antctl</code></pre><button class="copy" type="button">Copy</button></div>\n<ul class="cards">${pages.map(([s, n, , , short]) => `<li><a href="/docs/${s}/"><b>${n}</b>${short}</a></li>`).join('')}</ul>\n<footer><p>For antctl ${version}. Something wrong or missing? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>`,
+  data: [{ '@type': 'CollectionPage', name: 'antctl docs', url: site + '/docs/', about, isPartOf: { '@id': site + '/#site' } }, crumbs()].map((d, i) => (i ? { ...d, itemListElement: d.itemListElement.slice(0, 2) } : d)),
+}));
+const old = fs.readFileSync(path.join(here, 'sitemap.xml'), 'utf8'), home = /<loc>https:\/\/antctl\.com\/<\/loc><lastmod>(.*?)</.exec(old)[1], newest = map.map(([, d]) => d).sort().at(-1);
+fs.writeFileSync(path.join(here, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['/', home], ['/docs/', newest], ...map].map(([a, d]) => `<url><loc>${site}${a}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// Without the last slash the same page answers with a lasting redirect, not Cloudflare's temporary one.
+fs.writeFileSync(path.join(here, '_redirects'), ['/docs', ...map.map(([a]) => a.slice(0, -1))].map((a) => `${a} ${a}/ 301`).join('\n') + '\n');
+console.log(`${pages.length} docs of antctl ${version}, from ${ref}`);

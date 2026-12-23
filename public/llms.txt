@@ -12,10 +12,10 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 
 ## Docs
 
-- [Getting started](https://raw.githubusercontent.com/antctl/antctl/main/docs/getting-started.md): install, the first run, giving work, answering questions
-- [Flows](https://raw.githubusercontent.com/antctl/antctl/main/docs/flows.md): several steps and agents for one request, with checks between them
-- [Commands](https://raw.githubusercontent.com/antctl/antctl/main/docs/commands.md): every command
-- [The UI](https://raw.githubusercontent.com/antctl/antctl/main/docs/the-ui.md): the tree, an agent's side, the keys
+- [Getting started](https://antctl.com/docs/getting-started.md): install, the first run, giving work, answering questions
+- [Flows](https://antctl.com/docs/flows.md): several steps and agents for one request, with checks between them
+- [Commands](https://antctl.com/docs/commands.md): every command
+- [The UI](https://antctl.com/docs/the-ui.md): the tree, an agent's side, the keys
 - [Security](https://raw.githubusercontent.com/antctl/antctl/main/SECURITY.md): what antctl does not protect against, and how to report a problem
 
 ## Elsewhere
