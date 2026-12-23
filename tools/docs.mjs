@@ -17,17 +17,24 @@ const pages = [
   ['flows', 'Flows', 'Flows in antctl: several coding agents on one request', 'A flow gives each step of a job to an agent or a command, checks the result and asks you when a decision is needed. How to start, follow and schedule one.', 'Several steps for one request, each done by the agent you chose, with checks between them.'],
   ['commands', 'Commands', 'antctl commands: every command for running coding agents', 'Every antctl command and what it does: give work to coding agents, look at runs, make agents, set limits, and run flows.', 'Every command and what it does.'],
   ['the-ui', 'The UI', 'The antctl UI: every coding agent in one tree', 'How to read the antctl terminal UI: sessions, agents, tasks and flow runs in one tree, what each icon means, and all the keys.', 'What the tree shows, what the icons mean, and the keys.'],
+  ['guides/review-with-another-model', 'Another model reviews it', 'Have Gemini or GPT review what Claude Code wrote - antctl', 'Claude writes, your tests run, Gemini reviews, and a failed review goes back to Claude. A flow to copy, a real run, and what it costs.', 'Claude writes, Gemini reviews, and a failed review goes back.'],
+  ['guides/codex-and-gemini-from-claude-code', 'Codex and Gemini from Claude Code', 'Use Codex and Gemini from Claude Code - antctl', 'Stay in your Claude Code session and let it hand work to Codex and Gemini on the plans you already have. What to say, and what a real run brought back.', 'Stay in one session and let it hand work to the others.'],
+  ['guides/parallel-agents', 'Several agents at once', 'Run parallel coding agents with git worktrees - antctl', 'Give Claude, GPT and Gemini jobs in the same project at the same time, each in its own git worktree, then look at the results and merge them.', 'Each agent in its own copy of the project, merged when you say so.'],
+  ['guides/reusable-agents', 'A reusable agent', 'Reusable coding agents with rules and limits - antctl', 'Make a reviewer or a tester once, with its own model, rules, tools and limits, and give it work by name. With a real review it wrote.', 'A reviewer or tester with its own model, rules and limits.'],
+  ['guides/nightly-agent', 'An agent every night', 'Schedule a coding agent to run every night - antctl', 'A flow that runs your tests at night and leaves a short note for the morning. The file to copy, how to turn it on, and what must be running.', 'Runs your tests at night and leaves a note for the morning.'],
+  ['guides/spare-quota', 'Cheap models and spare quota', 'Use cheap models and the AI quota you do not use up - antctl', 'Send small jobs to small models, and let jobs that can wait run when one of your AI plans has quota to spare, before it expires unused.', 'Small jobs on small models, and jobs that wait for spare quota.'],
+  ['guides/set-up-your-tools', 'Set up all four tools', 'Set up Claude Code, Codex, Antigravity and OpenCode - antctl', 'Get all four coding agents ready for antctl on the plans you have: log in, check that they work, and what is special about each on Windows.', 'Log in, check that they work, and what is special about each.'],
 ];
-const known = new Set(pages.map(([s]) => s));
+const known = new Set(pages.map(([s]) => s)), isGuide = ([s]) => s.startsWith('guides/');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const slug = (s) => plain(s).toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
 /** A link in the docs: to another doc it becomes a page here, to anything else in the repo the file on GitHub. */
-const link = (href, md = false) => {
+const link = (href, from, md = false) => {
   if (/^(https?:|mailto:|#)/.test(href)) return href;
-  const [file, hash] = href.split('#'), name = file.replace(/^\.\//, '').replace(/\.md$/, '');
+  const [file, hash] = href.split('#'), full = path.posix.join('docs', path.posix.dirname(from), file), name = full.replace(/^docs\//, '').replace(/\.md$/, '');
   if (known.has(name)) return `${md ? site : ''}/docs/${name}${md ? '.md' : '/'}${hash && !md ? '#' + hash : ''}`;
-  return source + path.posix.normalize('docs/' + file) + (hash ? '#' + hash : '');
+  return source + full + (hash ? '#' + hash : '');
 };
 const symbol = /<symbol id="head"[\s\S]*?<\/symbol>/.exec(fs.readFileSync(path.join(here, 'index.html'), 'utf8'))[0];
 
@@ -40,11 +47,12 @@ function read(name) {
     if (depth === 2) heads.push([id, html]);
     return `<h${depth} id="${id}"><a href="#${id}">${html}</a></h${depth}>\n`;
   };
-  r.link = function ({ href, tokens }) { return `<a href="${esc(link(href))}">${this.parser.parseInline(tokens)}</a>`; };
+  r.link = function ({ href, tokens }) { return `<a href="${esc(link(href, name))}">${this.parser.parseInline(tokens)}</a>`; };
   r.code = ({ text, lang }) => `<div class="code"><pre tabindex="0"><code>${esc(text).split('\n').map((l) => (/^(sh|toml|powershell)$/.test(lang ?? '') ? l.replace(/(^|\s{2,})(#.*)$/, '$1<i>$2</i>') : l)).join('\n')}</code></pre>${lang === 'sh' && !text.includes('\n') ? '<button class="copy" type="button">Copy</button>' : lang === 'toml' && text.includes('\n') ? '<button class="copy corner" type="button">Copy</button>' : ''}</div>\n`;
   const table = r.table; r.table = function (t) { return `<div class="table" tabindex="0">${table.call(this, t)}</div>`; };
   return { md, heads, html: marked.parse(md, { renderer: r }), date: git('log', '-1', '--format=%cs', ref, '--', `docs/${name}.md`).trim() };
 }
+const menu = (side) => `<details class="here menu"><summary>All docs and guides</summary>${side}</details>\n`;
 const frame = ({ at, title, about, body, side, data, md }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,14 +87,16 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': data })}
 <div class="page">
 <nav class="side" aria-label="Docs">${side}</nav>
 <main id="text">
-${body}
+${menu(side)}${body}
 </main>
 </div>
 <script src="/docs/docs.js"></script>
 </body>
 </html>
 `;
-const list = (name, heads = []) => `<ul>${pages.map(([s, n]) => `<li><a href="/docs/${s}/"${s === name ? ' aria-current="page"' : ''}>${n}</a>${s === name && heads.length ? `<ul>${heads.map(([id, h]) => `<li><a href="#${id}">${h}</a></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>`;
+const part = (name, heads, some) => `<ul>${some.map(([s, n]) => `<li><a href="/docs/${s}/"${s === name ? ' aria-current="page"' : ''}>${n}</a>${s === name && heads.length ? `<ul>${heads.map(([id, h]) => `<li><a href="#${id}">${h}</a></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>`;
+const list = (name, heads = []) => `${part(name, heads, pages.filter((p) => !isGuide(p)))}<p>Guides</p>${part(name, heads, pages.filter(isGuide))}`;
+const cards = (some) => `<ul class="cards">${some.map(([s, n, , , short]) => `<li><a href="/docs/${s}/"><b>${n}</b>${short}</a></li>`).join('')}</ul>`;
 const crumbs = (...c) => ({ '@type': 'BreadcrumbList', itemListElement: [['antctl', '/'], ['Docs', '/docs/'], ...c].map(([name, at], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + at })) });
 const about = { '@id': site + '/#antctl' }, save = (f, s) => { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.writeFileSync(path.join(out, f), s); };
 
@@ -95,12 +105,12 @@ pages.forEach(([name, label, title, words]) => {
   const { md, heads, html, date } = read(name), at = `/docs/${name}/`;
   const foot = `<footer><p>For antctl ${version}. <a href="/docs/${name}.md">This page as Markdown</a>. <a href="${source}docs/${name}.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>`;
   save(`${name}/index.html`, frame({ at, title, about: words, md: `/docs/${name}.md`, side: list(name, heads), body: (heads.length > 2 ? html.replace('</h1>\n', `</h1>\n<details class="here"><summary>On this page</summary><ul>${heads.map(([id, h]) => `<li><a href="#${id}">${h}</a></li>`).join('')}</ul></details>\n`) : html) + foot, data: [{ '@type': 'TechArticle', headline: title, description: words, url: site + at, dateModified: date, about, author: { '@type': 'Organization', name: 'antctl', url: site + '/' }, isPartOf: { '@id': site + '/#site' } }, crumbs([label, at])] }));
-  save(`${name}.md`, md.replace(/\]\(([^)\s]+)\)/g, (_, h) => `](${h.startsWith('#') ? h : link(h, true)})`).trimEnd() + `\n\n---\n\nFor antctl ${version}. This page: ${site}${at}\n`);
+  save(`${name}.md`, md.replace(/\]\(([^)\s]+)\)/g, (_, h) => `](${h.startsWith('#') ? h : link(h, name, true)})`).trimEnd() + `\n\n---\n\nFor antctl ${version}. This page: ${site}${at}\n`);
   map.push([at, date]);
 });
 save('index.html', frame({
   at: '/docs/', title: 'antctl docs: run coding agents as one team', about: 'The docs of antctl, the command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together: getting started, flows, commands and the UI.', side: list(''),
-  body: `<h1>antctl docs</h1>\n<p>antctl is a free, open-source command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together on your own machine, on the plans you already have.</p>\n<div class="code"><pre tabindex="0"><code>npm i -g antctl</code></pre><button class="copy" type="button">Copy</button></div>\n<ul class="cards">${pages.map(([s, n, , , short]) => `<li><a href="/docs/${s}/"><b>${n}</b>${short}</a></li>`).join('')}</ul>\n<footer><p>For antctl ${version}. Something wrong or missing? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>`,
+  body: `<h1>antctl docs</h1>\n<p>antctl is a free, open-source command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together on your own machine, on the plans you already have.</p>\n<div class="code"><pre tabindex="0"><code>npm i -g antctl</code></pre><button class="copy" type="button">Copy</button></div>\n${cards(pages.filter((p) => !isGuide(p)))}\n<h2 id="guides">Guides</h2>\n<p>One job each, with commands to copy and what came back in a real run.</p>\n${cards(pages.filter(isGuide))}\n<footer><p>For antctl ${version}. Something wrong or missing? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>`,
   data: [{ '@type': 'CollectionPage', name: 'antctl docs', url: site + '/docs/', about, isPartOf: { '@id': site + '/#site' } }, crumbs()].map((d, i) => (i ? { ...d, itemListElement: d.itemListElement.slice(0, 2) } : d)),
 }));
 const old = fs.readFileSync(path.join(here, 'sitemap.xml'), 'utf8'), home = /<loc>https:\/\/antctl\.com\/<\/loc><lastmod>(.*?)</.exec(old)[1], newest = map.map(([, d]) => d).sort().at(-1);

@@ -64,9 +64,12 @@ async function screens() {
     const side = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     say(flow && three && under && over && side <= 0 && !wrong.length && hosts.size === 1, `${w} wide`, `recordings ${flow && three}, ants ${under && over}, sideways ${side}, hosts ${[...hosts]}, errors ${wrong.join('; ') || 'none'}`);
   }));
-  await Promise.all([1440, 390].flatMap((w) => ['docs/', 'docs/commands/', 'docs/the-ui/', 'docs/flows/', 'docs/getting-started/'].map(async (at) => {
+  const all = [...(await (await get(url + 'sitemap.xml')).text()).matchAll(/antctl\.com\/(docs\/.*?)<\/loc>/g)].map((m) => m[1]);
+  const todo = [1440, 390].flatMap((w) => all.map((at) => [w, at]));
+  await Promise.all([1, 2, 3, 4].map(async () => { for (let next; (next = todo.shift()); ) {
+    const [w, at] = next;
     const p = await b.newPage({ viewport: { width: w, height: 900 } }), wrong = []; p.on('console', (m) => m.type() === 'error' && wrong.push(m.text().slice(0, 120)));
     await p.goto(url + at); const side = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (side > 0) wrong.push('sideways ' + side); if (wrong.length) say(false, `${at} at ${w}`, wrong.join('; ')); await p.close();
-  }))); void b.close();
+  } })); void b.close();
 }
 await Promise.all([words(), docs(), screens()]); console.log(bad ? `${bad} wrong` : 'all fine'); process.exit(bad ? 1 : 0);

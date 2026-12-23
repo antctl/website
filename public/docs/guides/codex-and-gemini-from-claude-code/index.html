@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Codex and Gemini from Claude Code - antctl</title>
+<meta name="description" content="Stay in your Claude Code session and let it hand work to Codex and Gemini on the plans you already have. What to say, and what a real run brought back.">
+<link rel="canonical" href="https://antctl.com/docs/guides/codex-and-gemini-from-claude-code/">
+<link rel="alternate" type="text/markdown" href="/docs/guides/codex-and-gemini-from-claude-code.md">
+<meta property="og:title" content="Use Codex and Gemini from Claude Code - antctl">
+<meta property="og:description" content="Stay in your Claude Code session and let it hand work to Codex and Gemini on the plans you already have. What to say, and what a real run brought back.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/guides/codex-and-gemini-from-claude-code/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Use Codex and Gemini from Claude Code - antctl","description":"Stay in your Claude Code session and let it hand work to Codex and Gemini on the plans you already have. What to say, and what a real run brought back.","url":"https://antctl.com/docs/guides/codex-and-gemini-from-claude-code/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Codex and Gemini from Claude Code","item":"https://antctl.com/docs/guides/codex-and-gemini-from-claude-code/"}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/" aria-current="page">Codex and Gemini from Claude Code</a><ul><li><a href="#set-it-up">Set it up</a></li><li><a href="#ask-for-it-by-name">Ask for it by name</a></li><li><a href="#what-came-back-in-a-real-run">What came back in a real run</a></li><li><a href="#the-same-without-a-session">The same without a session</a></li><li><a href="#requests-that-work-well">Requests that work well</a></li><li><a href="#good-to-know">Good to know</a></li></ul></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/" aria-current="page">Codex and Gemini from Claude Code</a><ul><li><a href="#set-it-up">Set it up</a></li><li><a href="#ask-for-it-by-name">Ask for it by name</a></li><li><a href="#what-came-back-in-a-real-run">What came back in a real run</a></li><li><a href="#the-same-without-a-session">The same without a session</a></li><li><a href="#requests-that-work-well">Requests that work well</a></li><li><a href="#good-to-know">Good to know</a></li></ul></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
+<h1>Use Codex and Gemini from Claude Code</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#set-it-up">Set it up</a></li><li><a href="#ask-for-it-by-name">Ask for it by name</a></li><li><a href="#what-came-back-in-a-real-run">What came back in a real run</a></li><li><a href="#the-same-without-a-session">The same without a session</a></li><li><a href="#requests-that-work-well">Requests that work well</a></li><li><a href="#good-to-know">Good to know</a></li></ul></details>
+<p>You work in Claude Code, and you also pay for ChatGPT or Google AI. With antctl your Claude Code session can hand work to Codex and to Gemini (through Antigravity CLI), wait for them, and bring the answers back to you. You stay in one conversation.</p>
+<h2 id="set-it-up"><a href="#set-it-up">Set it up</a></h2>
+<ol>
+<li><p>Install antctl and check which tools are ready:</p>
+<div class="code"><pre tabindex="0"><code>npm i -g antctl
+antctl doctor</code></pre></div>
+</li>
+<li><p>Start Claude Code in your project, as always. antctl adds nothing to it: no plugin, no server, no change to its settings. Claude Code uses antctl by running its commands.</p>
+</li>
+</ol>
+<h2 id="ask-for-it-by-name"><a href="#ask-for-it-by-name">Ask for it by name</a></h2>
+<p>A session doesn&#39;t know about antctl until you say so. Name it in the request:</p>
+<blockquote>
+<p>Use antctl to ask Codex and Gemini which one thing in price.js they would change first. Then tell me where they agree.</p>
+</blockquote>
+<p>The first time, Claude Code may ask whether it may run <code>antctl</code> commands. If it doesn&#39;t know how to use antctl, tell it to run <code>antctl guide</code> first: one page for agents, with the commands and examples.</p>
+<h2 id="what-came-back-in-a-real-run"><a href="#what-came-back-in-a-real-run">What came back in a real run</a></h2>
+<p>Claude Code put the question to both with <code>antctl ask</code>, compared the answers and checked them in the code. Shortened:</p>
+<blockquote>
+<p>They agree that the first fix belongs in <code>total()</code>&#39;s input validation, but they pick different fields this time.</p>
+<ul>
+<li>Codex: check <code>price</code> with <code>Number.isFinite</code>. <code>{price: Infinity, qty: 1}</code> returns <code>Infinity</code>.</li>
+<li>Gemini: validate <code>qty</code>. <code>[{price: 2, qty: 3}, {price: 5}]</code> returns <code>NaN</code>.</li>
+</ul>
+<p>My view: I&#39;d do <code>qty</code> first, since a simple missing field breaks the whole total.</p>
+</blockquote>
+<p>Asked again, a model may answer differently, as Codex did here. That is a reason to ask more than one.</p>
+<h2 id="the-same-without-a-session"><a href="#the-same-without-a-session">The same without a session</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl ask &quot;Which one thing in price.js would you change first, and why?&quot;</code></pre><button class="copy" type="button">Copy</button></div>
+<p><code>antctl ask</code> sends a question to one model of each vendor at once and prints their answers. They can read the project&#39;s files and change nothing. <code>--lanes</code> names the models, and <code>--judge &lt;model&gt;</code> lets one compare the answers.</p>
+<h2 id="requests-that-work-well"><a href="#requests-that-work-well">Requests that work well</a></h2>
+<ul>
+<li>&quot;Use antctl to have Gemini review my last commit.&quot;</li>
+<li>&quot;Use antctl to let Codex write the tests for this file while we go on here.&quot;</li>
+<li>&quot;With antctl, start the flow second-opinion for this change.&quot; See <a href="/docs/guides/review-with-another-model/">Have another model review it</a>.</li>
+</ul>
+<h2 id="good-to-know"><a href="#good-to-know">Good to know</a></h2>
+<ul>
+<li><strong>Questions come back to your session.</strong> When an agent needs a decision, Claude Code sees it while it waits for the job, or the next time it runs an antctl command. The UI shows it at once.</li>
+<li><strong>Watch it.</strong> Run <code>antctl</code> in a second terminal window to see what each agent is doing.</li>
+<li><strong>Limits.</strong> &quot;Read only&quot; becomes <code>--tools read</code> on the job, as far as the other tool allows it. antctl is not a sandbox: see <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/SECURITY.md">Security</a>.</li>
+<li>A Codex or OpenCode session can do the same: it only has to run antctl&#39;s commands.</li>
+</ul>
+<footer><p>For antctl 0.5.0. <a href="/docs/guides/codex-and-gemini-from-claude-code.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/docs/guides/codex-and-gemini-from-claude-code.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

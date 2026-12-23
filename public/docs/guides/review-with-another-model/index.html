@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Have Gemini or GPT review what Claude Code wrote - antctl</title>
+<meta name="description" content="Claude writes, your tests run, Gemini reviews, and a failed review goes back to Claude. A flow to copy, a real run, and what it costs.">
+<link rel="canonical" href="https://antctl.com/docs/guides/review-with-another-model/">
+<link rel="alternate" type="text/markdown" href="/docs/guides/review-with-another-model.md">
+<meta property="og:title" content="Have Gemini or GPT review what Claude Code wrote - antctl">
+<meta property="og:description" content="Claude writes, your tests run, Gemini reviews, and a failed review goes back to Claude. A flow to copy, a real run, and what it costs.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/guides/review-with-another-model/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Have Gemini or GPT review what Claude Code wrote - antctl","description":"Claude writes, your tests run, Gemini reviews, and a failed review goes back to Claude. A flow to copy, a real run, and what it costs.","url":"https://antctl.com/docs/guides/review-with-another-model/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Another model reviews it","item":"https://antctl.com/docs/guides/review-with-another-model/"}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/" aria-current="page">Another model reviews it</a><ul><li><a href="#the-flow">The flow</a></li><li><a href="#run-it">Run it</a></li><li><a href="#what-happened-in-a-real-run">What happened in a real run</a></li><li><a href="#what-it-costs">What it costs</a></li><li><a href="#good-to-know">Good to know</a></li></ul></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/" aria-current="page">Another model reviews it</a><ul><li><a href="#the-flow">The flow</a></li><li><a href="#run-it">Run it</a></li><li><a href="#what-happened-in-a-real-run">What happened in a real run</a></li><li><a href="#what-it-costs">What it costs</a></li><li><a href="#good-to-know">Good to know</a></li></ul></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
+<h1>Have Gemini or GPT review what Claude Code wrote</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#the-flow">The flow</a></li><li><a href="#run-it">Run it</a></li><li><a href="#what-happened-in-a-real-run">What happened in a real run</a></li><li><a href="#what-it-costs">What it costs</a></li><li><a href="#good-to-know">Good to know</a></li></ul></details>
+<p>A model that checks its own work tends to miss what it missed while writing. A model from another vendor looks with other eyes. With antctl you set that up once, as a flow: Claude writes, your tests run, Gemini reviews. When the review fails, the work goes back to Claude with the review in hand. You decide at the end.</p>
+<p>You need <a href="/docs/getting-started/">antctl</a> with Claude Code and Antigravity CLI logged in. Any other pair works too.</p>
+<h2 id="the-flow"><a href="#the-flow">The flow</a></h2>
+<p>Save this as <code>second-opinion.toml</code>:</p>
+<div class="code"><pre tabindex="0"><code>name = &quot;second-opinion&quot;
+
+[[step]]
+id = &quot;build&quot;
+who = &quot;claude-code/sonnet&quot;
+does = &quot;Make the change you are asked for, with a test. If a review is given, fix what it names and nothing else.&quot;
+gets = [&quot;input&quot;, &quot;review&quot;]
+gives = [&quot;work&quot;]
+tools = &quot;edit&quot;
+
+[[step]]
+id = &quot;test&quot;
+cmd = &quot;npm test&quot;
+next = { pass = &quot;review&quot;, fail = &quot;build&quot; }
+loop = { max = 2 }
+
+[[step]]
+id = &quot;review&quot;
+who = &quot;antigravity/gemini-4-hydrogen&quot;
+does = &quot;Review the changes. Answer fail if there is a bug, or if a function that others can call has no comment that says what it returns. Otherwise answer pass. Name each problem with its file and line.&quot;
+gets = [&quot;input&quot;, &quot;changes&quot;]
+gives = [&quot;review&quot;]
+tools = &quot;read&quot;
+answers = [&quot;pass&quot;, &quot;fail&quot;]
+next = { pass = &quot;keep&quot;, fail = &quot;build&quot; }
+loop = { max = 2 }
+
+[[step]]
+id = &quot;keep&quot;
+who = &quot;you&quot;
+does = &quot;Written by Claude, tested, reviewed by Gemini. Keep it?&quot;
+answers = [&quot;yes&quot;, &quot;no&quot;]</code></pre><button class="copy corner" type="button">Copy</button></div>
+<p>Three things make it work:</p>
+<ul>
+<li><code>gets = [&quot;input&quot;, &quot;changes&quot;]</code> gives the reviewer your request and the diff, so it judges the change and not the whole project.</li>
+<li><code>answers</code> and <code>next</code> make the review count: <code>pass</code> goes on to you, <code>fail</code> goes back to <code>build</code>.</li>
+<li><code>loop</code> stops an endless argument. After two trips back to <code>build</code> in total, from the tests and the review together, the flow stops and asks you.</li>
+</ul>
+<p>Write your own house rules into the reviewer&#39;s <code>does</code>. Here it must fail a function without a comment, a rule the writer isn&#39;t told about.</p>
+<h2 id="run-it"><a href="#run-it">Run it</a></h2>
+<p>In your project&#39;s folder:</p>
+<div class="code"><pre tabindex="0"><code>antctl create flow second-opinion -f second-opinion.toml
+antctl flow start second-opinion --input &quot;Add count(items) to price.js: how many things are in the basket.&quot;</code></pre></div>
+<p>The start prints the run&#39;s id. Follow it in the UI (<code>antctl</code>), or wait until it needs you:</p>
+<div class="code"><pre tabindex="0"><code>antctl flow wait &lt;run&gt; --until you</code></pre><button class="copy" type="button">Copy</button></div>
+<h2 id="what-happened-in-a-real-run"><a href="#what-happened-in-a-real-run">What happened in a real run</a></h2>
+<p>This is <code>antctl flow show &lt;run&gt;</code> for that request on a small sample project, shortened:</p>
+<div class="code"><pre tabindex="0"><code>build pass 1: answered done; 14s
+test pass 1: answered pass (exit); 1s
+review pass 1: answered fail; 11s
+build pass 1 #2: answered done; 9s
+test pass 2 #2: answered pass (exit); 1s
+review pass 2 #2: answered pass; 11s
+keep pass 1: waits for you: `antctl flow answer 4368c4e4 &lt;yes|no&gt;`</code></pre></div>
+<p>Gemini failed the first version: &quot;<code>count(items)</code> at <code>price.js:14</code> lacks a comment describing what it returns.&quot; Claude added the comment, the tests ran again, and the second review passed. <code>antctl flow output &lt;run&gt; review</code> prints the last review in full.</p>
+<p>Then you answer:</p>
+<div class="code"><pre tabindex="0"><code>antctl flow answer &lt;run&gt; yes</code></pre><button class="copy" type="button">Copy</button></div>
+<p>The changes are in your folder, not committed. Your answer is recorded; it doesn&#39;t commit or undo anything by itself.</p>
+<h2 id="what-it-costs"><a href="#what-it-costs">What it costs</a></h2>
+<p>That run used 84,000 tokens across the two plans, for a change of a few lines. A single prompt would have used less. Use a second opinion where a missed mistake is expensive, not for every small edit.</p>
+<h2 id="good-to-know"><a href="#good-to-know">Good to know</a></h2>
+<ul>
+<li>To let GPT review, set <code>who = &quot;codex/&lt;model&gt;&quot;</code> in the review step.</li>
+<li>The reviewer doesn&#39;t run anything with <code>tools = &quot;read&quot;</code>. That is why the tests are a step of their own.</li>
+<li><code>antctl status --lanes</code> lists the models you can name in <code>who</code>.</li>
+</ul>
+<p>More about flows: <a href="/docs/flows/">Flows</a>.</p>
+<footer><p>For antctl 0.5.0. <a href="/docs/guides/review-with-another-model.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/docs/guides/review-with-another-model.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

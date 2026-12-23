@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use cheap models and the AI quota you do not use up - antctl</title>
+<meta name="description" content="Send small jobs to small models, and let jobs that can wait run when one of your AI plans has quota to spare, before it expires unused.">
+<link rel="canonical" href="https://antctl.com/docs/guides/spare-quota/">
+<link rel="alternate" type="text/markdown" href="/docs/guides/spare-quota.md">
+<meta property="og:title" content="Use cheap models and the AI quota you do not use up - antctl">
+<meta property="og:description" content="Send small jobs to small models, and let jobs that can wait run when one of your AI plans has quota to spare, before it expires unused.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/guides/spare-quota/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Use cheap models and the AI quota you do not use up - antctl","description":"Send small jobs to small models, and let jobs that can wait run when one of your AI plans has quota to spare, before it expires unused.","url":"https://antctl.com/docs/guides/spare-quota/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Cheap models and spare quota","item":"https://antctl.com/docs/guides/spare-quota/"}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/" aria-current="page">Cheap models and spare quota</a><ul><li><a href="#send-simple-work-to-a-cheap-model">Send simple work to a cheap model</a></li><li><a href="#leave-jobs-for-quota-you-have-to-spare">Leave jobs for quota you have to spare</a></li><li><a href="#see-where-the-tokens-go">See where the tokens go</a></li><li><a href="#what-to-expect">What to expect</a></li></ul></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/" aria-current="page">Cheap models and spare quota</a><ul><li><a href="#send-simple-work-to-a-cheap-model">Send simple work to a cheap model</a></li><li><a href="#leave-jobs-for-quota-you-have-to-spare">Leave jobs for quota you have to spare</a></li><li><a href="#see-where-the-tokens-go">See where the tokens go</a></li><li><a href="#what-to-expect">What to expect</a></li></ul></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
+<h1>Use cheap models and the AI quota you don&#39;t use up</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#send-simple-work-to-a-cheap-model">Send simple work to a cheap model</a></li><li><a href="#leave-jobs-for-quota-you-have-to-spare">Leave jobs for quota you have to spare</a></li><li><a href="#see-where-the-tokens-go">See where the tokens go</a></li><li><a href="#what-to-expect">What to expect</a></li></ul></details>
+<p>You pay for one or more AI plans by the month. Some weeks the quota runs out on small jobs, other weeks part of it expires unused. antctl helps with both: small work goes to small models, and jobs that can wait run when a plan has quota to spare.</p>
+<h2 id="send-simple-work-to-a-cheap-model"><a href="#send-simple-work-to-a-cheap-model">Send simple work to a cheap model</a></h2>
+<p>Name the model in the job:</p>
+<div class="code"><pre tabindex="0"><code>antctl assign --bare --lane claude-code/haiku --tools read --task &quot;List the TODOs in this project.&quot;</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Or name none. <code>antctl assign &quot;list the TODOs in this project&quot;</code> takes the cheapest model that is ready: one with the tier <code>cheap</code>, else <code>mid</code>, and a <code>strong</code> one only when nothing cheaper is ready. <code>antctl status --lanes</code> shows each model&#39;s tier, and <code>antctl lane tier &lt;model&gt; cheap</code> changes it.</p>
+<p>To use only cheap models until you say otherwise, for example near the end of the week:</p>
+<div class="code"><pre tabindex="0"><code>antctl lane cap all cheap
+antctl lane cap all all     <i># every model again</i></code></pre></div>
+<p>In a <a href="/docs/flows/">flow</a>, give each step the model it needs: a strong one to plan, a cheap one to read a log, and none at all to run the tests.</p>
+<h2 id="leave-jobs-for-quota-you-have-to-spare"><a href="#leave-jobs-for-quota-you-have-to-spare">Leave jobs for quota you have to spare</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl later &quot;List the functions in price.js that no test covers.&quot;</code></pre><button class="copy" type="button">Copy</button></div>
+<p>The job starts when a plan has room, on a cheap or mid model of the plan with the most of it, the one that expires soonest first. A plan counts as spare while less than 70% of it is used; in the last day of a weekly or monthly limit, that is 90%. So what you need yourself stays free.</p>
+<p>It works in a copy of your folder, on a branch, so nothing changes under your hands. In a folder without git, add <code>--tools read</code> or <code>--in-place</code>. <code>antctl later</code> lists what is left and why each job waits:</p>
+<div class="code"><pre tabindex="0"><code>backlog, last 24 hours: 1 done; used 12k tokens on antigravity
+nothing is left for later; `antctl later &quot;&lt;job&gt;&quot;` adds a job</code></pre></div>
+<p>In that run there was room, so the job started at once.</p>
+<h2 id="see-where-the-tokens-go"><a href="#see-where-the-tokens-go">See where the tokens go</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl status              <i># how much of each plan is used, and when it starts anew</i>
+antctl stats --tokens      <i># tokens per model</i></code></pre></div>
+<h2 id="what-to-expect"><a href="#what-to-expect">What to expect</a></h2>
+<ul>
+<li><strong>It isn&#39;t always cheaper.</strong> Several agents on one request use more tokens than one prompt. You save when a cheap model does work a strong one did before, or when quota would have expired.</li>
+<li><strong>A cheap model needs a clear job.</strong> Name the files and say what done means (<code>--done-when</code>). For work that needs judgement, name a strong model.</li>
+<li><strong>The computer has to be awake</strong> for jobs that wait. <code>keep_awake = true</code> under <code>[later]</code> in <code>~/.antctl/colonies/main/antctl.toml</code> keeps it awake while such a job can run, on mains power.</li>
+<li>antctl uses each tool with your own login, within that plan&#39;s limits. It doesn&#39;t raise them.</li>
+</ul>
+<footer><p>For antctl 0.5.0. <a href="/docs/guides/spare-quota.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/docs/guides/spare-quota.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

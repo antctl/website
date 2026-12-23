@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule a coding agent to run every night - antctl</title>
+<meta name="description" content="A flow that runs your tests at night and leaves a short note for the morning. The file to copy, how to turn it on, and what must be running.">
+<link rel="canonical" href="https://antctl.com/docs/guides/nightly-agent/">
+<link rel="alternate" type="text/markdown" href="/docs/guides/nightly-agent.md">
+<meta property="og:title" content="Schedule a coding agent to run every night - antctl">
+<meta property="og:description" content="A flow that runs your tests at night and leaves a short note for the morning. The file to copy, how to turn it on, and what must be running.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/guides/nightly-agent/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Schedule a coding agent to run every night - antctl","description":"A flow that runs your tests at night and leaves a short note for the morning. The file to copy, how to turn it on, and what must be running.","url":"https://antctl.com/docs/guides/nightly-agent/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"An agent every night","item":"https://antctl.com/docs/guides/nightly-agent/"}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/" aria-current="page">An agent every night</a><ul><li><a href="#the-flow">The flow</a></li><li><a href="#turn-it-on">Turn it on</a></li><li><a href="#in-the-morning">In the morning</a></li><li><a href="#what-has-to-be-true-at-0300">What has to be true at 03:00</a></li><li><a href="#the-schedule">The schedule</a></li></ul></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/" aria-current="page">An agent every night</a><ul><li><a href="#the-flow">The flow</a></li><li><a href="#turn-it-on">Turn it on</a></li><li><a href="#in-the-morning">In the morning</a></li><li><a href="#what-has-to-be-true-at-0300">What has to be true at 03:00</a></li><li><a href="#the-schedule">The schedule</a></li></ul></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
+<h1>Run a coding agent every night</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#the-flow">The flow</a></li><li><a href="#turn-it-on">Turn it on</a></li><li><a href="#in-the-morning">In the morning</a></li><li><a href="#what-has-to-be-true-at-0300">What has to be true at 03:00</a></li><li><a href="#the-schedule">The schedule</a></li></ul></details>
+<p>A flow with a schedule starts by itself. This one runs your tests at night and lets a small model write a note for the morning: what changed, what broke, what to look at first.</p>
+<h2 id="the-flow"><a href="#the-flow">The flow</a></h2>
+<p>Save this as <code>nightly-check.toml</code>. <code>project</code> is the name antctl has for your project: <code>antctl project list</code> shows it, and <code>antctl project add shop</code> in the project&#39;s folder adds it.</p>
+<div class="code"><pre tabindex="0"><code>name = &quot;nightly-check&quot;
+when = { schedule = &quot;0 3 * * *&quot;, project = &quot;shop&quot; }   <i># every night at 03:00</i>
+
+[[step]]
+id = &quot;test&quot;
+cmd = &quot;npm test&quot;
+gives = [&quot;test&quot;]
+next = { pass = &quot;read&quot;, fail = &quot;read&quot; }
+
+[[step]]
+id = &quot;read&quot;
+who = &quot;claude-code/haiku&quot;
+does = &quot;Read the last day's commits and the test result. Write at most five lines: what changed, what broke, what to look at first.&quot;
+gets = [&quot;test&quot;]
+gives = [&quot;morning&quot;]
+tools = &quot;shell&quot;</code></pre><button class="copy corner" type="button">Copy</button></div>
+<p>The test step hands what it printed to the next one (<code>gives</code> and <code>gets</code>), and both answers lead there, so you get a note after a failure too.</p>
+<h2 id="turn-it-on"><a href="#turn-it-on">Turn it on</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl create flow nightly-check -f nightly-check.toml
+antctl flow explain nightly-check
+antctl daemon --detach</code></pre></div>
+<p><code>flow explain</code> says in words when it starts. The background helper (<code>daemon</code>) is what starts it, so it has to be running.</p>
+<p>Try it once without waiting for the night:</p>
+<div class="code"><pre tabindex="0"><code>antctl flow start nightly-check --project shop</code></pre><button class="copy" type="button">Copy</button></div>
+<h2 id="in-the-morning"><a href="#in-the-morning">In the morning</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl flow runs
+antctl flow output &lt;run&gt; morning</code></pre></div>
+<p>From a real run, started by its schedule:</p>
+<blockquote>
+<ul>
+<li><strong>Broke:</strong> Nothing. <code>node --test</code> passes 6 of 6, 0 failing.</li>
+<li><strong>Look at first:</strong> The <code>total()</code> error path for items with no price (commit 12dccfa), since it was the last behaviour change.</li>
+</ul>
+</blockquote>
+<p>It took about ten seconds and 17,000 tokens.</p>
+<h2 id="what-has-to-be-true-at-0300"><a href="#what-has-to-be-true-at-0300">What has to be true at 03:00</a></h2>
+<ul>
+<li><strong>The computer is on and awake.</strong> antctl doesn&#39;t wake it.</li>
+<li><strong>The background helper runs.</strong> It isn&#39;t a system service: after a restart of the computer, start it again with <code>antctl daemon --detach</code>.</li>
+<li><strong>You are logged in to the agent tool,</strong> and its plan has quota left.</li>
+</ul>
+<p>A time missed while the helper was off starts the flow once, when the helper is back. A new run waits until the one before has ended.</p>
+<h2 id="the-schedule"><a href="#the-schedule">The schedule</a></h2>
+<p>Five fields, in your local time: minute, hour, day of the month, month, day of the week. <code>0 7 * * 1-5</code> is Monday to Friday at 07:00. Remove the <code>when</code> line to stop it, and save the flow again.</p>
+<p><code>tools = &quot;shell&quot;</code> lets the agent run commands, such as <code>git log</code>. It runs as you while you sleep, so give a nightly agent work that only reads or reports, and look at its changes before you keep them. antctl is not a sandbox: see <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/SECURITY.md">Security</a>.</p>
+<footer><p>For antctl 0.5.0. <a href="/docs/guides/nightly-agent.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/docs/guides/nightly-agent.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

@@ -18,6 +18,16 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 - [The UI](https://antctl.com/docs/the-ui.md): the tree, an agent's side, the keys
 - [Security](https://raw.githubusercontent.com/antctl/antctl/main/SECURITY.md): what antctl does not protect against, and how to report a problem
 
+## Guides
+
+- [Have another model review it](https://antctl.com/docs/guides/review-with-another-model.md): Claude writes, Gemini reviews, a failed review goes back
+- [Use Codex and Gemini from Claude Code](https://antctl.com/docs/guides/codex-and-gemini-from-claude-code.md): one session hands work to the others
+- [Run several agents at once](https://antctl.com/docs/guides/parallel-agents.md): each in its own git worktree, then merge
+- [Make a reusable agent](https://antctl.com/docs/guides/reusable-agents.md): its own model, rules, tools and limits
+- [Run an agent every night](https://antctl.com/docs/guides/nightly-agent.md): a flow on a schedule
+- [Use cheap models and spare quota](https://antctl.com/docs/guides/spare-quota.md): small jobs on small models, and jobs that wait until a plan has room
+- [Set up all four tools](https://antctl.com/docs/guides/set-up-your-tools.md): logging in, checking, and what is special about each
+
 ## Elsewhere
 
 - [Website](https://antctl.com/)

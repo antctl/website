@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run parallel coding agents with git worktrees - antctl</title>
+<meta name="description" content="Give Claude, GPT and Gemini jobs in the same project at the same time, each in its own git worktree, then look at the results and merge them.">
+<link rel="canonical" href="https://antctl.com/docs/guides/parallel-agents/">
+<link rel="alternate" type="text/markdown" href="/docs/guides/parallel-agents.md">
+<meta property="og:title" content="Run parallel coding agents with git worktrees - antctl">
+<meta property="og:description" content="Give Claude, GPT and Gemini jobs in the same project at the same time, each in its own git worktree, then look at the results and merge them.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/guides/parallel-agents/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Run parallel coding agents with git worktrees - antctl","description":"Give Claude, GPT and Gemini jobs in the same project at the same time, each in its own git worktree, then look at the results and merge them.","url":"https://antctl.com/docs/guides/parallel-agents/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Several agents at once","item":"https://antctl.com/docs/guides/parallel-agents/"}]}]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/" aria-current="page">Several agents at once</a><ul><li><a href="#start-them">Start them</a></li><li><a href="#follow-them">Follow them</a></li><li><a href="#look-then-merge">Look, then merge</a></li><li><a href="#good-to-know">Good to know</a></li></ul></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/" aria-current="page">Several agents at once</a><ul><li><a href="#start-them">Start them</a></li><li><a href="#follow-them">Follow them</a></li><li><a href="#look-then-merge">Look, then merge</a></li><li><a href="#good-to-know">Good to know</a></li></ul></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
+<h1>Run several coding agents at once with git worktrees</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#start-them">Start them</a></li><li><a href="#follow-them">Follow them</a></li><li><a href="#look-then-merge">Look, then merge</a></li><li><a href="#good-to-know">Good to know</a></li></ul></details>
+<p>Two agents in the same folder edit over each other. The usual cure is a git worktree for each: its own copy of the project, on its own branch. antctl makes the worktree, runs the agent in it, and merges the result when you say so.</p>
+<h2 id="start-them"><a href="#start-them">Start them</a></h2>
+<p>Commit your work first, and push it if the project has a remote called <code>origin</code>: a new copy starts from the main branch there, so it doesn&#39;t have what you haven&#39;t pushed. Without a remote it starts from your last commit.</p>
+<p>Then give each job its own copy with <code>--worktree fresh</code>. Use models you have; <code>antctl status --lanes</code> lists them:</p>
+<div class="code"><pre tabindex="0"><code>antctl assign --bare --lane claude-code/sonnet --worktree fresh --task &quot;Add a function removeItem(items, name) to price.js, with a test.&quot;
+antctl assign --bare --lane codex/gpt-6-luna --worktree fresh --task &quot;Write USAGE.md: how a shop uses price.js, with one example.&quot;
+antctl assign --bare --lane antigravity/gemini-4-hydrogen --worktree fresh --task &quot;Make total() throw a clear error when an item has no price, with a test.&quot;</code></pre></div>
+<p>Each command prints a task id and returns at once. Without <code>--worktree</code>, a job works in your folder itself.</p>
+<h2 id="follow-them"><a href="#follow-them">Follow them</a></h2>
+<p><code>antctl</code> opens the UI with all three in one tree. In a terminal:</p>
+<div class="code"><pre tabindex="0"><code>antctl status        <i># what runs, what is done, what isn't merged yet</i>
+antctl wait &lt;task&gt;   <i># wait for one, then print its report</i></code></pre></div>
+<p>A finished job says where its work is:</p>
+<div class="code"><pre tabindex="0"><code>made: commit 12dccfa Throw clear error in total() when item has no price
+result: on branch antctl/bare/501afb1a, not in your folder yet
+next: antctl diff 501afb1a · antctl merge 501afb1a</code></pre></div>
+<h2 id="look-then-merge"><a href="#look-then-merge">Look, then merge</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl diff &lt;task&gt;
+antctl merge &lt;task&gt;</code></pre></div>
+<p>This merges the commit into the main branch on your machine and pushes nothing. When a job handed in a pull request instead, it is merged on GitHub.</p>
+<p>In our run all three were merged one after the other. Two of them had changed the same two files in different places, which git put together, and all six tests passed afterwards. Run your tests after the last merge: each agent only tested its own copy.</p>
+<p>If two jobs changed the same lines, nothing is merged and you are told. <code>antctl merge &lt;task&gt; --undo</code> takes back a merge made on your machine.</p>
+<h2 id="good-to-know"><a href="#good-to-know">Good to know</a></h2>
+<ul>
+<li><strong>Split the work by place.</strong> Jobs that touch different parts of the code merge by themselves.</li>
+<li><strong>It needs git.</strong> In a folder without version control there are no worktrees; the job works in the folder itself and says so.</li>
+<li><strong>Where the copies are:</strong> in antctl&#39;s own folder, <code>~/.antctl/colonies/main/work/&lt;project&gt;/</code>, not next to your project. <code>antctl project set &lt;name&gt; --worktrees &lt;folder&gt;</code> puts new ones elsewhere.</li>
+<li><strong>A copy has only what is in git.</strong> Files git ignores, such as a local <code>.env</code>, aren&#39;t there unless the project&#39;s setup brings them.</li>
+<li><strong>Each agent uses its own plan.</strong> The three jobs above used 11,000, 65,000 and 26,000 tokens.</li>
+</ul>
+<footer><p>For antctl 0.5.0. <a href="/docs/guides/parallel-agents.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/docs/guides/parallel-agents.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>
