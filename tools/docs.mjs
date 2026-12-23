@@ -56,6 +56,9 @@ const frame = ({ at, title, about, body, side, data, md }) => `<!DOCTYPE html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(about)}">
 <meta property="og:image" content="${site}/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
 <meta property="og:site_name" content="antctl">
 <meta property="og:url" content="${site}${at}">
 <meta property="og:type" content="article">
