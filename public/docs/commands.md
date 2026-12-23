@@ -29,13 +29,62 @@ These options work on every command:
 | `outputs`              | List what tasks produced and where each output is.                  |
 | `watch`                | Follow an agent live.                                               |
 
-`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/docs-0.4.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer.
+`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.5.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer.
 
 A process given a job with `assign` does it for whoever asked: the report goes to them. Without `--task` it does its usual job.
 
 `answer` and `flow answer` take `--note "<text>"`: when a flow's step waits for you, the next step gets your note too, for example what to change.
 
 While a task runs, `task <id>` shows what its agent does now and did last. `watch <task> --last <n>` also lists what it did in the turn it is in, and the commands still running.
+
+### Work that can wait
+
+`antctl later "<job>"` leaves a job for when one of your plans has quota to spare, so what you pay for doesn't expire unused.
+
+```sh
+antctl later "find dead code and list it"   # adds a job
+antctl later                                # what is left, and why each job waits
+antctl later first <id>                     # this one next
+antctl later drop <id>                      # not any more
+```
+
+- It takes the same options as `antctl assign`. With no model named it runs a cheap or mid model on the plan with the most room, the one that expires soonest first. Name a strong model with `--lane`.
+- It never takes what you need: a plan counts as spare below 70% used. In the last 24 hours of a weekly or monthly limit, when the rest would expire, that is 90%. Set `spare_threshold`, `expiring_threshold` and `expiring_hours` per plan in `lanes.toml`.
+- It works in a copy of your folder, so its result waits on a branch. In a folder without git, add `--tools read` or `--in-place`.
+- `antctl here` and `antctl status` say what it did in the last day.
+- The computer has to be awake. `keep_awake = true` under `[later]` in `antctl.toml` keeps it from going to sleep while a job can run, on mains power.
+
+### Ask several models
+
+`antctl ask "<question>"` sends one question to one model of each vendor at once and prints their answers with their tokens. They can read the project's files and change nothing. Your session then compares the answers for you.
+
+```sh
+antctl ask "is the login safe against replay?"
+antctl ask "which of these two designs?" --lanes claude-code/opus,codex/gpt-6-sol
+antctl ask "which of these two designs?" --judge claude-code/opus   # a model compares them
+```
+
+By default it asks the cheapest ready model of each vendor that may see the project. After 5 minutes it prints what came and names what didn't.
+
+### Agents that stay on
+
+A person normally starts fresh for each task and message. One that is **on** keeps one conversation and goes on in it. Nothing runs and nothing is spent while it waits.
+
+```sh
+antctl on coder --project shop          # one conversation, until you turn it off
+antctl message coder "how does the login work?"
+antctl sleep coder                      # keeps the conversation; what comes waits
+antctl off coder                        # ends it; the agent, its rules and its memory stay
+```
+
+- `antctl assign coder --goal <id> --stay --task "…"` keeps it on after the task, until the goal ends. Two agents that are on in the same goal know of each other and talk by message.
+- `antctl assign coder --fresh --task "…"` starts a conversation of its own, for a job beside it.
+- `antctl status` shows who is on, what it used and when it looks around next.
+- `antctl on coder --check-every 15m --check "new comments on the open pull requests"` makes it look around by itself. With `--check-if "<command>"` it only looks when that command exits 0, so nothing is spent when there is nothing new.
+- `antctl on coder --project shop --find-work --budget 500k` lets it go on finding work, up to that many tokens a day. `--only-wait` stops both.
+- A long conversation starts anew by itself: past 100,000 tokens (`renew_tokens` under `[on]`) the agent writes a note of what was agreed and what is open, and goes on from it. The same happens when its rules change or it moves to another model.
+- Two agents that send each other more than 20 messages with no task, report or file change are put to sleep, and you are asked (`talk_turns` under `[watch]`; 0 turns it off).
+- An agent that gave out work waits with `antctl wait <id>[,<id>…] --end-turn`: its turn ends, nothing runs, and it goes on in the same conversation when a helper has news.
 
 ### Helpers that look odd
 
@@ -136,10 +185,21 @@ A job that needs its own copy of the project works in a git worktree. New worktr
 | `fleet` | Apply or save a whole fleet as one file.                             |
 | `guide` | One page for agents: how to turn a request into a flow or a fleet.   |
 
+### Share a fleet
+
+```sh
+antctl fleet save my-team --share                        # writes a file you can post
+antctl fleet apply -f https://…/my-team.toml --dry-run   # shows one from a link
+```
+
+`--share` leaves out your settings, your projects and their folders, and models only your computer has. It hides known secrets and lists the lines to read before you post the file. antctl sends nothing anywhere.
+
+A fleet from a link is shown first, starting with what can do harm: the commands it runs, agents that can do anything, what starts by itself, and the credentials and sites it asks for. Then comes everything its agents are told. The preview ends with the command that applies exactly that file. If the file changed since, antctl refuses it. Links must be https, and a file is at most 256 KB.
+
 ## Used by agents
 
 `report`, `request`, `escalate` and `lesson` are for the agents antctl runs: they hand in a report, ask for a decision, pass a problem up, or write a lesson.
 
 ---
 
-For antctl 0.4.0. This page: https://antctl.com/docs/commands/
+For antctl 0.5.0. This page: https://antctl.com/docs/commands/

@@ -52,6 +52,7 @@
 <ul>
 <li><code>waits for you</code>: a live agent is waiting for an answer from you.</li>
 <li><code>working now</code>: what runs or is queued.</li>
+<li><code>on, nothing to do</code>: agents that <a href="/docs/commands/#agents-that-stay-on">stay on</a> and wait or sleep. Nothing runs for them. Select one to read its whole conversation.</li>
 <li><code>done</code>: everything that ended, failed and stopped included. Work that waits for your accept, retry or drop is marked <code>to decide</code>.</li>
 </ul>
 <p>Flow runs show their steps, one row per step.</p>
@@ -78,6 +79,10 @@
 <tr>
 <td><code>!</code></td>
 <td>held</td>
+</tr>
+<tr>
+<td><code>◌</code></td>
+<td>on, waiting</td>
 </tr>
 <tr>
 <td><code>✓</code></td>
@@ -183,7 +188,7 @@ Now the login page.
 <h2 id="sessions"><a href="#sessions">Sessions</a></h2>
 <p><code>antctl here</code> lists what runs in a folder and what waits for each open session. <code>antctl leave</code> takes the current session out of antctl without closing it; its open questions go to another session. <code>antctl join</code> brings it back.</p>
 <p>The UI also opens by itself, once, when an agent session starts work in a folder and no UI is open for it: in a new PowerShell window on Windows, in Terminal on macOS, and in the desktop&#39;s terminal on Linux (skipped when none is found). To turn this off, set <code>ui_auto_open = false</code> in <code>~/.antctl/colonies/main/antctl.toml</code>.</p>
-<footer><p>For antctl 0.4.0. <a href="/docs/the-ui.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.4.0/docs/the-ui.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.5.0. <a href="/docs/the-ui.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.5.0/docs/the-ui.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

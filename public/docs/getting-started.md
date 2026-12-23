@@ -16,7 +16,7 @@ When a newer version is on npm, antctl says so once a day, in one line after a c
 
 antctl runs your jobs on agent tools you install and log in to yourself. It supports Claude Code, Codex, Antigravity CLI and OpenCode. Install at least one and log in the way that tool says.
 
-antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (`--tools read`, for example), and antctl applies that as far as the agent tool allows. See [Security](https://github.com/antctl/antctl/blob/docs-0.4.0/SECURITY.md).
+antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (`--tools read`, for example), and antctl applies that as far as the agent tool allows. See [Security](https://github.com/antctl/antctl/blob/v0.5.0/SECURITY.md).
 
 ## Check the machine
 
@@ -98,4 +98,4 @@ antctl daemon --detach
 
 ---
 
-For antctl 0.4.0. This page: https://antctl.com/docs/getting-started/
+For antctl 0.5.0. This page: https://antctl.com/docs/getting-started/

@@ -20,6 +20,7 @@ Under each session the work is in groups, in this order:
 
 - `waits for you`: a live agent is waiting for an answer from you.
 - `working now`: what runs or is queued.
+- `on, nothing to do`: agents that [stay on](https://antctl.com/docs/commands.md) and wait or sleep. Nothing runs for them. Select one to read its whole conversation.
 - `done`: everything that ended, failed and stopped included. Work that waits for your accept, retry or drop is marked `to decide`.
 
 Flow runs show their steps, one row per step.
@@ -32,6 +33,7 @@ Each row has two lines. The first starts with a state icon:
 | `○`  | queued        |
 | `?`  | waits for you |
 | `!`  | held          |
+| `◌`  | on, waiting   |
 | `✓`  | done          |
 | `×`  | failed        |
 | `■`  | stopped       |
@@ -107,4 +109,4 @@ The UI also opens by itself, once, when an agent session starts work in a folder
 
 ---
 
-For antctl 0.4.0. This page: https://antctl.com/docs/the-ui/
+For antctl 0.5.0. This page: https://antctl.com/docs/the-ui/

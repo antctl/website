@@ -121,10 +121,45 @@
 <td>Follow an agent live.</td>
 </tr>
 </tbody></table>
-</div><p><code>assign</code> options include <code>--lane &lt;model&gt;</code> (for example <code>claude-code/haiku</code>), <code>--effort</code>, <code>--tools</code> (<code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code>, <code>full</code>), <code>--done-when</code>, <code>--waits-for</code> and <code>--worktree &lt;which&gt;</code>. By default a job works in the project&#39;s folder; <code>--worktree fresh</code> gives it a new copy to work in (also <code>own</code>, <code>mine</code> or <code>on:&lt;task&gt;</code>). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see <a href="https://github.com/antctl/antctl/blob/docs-0.4.0/SECURITY.md">Security</a>). <code>--expect &lt;time&gt;</code> (<code>90s</code>, <code>10m</code>, <code>2h</code>) says how long the job should take, so you are told when it runs far longer.</p>
+</div><p><code>assign</code> options include <code>--lane &lt;model&gt;</code> (for example <code>claude-code/haiku</code>), <code>--effort</code>, <code>--tools</code> (<code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code>, <code>full</code>), <code>--done-when</code>, <code>--waits-for</code> and <code>--worktree &lt;which&gt;</code>. By default a job works in the project&#39;s folder; <code>--worktree fresh</code> gives it a new copy to work in (also <code>own</code>, <code>mine</code> or <code>on:&lt;task&gt;</code>). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see <a href="https://github.com/antctl/antctl/blob/v0.5.0/SECURITY.md">Security</a>). <code>--expect &lt;time&gt;</code> (<code>90s</code>, <code>10m</code>, <code>2h</code>) says how long the job should take, so you are told when it runs far longer.</p>
 <p>A process given a job with <code>assign</code> does it for whoever asked: the report goes to them. Without <code>--task</code> it does its usual job.</p>
 <p><code>answer</code> and <code>flow answer</code> take <code>--note &quot;&lt;text&gt;&quot;</code>: when a flow&#39;s step waits for you, the next step gets your note too, for example what to change.</p>
 <p>While a task runs, <code>task &lt;id&gt;</code> shows what its agent does now and did last. <code>watch &lt;task&gt; --last &lt;n&gt;</code> also lists what it did in the turn it is in, and the commands still running.</p>
+<h3 id="work-that-can-wait"><a href="#work-that-can-wait">Work that can wait</a></h3>
+<p><code>antctl later &quot;&lt;job&gt;&quot;</code> leaves a job for when one of your plans has quota to spare, so what you pay for doesn&#39;t expire unused.</p>
+<div class="code"><pre tabindex="0"><code>antctl later &quot;find dead code and list it&quot;   <i># adds a job</i>
+antctl later                                <i># what is left, and why each job waits</i>
+antctl later first &lt;id&gt;                     <i># this one next</i>
+antctl later drop &lt;id&gt;                      <i># not any more</i></code></pre></div>
+<ul>
+<li>It takes the same options as <code>antctl assign</code>. With no model named it runs a cheap or mid model on the plan with the most room, the one that expires soonest first. Name a strong model with <code>--lane</code>.</li>
+<li>It never takes what you need: a plan counts as spare below 70% used. In the last 24 hours of a weekly or monthly limit, when the rest would expire, that is 90%. Set <code>spare_threshold</code>, <code>expiring_threshold</code> and <code>expiring_hours</code> per plan in <code>lanes.toml</code>.</li>
+<li>It works in a copy of your folder, so its result waits on a branch. In a folder without git, add <code>--tools read</code> or <code>--in-place</code>.</li>
+<li><code>antctl here</code> and <code>antctl status</code> say what it did in the last day.</li>
+<li>The computer has to be awake. <code>keep_awake = true</code> under <code>[later]</code> in <code>antctl.toml</code> keeps it from going to sleep while a job can run, on mains power.</li>
+</ul>
+<h3 id="ask-several-models"><a href="#ask-several-models">Ask several models</a></h3>
+<p><code>antctl ask &quot;&lt;question&gt;&quot;</code> sends one question to one model of each vendor at once and prints their answers with their tokens. They can read the project&#39;s files and change nothing. Your session then compares the answers for you.</p>
+<div class="code"><pre tabindex="0"><code>antctl ask &quot;is the login safe against replay?&quot;
+antctl ask &quot;which of these two designs?&quot; --lanes claude-code/opus,codex/gpt-6-sol
+antctl ask &quot;which of these two designs?&quot; --judge claude-code/opus   <i># a model compares them</i></code></pre></div>
+<p>By default it asks the cheapest ready model of each vendor that may see the project. After 5 minutes it prints what came and names what didn&#39;t.</p>
+<h3 id="agents-that-stay-on"><a href="#agents-that-stay-on">Agents that stay on</a></h3>
+<p>A person normally starts fresh for each task and message. One that is <strong>on</strong> keeps one conversation and goes on in it. Nothing runs and nothing is spent while it waits.</p>
+<div class="code"><pre tabindex="0"><code>antctl on coder --project shop          <i># one conversation, until you turn it off</i>
+antctl message coder &quot;how does the login work?&quot;
+antctl sleep coder                      <i># keeps the conversation; what comes waits</i>
+antctl off coder                        <i># ends it; the agent, its rules and its memory stay</i></code></pre></div>
+<ul>
+<li><code>antctl assign coder --goal &lt;id&gt; --stay --task &quot;…&quot;</code> keeps it on after the task, until the goal ends. Two agents that are on in the same goal know of each other and talk by message.</li>
+<li><code>antctl assign coder --fresh --task &quot;…&quot;</code> starts a conversation of its own, for a job beside it.</li>
+<li><code>antctl status</code> shows who is on, what it used and when it looks around next.</li>
+<li><code>antctl on coder --check-every 15m --check &quot;new comments on the open pull requests&quot;</code> makes it look around by itself. With <code>--check-if &quot;&lt;command&gt;&quot;</code> it only looks when that command exits 0, so nothing is spent when there is nothing new.</li>
+<li><code>antctl on coder --project shop --find-work --budget 500k</code> lets it go on finding work, up to that many tokens a day. <code>--only-wait</code> stops both.</li>
+<li>A long conversation starts anew by itself: past 100,000 tokens (<code>renew_tokens</code> under <code>[on]</code>) the agent writes a note of what was agreed and what is open, and goes on from it. The same happens when its rules change or it moves to another model.</li>
+<li>Two agents that send each other more than 20 messages with no task, report or file change are put to sleep, and you are asked (<code>talk_turns</code> under <code>[watch]</code>; 0 turns it off).</li>
+<li>An agent that gave out work waits with <code>antctl wait &lt;id&gt;[,&lt;id&gt;…] --end-turn</code>: its turn ends, nothing runs, and it goes on in the same conversation when a helper has news.</li>
+</ul>
 <h3 id="helpers-that-look-odd"><a href="#helpers-that-look-odd">Helpers that look odd</a></h3>
 <p>A helper is a task that another task or session started. It looks odd when one command runs for over 5 minutes, the same command or error comes 3 times, or it takes twice its expected time (without <code>--expect</code>, twice what the helpers started beside it took). Whoever started it is told, and <code>wait</code> comes back with exit code 1 and <code>looks odd</code>.</p>
 <p>Look with <code>task &lt;id&gt;</code>, then do one of these:</p>
@@ -391,9 +426,14 @@
 <td>One page for agents: how to turn a request into a flow or a fleet.</td>
 </tr>
 </tbody></table>
-</div><h2 id="used-by-agents"><a href="#used-by-agents">Used by agents</a></h2>
+</div><h3 id="share-a-fleet"><a href="#share-a-fleet">Share a fleet</a></h3>
+<div class="code"><pre tabindex="0"><code>antctl fleet save my-team --share                        <i># writes a file you can post</i>
+antctl fleet apply -f https://…/my-team.toml --dry-run   <i># shows one from a link</i></code></pre></div>
+<p><code>--share</code> leaves out your settings, your projects and their folders, and models only your computer has. It hides known secrets and lists the lines to read before you post the file. antctl sends nothing anywhere.</p>
+<p>A fleet from a link is shown first, starting with what can do harm: the commands it runs, agents that can do anything, what starts by itself, and the credentials and sites it asks for. Then comes everything its agents are told. The preview ends with the command that applies exactly that file. If the file changed since, antctl refuses it. Links must be https, and a file is at most 256 KB.</p>
+<h2 id="used-by-agents"><a href="#used-by-agents">Used by agents</a></h2>
 <p><code>report</code>, <code>request</code>, <code>escalate</code> and <code>lesson</code> are for the agents antctl runs: they hand in a report, ask for a decision, pass a problem up, or write a lesson.</p>
-<footer><p>For antctl 0.4.0. <a href="/docs/commands.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.4.0/docs/commands.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.5.0. <a href="/docs/commands.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.5.0/docs/commands.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>
