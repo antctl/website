@@ -38,7 +38,6 @@
   for (let n = 0; n < 9; n++) {
     const a = ant();
     a.style.animationDelay = `${-n * 5.1 - (n % 3) * 0.7}s`;
-    a.style.setProperty('--n', n);
     trail.append(a);
   }
   $('.three').append(trail);
@@ -46,7 +45,6 @@
   // Tunnels between the chambers, with ants in them.
   const nest = $('#tunnels');
   const svg = $('svg', nest);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let wide = 0;
   const dig = () => {
     const box = nest.getBoundingClientRect();
@@ -72,7 +70,7 @@
       <path d="${back}" fill="none" stroke="#120a05" stroke-width="30" transform="translate(0 6)"/>
       <path d="${back}" fill="none" stroke="#cfa566" stroke-width="28"/>
       <path d="${d}" fill="none" stroke="#ecc98f" stroke-width="48" stroke-linecap="round"/>
-      ${calm ? '' : [0, 1, 2, 3, 4, 5].map((n) => `<g color="#0a1a13"><use href="#ant" width="42" height="28" x="-21" y="-8"/><animateMotion dur="26s" begin="${-n * 4.4}s" repeatCount="indefinite" rotate="auto" path="${d}"/></g>`).join('')}`;
+      ${[0, 1, 2, 3, 4, 5].map((n) => `<g color="#0a1a13"><use href="#ant" width="42" height="28" x="-21" y="-8"/><animateMotion dur="26s" begin="${-n * 4.4}s" repeatCount="indefinite" rotate="auto" path="${d}"/></g>`).join('')}`;
   };
   dig();
   const digger = new ResizeObserver(dig);

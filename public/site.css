@@ -140,8 +140,6 @@ footer .small { flex-basis: 100%; font-size: 15px; color: #a9c0b3; max-width: 92
   .room:nth-of-type(n) { grid-column: 1 / 12; margin-top: 0; padding: 26px 34px; }
   .room:nth-of-type(even) { grid-column: 2 / 13; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .trail svg, .legs { animation: none; } .trail svg:nth-child(n) { left: calc(var(--n) * 11%); }
-  .win { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.toggle:not(:focus-visible) { position: absolute; width: 1px; min-height: 0; height: 1px; padding: 0; border: 0; clip-path: inset(50%); overflow: hidden; }
+.windows { cursor: pointer; }

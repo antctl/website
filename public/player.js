@@ -106,7 +106,8 @@
       label();
     }
     let held = false;
-    toggle.onclick = () => {
+    // A click on the picture pauses it and plays it on; the button for it shows only to the keyboard.
+    windows.onclick = toggle.onclick = () => {
       held = playing;
       if (playing) pause();
       else play();
@@ -114,8 +115,7 @@
     seek(auto ? 0 : (rest ?? 0));
     label();
     if (auto) {
-      // Plays only while it can be seen, also with animations off in the system: it is text, and Pause is next to it.
-      // The ants and the sliding windows do keep still then.
+      // Plays only while it can be seen.
       const seen = new IntersectionObserver(([e]) => (e.isIntersecting && !held ? play() : pause()), { threshold: 0.25 });
       seen.observe(root);
     }
