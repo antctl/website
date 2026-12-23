@@ -142,6 +142,11 @@ footer .small { flex-basis: 100%; font-size: 15px; color: #a9c0b3; max-width: 92
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .trail svg, .legs { animation: none; } .trail svg:nth-child(n) { left: calc(var(--n) * 11%); }
-  .win { transition: none; }
+  html:not([data-motion]) :is(.trail svg, .legs) { animation: none; }
+  html:not([data-motion]) .trail svg:nth-child(n) { left: calc(var(--n) * 11%); }
+  html:not([data-motion]) .win { transition: none; }
 }
+.begin { position: absolute; inset: 0; z-index: 9; display: grid; place-content: center; border: 0; border-radius: 12px; background: rgb(7 16 12 / .5); cursor: pointer; }
+.begin span { display: flex; align-items: center; gap: 14px; padding: 20px 30px; border-radius: 99px; background: var(--amber); color: var(--ink); font: 700 20px/1 Atkinson, sans-serif; }
+.begin span::before { content: ""; border: solid transparent; border-width: 10px 0 10px 16px; border-left-color: currentColor; }
+.begin:hover span { background: #ffd077; }
