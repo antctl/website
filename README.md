@@ -1,6 +1,7 @@
 # antctl.com
 
-The website of [antctl](https://github.com/antctl/antctl). Static files in `public/`, no build step; Netlify serves them.
+The website of [antctl](https://github.com/antctl/antctl). Static files in `public/`, no build step; Cloudflare serves them
+(`wrangler.jsonc`, `public/_headers`). `npx wrangler deploy` publishes.
 
 - `public/stories.js`: the scenes the page plays: which recording, from which second to which, how fast, and the words.
 - `public/data/`: the recordings, as what changed on screen. Made from `tools/casts/` by `tools/frames.mjs`.
