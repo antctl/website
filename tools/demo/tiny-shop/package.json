@@ -1,0 +1,1 @@
+{ "name": "tiny-shop", "type": "module", "scripts": { "test": "node --test" } }

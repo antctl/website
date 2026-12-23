@@ -1,0 +1,25 @@
+# antctl
+
+> antctl is a free, open-source command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together on your own machine, on the plans you already have. You ask in the agent session you already use; antctl gives each part to an agent, and its terminal UI shows all of it in one tree.
+
+This is not Antrea's antctl, which is a tool for Kubernetes networks. The two are not related.
+
+- Install: `npm i -g antctl`, then `antctl doctor` to see which agent tools and models are ready, then `antctl` for the UI.
+- Needs: Node 24 or newer, and at least one of Claude Code, Codex, Antigravity CLI or OpenCode, installed and logged in. No API keys of its own.
+- Systems: Windows is the main platform, Linux works, macOS is not tested yet.
+- Limits: antctl is not a sandbox. Agents run as your user; a job's tool limits are applied as far as the agent tool allows.
+- Licence: Apache-2.0. An early release (0.x).
+
+## Docs
+
+- [Getting started](https://raw.githubusercontent.com/antctl/antctl/main/docs/getting-started.md): install, the first run, giving work, answering questions
+- [Flows](https://raw.githubusercontent.com/antctl/antctl/main/docs/flows.md): several steps and agents for one request, with checks between them
+- [Commands](https://raw.githubusercontent.com/antctl/antctl/main/docs/commands.md): every command
+- [The UI](https://raw.githubusercontent.com/antctl/antctl/main/docs/the-ui.md): the tree, an agent's side, the keys
+- [Security](https://raw.githubusercontent.com/antctl/antctl/main/SECURITY.md): what antctl does not protect against, and how to report a problem
+
+## Elsewhere
+
+- [Website](https://antctl.com/)
+- [Source code](https://github.com/antctl/antctl)
+- [npm package](https://www.npmjs.com/package/antctl)

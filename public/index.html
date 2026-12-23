@@ -3,20 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>antctl: run your coding agents as one team</title>
-<meta name="claude:search" content="The website of antctl, a command-line tool that runs Claude Code, Codex, Antigravity and OpenCode agents as one team. Visitors watch real terminal recordings replayed as text, see the steps of one request as chambers of an ant nest, and copy the install command. Green, soil brown and sand colours, with walking ants. A product landing page or homepage.">
-<meta name="description" content="Claude Code, Codex, Antigravity and OpenCode, working together on the subscriptions you already pay for. Ask in plain words and watch every agent work. Free and open source.">
+<title>antctl: run Claude Code, Codex and other agents as one team</title>
+<meta name="description" content="A free, open-source command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together on your machine, on the plans you already have.">
 <link rel="canonical" href="https://antctl.com/">
 <meta property="og:title" content="antctl: run your coding agents as one team">
-<meta property="og:description" content="Claude Code, Codex, Antigravity and OpenCode, working together on the subscriptions you already pay for.">
+<meta property="og:description" content="Claude Code, Codex, Antigravity and OpenCode, working together on the plans you already have.">
 <meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
 <meta property="og:url" content="https://antctl.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/touch.png">
 <link rel="preload" href="assets/dela.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://antctl.com/#site",
+   "name": "antctl",
+   "url": "https://antctl.com/",
+   "about": {
+    "@id": "https://antctl.com/#antctl"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://antctl.com/#antctl",
+   "name": "antctl",
+   "url": "https://antctl.com/",
+   "description": "A free, open-source command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together on your own machine, on the plans you already have.",
+   "disambiguatingDescription": "Runs coding agents. Not related to antctl, the Kubernetes networking tool of the Antrea project.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Windows, Linux",
+   "softwareRequirements": "Node.js 24 or newer",
+   "downloadUrl": "https://www.npmjs.com/package/antctl",
+   "softwareHelp": {"@type": "CreativeWork", "url": "https://github.com/antctl/antctl/blob/main/docs/getting-started.md"},
+   "license": "https://www.apache.org/licenses/LICENSE-2.0",
+   "image": "https://antctl.com/assets/logo.png",
+   "screenshot": "https://antctl.com/assets/ui.png",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "sameAs": [
+    "https://github.com/antctl/antctl",
+    "https://www.npmjs.com/package/antctl"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://antctl.com/#questions",
+   "isPartOf": {
+    "@id": "https://antctl.com/#site"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do I need API keys?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. antctl starts the agent tools you have installed and logged in to, so the work runs on the plans you already have."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where does my code go?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "antctl itself sends it nowhere, and its records stay on your machine. Each agent tool talks to its own vendor, as it does when you use it yourself. Once a day the background helper asks npm whether there is a newer antctl; you can turn that off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it save me money?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the work. Simple jobs can go to cheap models, and unused plans can take some of the load. A flow with several agents can also use more tokens than one prompt: what you get for that is a plan, a test and a second opinion."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What can the agents do on my machine?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An agent can do what you can, unless you give it less. A flow’s step or a job can be limited to no tools, reading, editing or running commands, as far as the agent tool allows. antctl is not a sandbox."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it replace Claude Code or Codex?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, it runs them. You keep working in the session you like, and antctl starts the other agents and keeps track of them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this Antrea’s antctl?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Antrea’s antctl is a tool for Kubernetes networks. This antctl runs coding agents, and the two have nothing to do with each other."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it ready?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is an early release, so expect rough edges. Tell us what breaks."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -51,9 +163,9 @@
     <div class="top" id="top">
       <h1>Run your coding agents as one team</h1>
       <div>
-        <p class="lead">Claude Code, Codex, Antigravity and OpenCode, working together on the subscriptions you already pay for. Ask in plain words, and watch every agent work.</p>
+        <p class="lead">antctl is a free, open-source command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together on your own machine, on the plans you already have. Ask in plain words, and watch every agent work.</p>
         <div class="install"><code>npm i -g antctl</code><button class="copy" type="button">Copy</button></div>
-        <p class="fine">Free and open source. Needs Node 24 or newer.</p>
+        <p class="fine">Needs Node 24 or newer.</p>
       </div>
     </div>
   </div>
@@ -105,13 +217,13 @@
   <div class="wrap">
     <h2>What antctl does for you</h2>
     <div class="list">
-      <div><h3>Makes agents from a request</h3><p>Ask your session for a reviewer, a tester or a nightly check. It creates them with antctl, and you can change them later.</p></div>
+      <div><h3>Makes agents from a request</h3><p>Tell your session to make a reviewer, a tester or a nightly check with antctl. You can change them later.</p></div>
       <div><h3>Lets one vendor check another</h3><p>A flow says who does each step and where to go when a check fails.</p></div>
-      <div><h3>Shows everything in one tree</h3><p>Who started what, what is running, what it said. Pick an agent to see its live terminal.</p></div>
+      <div><h3>Shows everything in one tree</h3><p>Who started what, what is running, what it said. Pick an agent to follow what it says and does, live.</p></div>
       <div><h3>Keeps working when you leave</h3><p>Runs belong to a background helper. Close the terminal or the UI and the work goes on.</p></div>
-      <div><h3>Brings questions to you</h3><p>An agent that needs a decision asks in the session its work came from.</p></div>
+      <div><h3>Brings questions to you</h3><p>An agent that needs a decision asks. The question goes to the session its work came from, and waits in the UI and in <code>antctl inbox</code>.</p></div>
       <div><h3>Stays inside your limits</h3><p>Pause a model, limit an agent, or run <code>antctl lane cap all cheap</code> to use only cheap models. Nothing is limited until you say so.</p></div>
-      <div><h3>Remembers what happened</h3><p>Every run, answer and change is in a ledger on your machine. Compare or undo a file’s changes with <code>antctl history</code>.</p></div>
+      <div><h3>Remembers what happened</h3><p>Every run, answer and change is in a ledger on your machine. See and compare changes with <code>antctl history</code>, and undo what it kept a copy of.</p></div>
       <div><h3>Leaves your project clean</h3><p>antctl keeps its own files in <code>~/.antctl</code>, not in your repo.</p></div>
     </div>
   </div>
@@ -127,7 +239,7 @@
     <ol>
       <li><p>Install it</p><div class="install"><code>npm i -g antctl</code><button class="copy" type="button">Copy</button></div></li>
       <li><p>See which agent tools and models are ready</p><div class="install"><code>antctl doctor</code><button class="copy" type="button">Copy</button></div></li>
-      <li><p>Open the UI in a window of its own, then ask your agent session for something</p><div class="install"><code>antctl</code><button class="copy" type="button">Copy</button></div></li>
+      <li><p>Open the UI in a window of its own. Then tell your agent session what to do, and to use antctl for it</p><div class="install"><code>antctl</code><button class="copy" type="button">Copy</button></div></li>
     </ol>
   </div>
 </section>
@@ -139,7 +251,9 @@
       <details open><summary>Do I need API keys?</summary><p>No. antctl starts the agent tools you have installed and logged in to, so the work runs on the plans you already have.</p></details>
       <details><summary>Where does my code go?</summary><p>antctl itself sends it nowhere, and its records stay on your machine. Each agent tool talks to its own vendor, as it does when you use it yourself. Once a day the background helper asks npm whether there is a newer antctl; you can turn that off.</p></details>
       <details><summary>Will it save me money?</summary><p>It depends on the work. Simple jobs can go to cheap models, and unused plans can take some of the load. A flow with several agents can also use more tokens than one prompt: what you get for that is a plan, a test and a second opinion.</p></details>
-      <details><summary>What can the agents do on my machine?</summary><p>An agent can do what you can, unless you give it less. A flow’s step or a job can be limited to no tools, reading, editing or running commands.</p></details>
+      <details><summary>What can the agents do on my machine?</summary><p>An agent can do what you can, unless you give it less. A flow’s step or a job can be limited to no tools, reading, editing or running commands, as far as the agent tool allows. antctl is not a sandbox.</p></details>
+      <details><summary>Does it replace Claude Code or Codex?</summary><p>No, it runs them. You keep working in the session you like, and antctl starts the other agents and keeps track of them.</p></details>
+      <details><summary>Is this Antrea’s antctl?</summary><p>No. Antrea’s antctl is a tool for Kubernetes networks. This antctl runs coding agents, and the two have nothing to do with each other.</p></details>
       <details><summary>Is it ready?</summary><p>It is an early release, so expect rough edges. <a href="https://github.com/antctl/antctl/issues">Tell us what breaks.</a></p></details>
     </div>
   </div>
