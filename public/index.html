@@ -148,6 +148,11 @@
     <g fill="currentColor"><ellipse cx="21" cy="29" rx="18" ry="11.5" transform="rotate(-10 21 29)"/><ellipse cx="47" cy="32" rx="10" ry="7"/><ellipse cx="67" cy="28" rx="10.5" ry="8.5"/></g>
     <ellipse cx="17" cy="24" rx="8" ry="3" fill="#fff" opacity=".16" transform="rotate(-14 17 24)"/>
   </symbol>
+  <symbol id="mail" viewBox="0 0 34 24">
+    <rect x="1.5" y="1.5" width="31" height="21" rx="2.5" fill="#fffaf0" stroke="#0a1a13" stroke-width="2"/>
+    <path d="M2.5 3.5 17 14 31.5 3.5" fill="none" stroke="#0a1a13" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="17" cy="14" r="3.6" fill="#e0682f"/>
+  </symbol>
 </svg>
 
 <header class="sky">
@@ -188,17 +193,23 @@
 <section class="nest" id="how">
   <div class="wrap">
     <div class="head">
-      <h2>One request, five steps, three vendors</h2>
-      <p class="lead">This is the run above. Each step went to the agent chosen for it, and passed its result to the next. You were needed twice: to ask, and to decide.</p>
+      <h2>One request, many steps, many vendors</h2>
+      <p class="lead">This is the run above. Each step went to the agent chosen for it, and passed its result to the next. You were needed twice: to ask, and to decide. An agent can start helpers of its own and write to the others, like email. You can write to any of them.</p>
     </div>
     <div class="tunnels" id="tunnels">
       <svg aria-hidden="true"></svg>
       <article class="room"><h3>Plan</h3><b>Claude Sonnet, 8 seconds</b><p>Reads the project and says which files to touch. It can’t change anything.</p></article>
+      <article class="room side"><h3>Check the plan</h3><b>Gemini 4 Hydrogen</b><p>A second opinion, on the side. It writes to Plan what is missing.</p></article>
       <article class="room"><h3>Build</h3><b>GPT-6 Luna, 24 seconds</b><p>Gets the plan, writes the code and its tests.</p></article>
+      <div class="kids">
+        <div class="kid"><h4>Write tests</h4><span>Claude Haiku</span></div>
+        <div class="kid"><h4>Update README</h4><span>Gemini 4 Hydrogen</span></div>
+      </div>
       <article class="room"><h3>Test</h3><b>npm test, 2 seconds</b><p>A plain command. A failure goes back to Build.</p></article>
       <article class="room"><h3>Review</h3><b>Gemini 4 Hydrogen, 14 seconds</b><p>Checks the changes against the plan. A fail goes back to Build too.</p></article>
       <article class="room"><h3>You decide</h3><b>“Keep it?”</b><p>The question comes to the session you asked in.</p></article>
     </div>
+    <p class="note">The steps from Plan to You decide, their times and results are from the real run, played faster. The check of the plan, the change of model, the helpers and the letters are examples. To write one yourself: <code>antctl message reviewer "Is it safe to ship today?"</code></p>
   </div>
 </section>
 

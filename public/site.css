@@ -77,9 +77,34 @@ nav a:hover { text-decoration: underline; }
 .room h3 { font: 400 25px/1.1 Dela, sans-serif; }
 .room b { font-size: 17px; }
 .room p { font-size: 16px; line-height: 1.4; max-width: 34ch; }
-.room:nth-of-type(1) { grid-column: 1 / 6; } .room:nth-of-type(2) { grid-column: 7 / 13; margin-top: 56px; }
-.room:nth-of-type(3) { grid-column: 2 / 6; } .room:nth-of-type(4) { grid-column: 7 / 12; margin-top: 44px; }
-.room:nth-of-type(5) { grid-column: 4 / 10; background: var(--amber); }
+.room:nth-of-type(1) { grid-area: 1 / 1 / auto / 6; } .room:nth-of-type(2) { grid-area: 1 / 8 / auto / 12; margin-bottom: 26px; }
+.room:nth-of-type(3) { grid-area: 2 / 6 / auto / 10; margin-top: 26px; } .room:nth-of-type(4) { grid-area: 2 / 1 / auto / 5; margin-bottom: 26px; }
+.room:nth-of-type(5) { grid-area: 3 / 7 / auto / 12; margin-top: 10px; } .room:nth-of-type(6) { grid-area: 3 / 1 / auto / 6; margin-top: 44px; background: var(--amber); }
+.room.side { background: var(--sand-dark); }
+.room { transition: box-shadow .4s; } .room.now { box-shadow: 0 0 0 5px var(--amber); } .room.now:nth-of-type(6) { box-shadow: 0 0 0 5px var(--paper); }
+.room b { font-variant-numeric: tabular-nums; }
+/* a small tick after the name of what is done; it takes no room, so nothing moves when it comes */
+.room h3::after, .kid h4::after { content: ''; display: inline-block; width: 20px; height: 20px; margin: 0 -28px 0 8px; vertical-align: -1px; background: url(assets/tick.svg) center / contain no-repeat; transform: scale(0); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.kid h4::after { width: 14px; height: 14px; margin: 0 -19px 0 5px; }
+.done h3::after, .done h4::after { transform: none; }
+
+/* helpers a step starts: small rooms outside it, each on one thin tunnel */
+.kids { grid-area: 2 / 11 / auto / 13; justify-self: end; width: min(100% - 14px, 172px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; margin-block: 34px -4px; position: relative; }
+.kid { background: var(--sand-dark); color: var(--ink); min-height: 82px; padding: 12px 12px 14px; display: flex; flex-direction: column; justify-content: center; text-align: center; border-radius: 52% 48% 55% 45% / 48% 58% 42% 52%; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1) .25s, opacity .3s .25s, box-shadow .4s; }
+.kid:nth-child(2) { margin-left: -8px; margin-right: 8px; }
+.kid h4 { font: 400 15px/1.15 Dela, sans-serif; margin: 0 0 3px; } .kid span { font-size: 14px; line-height: 1.25; }
+.kid.now { box-shadow: 0 0 0 4px var(--amber); }
+.kid.gone { transform: scale(.2); opacity: 0; transition-delay: 0s; }
+.twig { fill: none; stroke-dasharray: 1; transition: stroke-dashoffset .45s; } .twig.gone { stroke-dashoffset: 1; }
+
+/* letters: an ant brings one, it opens at the edge of the chamber */
+.slip { position: absolute; z-index: 2; width: 236px; background: #fffaf0; color: var(--ink); padding: 9px 14px 11px; border-radius: 5px; text-align: left; font-size: 16px; line-height: 1.35; box-shadow: 0 8px 22px #0007; opacity: 0; transform: translateY(14px) rotate(-6deg) scale(.85); transition: opacity .35s, transform .45s cubic-bezier(.3, 1.5, .5, 1); pointer-events: none; }
+.slip.open { opacity: 1; transform: rotate(-1.4deg); }
+.slip strong { display: block; font-size: 15px; }
+.room:nth-of-type(1) .slip { left: 78%; top: -26px; } .room:nth-of-type(2) .slip { right: -44px; top: -54px; }
+.room:nth-of-type(3) .slip { left: 62%; top: -58px; } .room:nth-of-type(5) .slip { right: -24px; bottom: -52px; }
+.room:nth-of-type(6) .slip { left: -10px; bottom: -52px; }
+.nest .note { margin-top: 78px; } .nest .note code { color: var(--paper); font-size: .9em; overflow-wrap: anywhere; }
 
 /* three at once */
 .three { position: relative; overflow: clip; background: var(--leaf-deep); color: #fff; padding-block: clamp(60px, 8vw, 110px); }
@@ -116,7 +141,7 @@ footer .small { flex-basis: 100%; font-size: 15px; color: #a9c0b3; max-width: 92
 /* the ants */
 .ant { color: var(--ink); }
 .trail { position: absolute; left: 0; right: 0; bottom: -2px; height: 34px; pointer-events: none; }
-.trail svg { position: absolute; bottom: 0; width: 46px; height: 30px; animation: walk 46s linear infinite; }
+.trail svg { overflow: visible; position: absolute; bottom: 0; width: 46px; height: 30px; animation: walk 46s linear infinite; }
 @keyframes walk { from { left: -60px; } to { left: calc(100% + 60px); } }
 .legs { animation: legs .34s steps(2) infinite; }
 @keyframes legs { 50% { transform: skewX(14deg); } }
@@ -125,6 +150,9 @@ footer .small { flex-basis: 100%; font-size: 15px; color: #a9c0b3; max-width: 92
   .top, .nest .head, .start .grid, .ask .grid { grid-template-columns: minmax(0, 1fr); }
   .bighead { width: 90vw; top: 40px; }
   .nest .head { margin-bottom: 70px; }
+  .room { padding-inline: 24px; } .room b { font-size: 16px; }
+  .kid { padding-inline: 20px; } .kid h4 { font-size: 13px; } .kid h4::after { width: 12px; height: 12px; margin: 0 -16px 0 4px; }
+  .slip { width: 200px; }
   .list { gap: 30px; }
 }
 @media (max-width: 700px) {
@@ -137,8 +165,14 @@ footer .small { flex-basis: 100%; font-size: 15px; color: #a9c0b3; max-width: 92
   .stage[data-who=ui] .you { transform: translateY(calc(100% + 40px)); }
   .foot { margin-top: 14px; align-items: flex-start; min-height: 66px; }
   .tunnels { row-gap: 46px; }
-  .room:nth-of-type(n) { grid-column: 1 / 12; margin-top: 0; padding: 26px 34px; }
+  .room:nth-of-type(n) { grid-area: auto / 1 / auto / 12; margin-block: 0; padding: 26px 24px; }
   .room:nth-of-type(even) { grid-column: 2 / 13; }
+  .kids { grid-area: auto / 8 / auto / 13; width: 100%; margin-block: -62px -30px; }
+  .room.side:nth-of-type(n) { grid-column: 5 / 13; padding: 24px 22px; }
+  .tunnels { row-gap: 84px; }
+  .slip { width: 236px; } .nest .note { margin-top: 92px; }
+  .room:nth-of-type(n) .slip { inset: calc(100% - 14px) auto auto 0; }
+  .room:nth-of-type(even) .slip { inset: calc(100% - 14px) 0 auto auto; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .toggle:not(:focus-visible) { position: absolute; width: 1px; min-height: 0; height: 1px; padding: 0; border: 0; clip-path: inset(50%); overflow: hidden; }
