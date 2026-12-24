@@ -16,7 +16,7 @@ When a newer version is on npm, antctl says so once a day, in one line after a c
 
 antctl runs your jobs on agent tools you install and log in to yourself. It supports Claude Code, Codex, Antigravity CLI and OpenCode. Install at least one and log in the way that tool says.
 
-antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (`--tools read`, for example), and antctl applies that as far as the agent tool allows. See [Security](https://github.com/antctl/antctl/blob/v0.6.0/SECURITY.md).
+antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (`--tools read`, for example), and antctl applies that as far as the agent tool allows. See [Security](https://github.com/antctl/antctl/blob/v0.7.0/SECURITY.md).
 
 ## Check the machine
 
@@ -62,6 +62,25 @@ antctl assign --bare --lane claude-code/haiku --task "list the TODOs"
 
 `antctl status --lanes` lists the models on this machine.
 
+## Learn from your past work
+
+`antctl sync` reads how you worked in this folder before. It then proposes a project, persons, processes, flows and settings. Nothing is made without your OK.
+
+You don't have to remember it. The first time an agent session uses antctl in a folder with past sessions, antctl tells the session to ask you. The session asks you once, after it finishes what you asked for. Answer yes or not now:
+
+```sh
+antctl sync --setup-answer yes   # yes, look and suggest
+antctl sync --setup-answer no    # not now
+```
+
+It reads:
+
+- the past sessions of your agent tools in this folder, at most the newest 20;
+- the instruction files of the folder and your tools' memory for it;
+- the folder's commits.
+
+Secrets are removed from what it reads. You can also run `antctl sync` yourself at any time. `antctl sync --list` shows what it would read and starts nothing.
+
 ## Watching it
 
 - Open the UI with `antctl`. Pick an agent in the tree to follow what it says and does.
@@ -88,6 +107,9 @@ A finished task may wait for your decision. `antctl task <id> accept` takes it. 
 
 ## What to try next
 
+A ready setup is the quickest start: one command makes a flow or a person for a common job, with the models you have.
+
+- [Ready setups](https://antctl.com/docs/setups.md): what each one makes, and the command that makes it
 - [Have Gemini or GPT review what Claude Code wrote](https://antctl.com/docs/guides/review-with-another-model.md)
 - [Use Codex and Gemini from Claude Code](https://antctl.com/docs/guides/codex-and-gemini-from-claude-code.md)
 - [Run several agents at once with git worktrees](https://antctl.com/docs/guides/parallel-agents.md)
@@ -104,4 +126,4 @@ antctl daemon --detach
 
 ---
 
-For antctl 0.6.0. This page: https://antctl.com/docs/getting-started/
+For antctl 0.7.0. This page: https://antctl.com/docs/getting-started/

@@ -29,7 +29,7 @@ These options work on every command:
 | `outputs`              | List what tasks produced and where each output is.                  |
 | `watch`                | Follow an agent live.                                               |
 
-`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.6.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer.
+`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.7.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer.
 
 A process given a job with `assign` does it for whoever asked: the report goes to them. Without `--task` it does its usual job.
 
@@ -124,6 +124,8 @@ The numbers are settings, under `[watch]` in `~/.antctl/colonies/main/antctl.tom
 | `leave`    | Take this session out of antctl without closing it.                      |
 | `join`     | Bring this session back.                                                 |
 
+In a folder that was never set up and has past agent sessions, `guide`, `here` and the end of other commands ask your agent session to ask you about `sync`.
+
 ## Your team
 
 | Command             | What it does                                         |
@@ -166,7 +168,7 @@ A job that needs its own copy of the project works in a git worktree. New worktr
 | `limit`                         | Set or remove a limit on a person, process or project.                                                            |
 | `grant`, `revoke`, `credential` | Give an agent a credential, a site or a person to run as; take it back; store a value in your OS credential store. |
 | `mods`                          | List modifications.                                                                                               |
-| `sync`                          | Set this folder up from its history, or sync what is new.                                                         |
+| `sync`                          | Learn from this folder's past work, or sync what is new; it can also propose a ready setup. See [Getting started](https://antctl.com/docs/getting-started.md). |
 
 ## Running
 
@@ -184,7 +186,18 @@ A job that needs its own copy of the project works in a git worktree. New worktr
 | ------- | -------------------------------------------------------------------- |
 | `flow`  | Check, explain, list, start and follow flows. See [Flows](https://antctl.com/docs/flows.md). |
 | `fleet` | Apply or save a whole fleet as one file.                             |
-| `guide` | One page for agents: how to turn a request into a flow or a fleet.   |
+| `setups` | The ready setups for this folder: show one, or use it. See [Ready setups](https://antctl.com/docs/setups.md). |
+| `guide` | One page for agents: how to work with antctl, flows and fleets.      |
+
+### Ready setups
+
+```sh
+antctl setups                         # the ready setups for this folder, and what each needs
+antctl setups show <name>             # what one would make, and what can do harm
+antctl setups use <name>              # make it: all of its parts, or none
+```
+
+`show` and `use` take `--model <slot>=<model>` for the model of one slot, `--set <blank>=<text>` for the answer to one question, and `--name <part>=<name>` for another name for one part. Each can repeat.
 
 ### Share a fleet
 
@@ -203,4 +216,4 @@ A fleet from a link is shown first, starting with what can do harm: the commands
 
 ---
 
-For antctl 0.6.0. This page: https://antctl.com/docs/commands/
+For antctl 0.7.0. This page: https://antctl.com/docs/commands/

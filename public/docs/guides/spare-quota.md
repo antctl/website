@@ -54,4 +54,4 @@ antctl stats --tokens      # tokens per model
 
 ---
 
-For antctl 0.6.0. This page: https://antctl.com/docs/guides/spare-quota/
+For antctl 0.7.0. This page: https://antctl.com/docs/guides/spare-quota/

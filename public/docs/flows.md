@@ -85,7 +85,7 @@ The schedule has five fields: minute, hour, day of the month, month and day of t
 
 ## The commands
 
-Flows are files. antctl comes with examples (for instance `summary`, `nightly-check` and `plan-build-review`).
+Flows are files. antctl comes with an example, `summary`. Ready flows, with the models you have, come from `antctl setups`: see [Ready setups](https://antctl.com/docs/setups.md).
 
 ```sh
 antctl flow list                  # your flows, then the examples and how to copy each
@@ -111,4 +111,4 @@ Your agent session can also write a flow for you from a plain request. `antctl g
 
 ---
 
-For antctl 0.6.0. This page: https://antctl.com/docs/flows/
+For antctl 0.7.0. This page: https://antctl.com/docs/flows/

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready setups in antctl: flows and agents you can use as they are</title>
+<meta name="description" content="The flows and agents that come with antctl: when each one fits, what it needs, which models it asks for, and the command that sets it up.">
+<link rel="canonical" href="https://antctl.com/docs/setups/">
+<link rel="alternate" type="text/markdown" href="/docs/setups.md">
+<meta property="og:title" content="Ready setups in antctl: flows and agents you can use as they are">
+<meta property="og:description" content="The flows and agents that come with antctl: when each one fits, what it needs, which models it asks for, and the command that sets it up.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/setups/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Ready setups in antctl: flows and agents you can use as they are","description":"The flows and agents that come with antctl: when each one fits, what it needs, which models it asks for, and the command that sets it up.","url":"https://antctl.com/docs/setups/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Ready setups","item":"https://antctl.com/docs/setups/"}]}]}
+</script>
+</head>
+<body>
+<span id="newtab" hidden>opens in a new tab</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl" target="_blank" rel="noopener" aria-describedby="newtab">npm</a><a href="https://github.com/antctl/antctl" target="_blank" rel="noopener" aria-describedby="newtab">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/" aria-current="page">Ready setups</a><ul><li><a href="#nightly-check">nightly-check</a></li><li><a href="#parallel-agents">parallel-agents</a></li><li><a href="#plan-build-review">plan-build-review</a></li><li><a href="#reviewer">reviewer</a></li><li><a href="#second-opinion">second-opinion</a></li></ul></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/" aria-current="page">Ready setups</a><ul><li><a href="#nightly-check">nightly-check</a></li><li><a href="#parallel-agents">parallel-agents</a></li><li><a href="#plan-build-review">plan-build-review</a></li><li><a href="#reviewer">reviewer</a></li><li><a href="#second-opinion">second-opinion</a></li></ul></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
+<!-- Generated from examples/setups/ by scripts/setups-doc.mjs: change those, not this file. --><h1>Ready setups</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#nightly-check">nightly-check</a></li><li><a href="#parallel-agents">parallel-agents</a></li><li><a href="#plan-build-review">plan-build-review</a></li><li><a href="#reviewer">reviewer</a></li><li><a href="#second-opinion">second-opinion</a></li></ul></details>
+<p>A setup is a ready way to work with antctl: a flow or an agent, with the models it asks for. Each one says when it fits and what it needs. Nothing is active until you pick one, and what it makes is then yours to change.</p>
+<div class="code"><pre tabindex="0"><code>antctl setups                <i># the list</i>
+antctl setups show &lt;name&gt;    <i># what one would make</i>
+antctl setups use &lt;name&gt;     <i># set it up</i></code></pre></div>
+<p>Options of <code>show</code> and <code>use</code>:</p>
+<ul>
+<li><code>--model &lt;slot&gt;=&lt;model&gt;</code> picks the model for one of its slots.</li>
+<li><code>--set &lt;blank&gt;=&lt;text&gt;</code> answers one of its questions.</li>
+<li><code>--name &lt;part&gt;=&lt;name&gt;</code> gives a part another name.</li>
+</ul>
+<h2 id="nightly-check"><a href="#nightly-check">nightly-check</a></h2>
+<p>Runs your tests on a schedule and writes a short note for the morning.</p>
+<p><strong>Fits:</strong> A project that changes daily, where you want to know each morning what broke.</p>
+<p><strong>Needs:</strong> a project in git.</p>
+<p><strong>Models:</strong></p>
+<ul>
+<li>reader: a cheap model, reads the result and the day&#39;s commits, and writes the note</li>
+</ul>
+<p><strong>Asks:</strong></p>
+<ul>
+<li>when: When should it start? Five fields: minute, hour, day, month, weekday (default: <code>0 3 * * *</code>)</li>
+<li>test: Which command runs this project&#39;s tests?</li>
+</ul>
+<p><strong>Use it:</strong> <code class="long">antctl setups use nightly-check --set test=&quot;&lt;text&gt;&quot;</code>. Then start it:</p>
+<p><code>antctl flow start nightly-check</code></p>
+<p>That tries it at once. For the schedule the background helper has to run: antctl daemon --detach.</p>
+<p><strong>A real run used:</strong> one night of a small project: 24k tokens, 20k of them re-read from the cache, in 10 seconds, on claude-code/haiku</p>
+<p>More in <a href="/docs/guides/nightly-agent/">the guide</a>.</p>
+<h2 id="parallel-agents"><a href="#parallel-agents">parallel-agents</a></h2>
+<p>A builder for several small jobs at once, each in its own copy of the project.</p>
+<p><strong>Fits:</strong> Several small jobs that touch different parts of the code.</p>
+<p><strong>Needs:</strong> a project in git.</p>
+<p><strong>Models:</strong></p>
+<ul>
+<li>builder: a mid model, builds each job</li>
+</ul>
+<p><strong>Use it:</strong> <code>antctl setups use parallel-agents</code>. Then start it:</p>
+<p><code class="long">antctl assign parallel-builder --worktree fresh --task &quot;&lt;job&gt;&quot;</code></p>
+<p>Once per job. When one is done, look at it with antctl diff &lt;task&gt; and take it with antctl merge &lt;task&gt;.</p>
+<p><strong>A real run used:</strong> two small jobs at once: 99k tokens, 84k of them re-read from the cache, in 14 seconds, on claude-code/haiku</p>
+<p>More in <a href="/docs/guides/parallel-agents/">the guide</a>.</p>
+<h2 id="plan-build-review"><a href="#plan-build-review">plan-build-review</a></h2>
+<p>A plan with a second look, your go, then build, test and review.</p>
+<p><strong>Fits:</strong> Bigger changes, where you want to see the plan before anything is built.</p>
+<p><strong>Needs:</strong> models from 2 vendors and a project in git.</p>
+<p><strong>Models:</strong></p>
+<ul>
+<li>planner: a strong model, plans the change</li>
+<li>checker: a mid model of another vendor than planner, looks at the plan and reviews the work</li>
+<li>builder: a mid model, builds it</li>
+</ul>
+<p><strong>Asks:</strong></p>
+<ul>
+<li>test: Which command runs this project&#39;s tests?</li>
+</ul>
+<p><strong>Use it:</strong> <code class="long">antctl setups use plan-build-review --set test=&quot;&lt;text&gt;&quot;</code>. Then start it:</p>
+<p><code class="long">antctl flow start plan-build-review --input &quot;&lt;what to change&gt;&quot;</code></p>
+<p><strong>A real run used:</strong> one small function, three times: 65k to 78k tokens, 39k to 54k of them re-read from the cache, in about 50 seconds without the wait for your go, on claude-code/haiku and codex/gpt-6-luna</p>
+<p>More in <a href="/docs/flows/">the guide</a>.</p>
+<h2 id="reviewer"><a href="#reviewer">reviewer</a></h2>
+<p>A reviewer that finds bugs and says how bad each one is.</p>
+<p><strong>Fits:</strong> You often ask for a review and type the same instructions each time.</p>
+<p><strong>Needs:</strong> one model, nothing else.</p>
+<p><strong>Models:</strong></p>
+<ul>
+<li>reviewer: a cheap model, reviews what you give it</li>
+</ul>
+<p><strong>Use it:</strong> <code>antctl setups use reviewer</code>. Then start it:</p>
+<p><code class="long">antctl assign reviewer --task &quot;Review &lt;file&gt;.&quot; --done-when &quot;Every finding is in the summary, with its file and line and how bad it is.&quot;</code></p>
+<p><strong>A real run used:</strong> one short file: 20k tokens, 10k of them re-read from the cache, in 12 seconds, on codex/gpt-6-luna</p>
+<p>More in <a href="/docs/guides/reusable-agents/">the guide</a>.</p>
+<h2 id="second-opinion"><a href="#second-opinion">second-opinion</a></h2>
+<p>One model writes, your tests run, a model of another vendor reviews, you decide.</p>
+<p><strong>Fits:</strong> Changes where a missed mistake is expensive.</p>
+<p><strong>Needs:</strong> models from 2 vendors and a project in git.</p>
+<p><strong>Models:</strong></p>
+<ul>
+<li>writer: a mid model, writes the change</li>
+<li>reviewer: a cheap model of another vendor than writer, reviews it</li>
+</ul>
+<p><strong>Asks:</strong></p>
+<ul>
+<li>test: Which command runs this project&#39;s tests?</li>
+</ul>
+<p><strong>Use it:</strong> <code class="long">antctl setups use second-opinion --set test=&quot;&lt;text&gt;&quot;</code>. Then start it:</p>
+<p><code class="long">antctl flow start second-opinion --input &quot;&lt;what to change&gt;&quot;</code></p>
+<p><strong>A real run used:</strong> one small function: 35k tokens when it passed at once, 111k when the reviewer sent it back twice, on claude-code/haiku and codex/gpt-6-luna</p>
+<p>More in <a href="/docs/guides/review-with-another-model/">the guide</a>.</p>
+<footer><p>For antctl 0.7.0. <a href="/docs/setups.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.7.0/docs/setups.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>
