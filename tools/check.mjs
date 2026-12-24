@@ -6,6 +6,8 @@ const { chromium } = createRequire(path.join(process.cwd(), 'x.js'))('playwright
 const url = new URL(process.argv[2] ?? 'https://antctl.com/').href, home = 'https://antctl.com/', live = url === home;
 let bad = 0; const say = (ok, what, more = '') => { if (!ok) bad++; console.log(ok ? 'ok   ' : 'WRONG', what, more); };
 const get = (u, o = {}) => fetch(u, { redirect: 'manual', signal: AbortSignal.timeout(15000), ...o });
+/** Links that leave the site but don't open in a new tab. */
+const stay = (html) => [...html.matchAll(/<a [^>]*href="(https?:\/\/(?!antctl\.com)[^"]+)"[^>]*>/g)].filter((m) => !/target="_blank"/.test(m[0]) || !html.includes('id="newtab"')).map((m) => m[1]);
 const clean = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 async function words() {
@@ -18,6 +20,7 @@ async function words() {
   say(about.length > 70 && about.length <= 165, 'description', `${about.length} signs`);
   say(one(/rel="canonical" href="(.*?)"/) === home, 'canonical address');
   say((html.match(/<h1/g) ?? []).length === 1, 'one h1');
+  say(!stay(html).length, 'outside links open in a new tab', stay(html).join(' '));
   const shown = clean(html.replace(/<script[\s\S]*?<\/script>/g, ''));
   const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { const d = JSON.parse(m[1]); return d['@graph'] ?? [d]; });
   say(data.length > 0, 'structured data', data.map((d) => d['@type']).join(', '));
@@ -42,6 +45,7 @@ async function docs() {
     if (status !== 200) wrong.push(status); if (titles.has(title) || !title || title.length > 65) wrong.push('title: ' + title); titles.add(title);
     if (about.length < 60 || about.length > 165) wrong.push('description ' + about.length); if (one(/rel="canonical" href="(.*?)"/) !== home + at) wrong.push('canonical');
     if ((html.match(/<h1/g) ?? []).length !== 1) wrong.push('h1'); try { JSON.parse(one(/ld\+json">([\s\S]*?)<\/script>/)); } catch { wrong.push('structured data'); }
+    for (const l of stay(html)) wrong.push('same tab: ' + l);
     const ids = new Set([...html.matchAll(/ id="(.*?)"/g)].map((m) => m[1]));
     for (const [, h] of html.matchAll(/ href="([^"]+)"/g)) {
       if (h.startsWith('#')) { if (!ids.has(h.slice(1))) wrong.push(h); } else if (h.startsWith('/')) { const [p, id] = h.split('#'), [s, t] = await load(p); if (s !== 200 || (id && !t.includes(` id="${id}"`))) wrong.push(h); }

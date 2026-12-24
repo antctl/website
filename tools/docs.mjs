@@ -53,7 +53,9 @@ function read(name) {
   return { md, heads, html: marked.parse(md, { renderer: r }), date: git('log', '-1', '--format=%cs', ref, '--', `docs/${name}.md`).trim() };
 }
 const menu = (side) => `<details class="here menu"><summary>All docs and guides</summary>${side}</details>\n`;
-const frame = ({ at, title, about, body, side, data, md }) => `<!DOCTYPE html>
+// Links that leave antctl.com open in a new tab, and say so to screen readers.
+const away = (html) => html.replace(/<a href="https?:\/\/(?!antctl\.com)[^"]+"/g, (m) => m + ' target="_blank" rel="noopener" aria-describedby="newtab"');
+const frame = ({ at, title, about, body, side, data, md }) => away(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -81,6 +83,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': data })}
 </script>
 </head>
 <body>
+<span id="newtab" hidden>opens in a new tab</span>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">${symbol}</svg>
 <a class="skip" href="#text">Skip to the text</a>
 <header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl">npm</a><a href="https://github.com/antctl/antctl">GitHub</a></nav></header>
@@ -93,7 +96,7 @@ ${menu(side)}${body}
 <script src="/docs/docs.js"></script>
 </body>
 </html>
-`;
+`);
 const part = (name, heads, some) => `<ul>${some.map(([s, n]) => `<li><a href="/docs/${s}/"${s === name ? ' aria-current="page"' : ''}>${n}</a>${s === name && heads.length ? `<ul>${heads.map(([id, h]) => `<li><a href="#${id}">${h}</a></li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>`;
 const list = (name, heads = []) => `${part(name, heads, pages.filter((p) => !isGuide(p)))}<p>Guides</p>${part(name, heads, pages.filter(isGuide))}`;
 const cards = (some) => `<ul class="cards">${some.map(([s, n, , , short]) => `<li><a href="/docs/${s}/"><b>${n}</b>${short}</a></li>`).join('')}</ul>`;
