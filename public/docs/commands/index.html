@@ -122,7 +122,7 @@
 <td>Follow an agent live.</td>
 </tr>
 </tbody></table>
-</div><p><code>assign</code> options include <code>--lane &lt;model&gt;</code> (for example <code>claude-code/haiku</code>), <code>--effort</code>, <code>--tools</code> (<code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code>, <code>full</code>), <code>--done-when</code>, <code>--waits-for</code> and <code>--worktree &lt;which&gt;</code>. By default a job works in the project&#39;s folder; <code>--worktree fresh</code> gives it a new copy to work in (also <code>own</code>, <code>mine</code> or <code>on:&lt;task&gt;</code>). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/SECURITY.md">Security</a>). <code>--expect &lt;time&gt;</code> (<code>90s</code>, <code>10m</code>, <code>2h</code>) says how long the job should take, so you are told when it runs far longer.</p>
+</div><p><code>assign</code> options include <code>--lane &lt;model&gt;</code> (for example <code>claude-code/haiku</code>), <code>--effort</code>, <code>--tools</code> (<code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code>, <code>full</code>), <code>--done-when</code>, <code>--waits-for</code> and <code>--worktree &lt;which&gt;</code>. By default a job works in the project&#39;s folder; <code>--worktree fresh</code> gives it a new copy to work in (also <code>own</code>, <code>mine</code> or <code>on:&lt;task&gt;</code>). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see <a href="https://github.com/antctl/antctl/blob/v0.6.0/SECURITY.md">Security</a>). <code>--expect &lt;time&gt;</code> (<code>90s</code>, <code>10m</code>, <code>2h</code>) says how long the job should take, so you are told when it runs far longer.</p>
 <p>A process given a job with <code>assign</code> does it for whoever asked: the report goes to them. Without <code>--task</code> it does its usual job.</p>
 <p><code>answer</code> and <code>flow answer</code> take <code>--note &quot;&lt;text&gt;&quot;</code>: when a flow&#39;s step waits for you, the next step gets your note too, for example what to change.</p>
 <p>While a task runs, <code>task &lt;id&gt;</code> shows what its agent does now and did last. <code>watch &lt;task&gt; --last &lt;n&gt;</code> also lists what it did in the turn it is in, and the commands still running.</p>
@@ -405,6 +405,10 @@ antctl off coder                        <i># ends it; the agent, its rules and i
 <td><code>resume</code></td>
 <td>Start again after <code>stop --all</code>.</td>
 </tr>
+<tr>
+<td><code>update</code></td>
+<td>Update antctl to the newest version and restart the helper.</td>
+</tr>
 </tbody></table>
 </div><h2 id="flows-and-fleets"><a href="#flows-and-fleets">Flows and fleets</a></h2>
 <div class="table" tabindex="0"><table>
@@ -434,7 +438,7 @@ antctl fleet apply -f https://…/my-team.toml --dry-run   <i># shows one from a
 <p>A fleet from a link is shown first, starting with what can do harm: the commands it runs, agents that can do anything, what starts by itself, and the credentials and sites it asks for. Then comes everything its agents are told. The preview ends with the command that applies exactly that file. If the file changed since, antctl refuses it. Links must be https, and a file is at most 256 KB.</p>
 <h2 id="used-by-agents"><a href="#used-by-agents">Used by agents</a></h2>
 <p><code>report</code>, <code>request</code>, <code>escalate</code> and <code>lesson</code> are for the agents antctl runs: they hand in a report, ask for a decision, pass a problem up, or write a lesson.</p>
-<footer><p>For antctl 0.5.0. <a href="/docs/commands.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/docs/commands.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.6.0. <a href="/docs/commands.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.6.0/docs/commands.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

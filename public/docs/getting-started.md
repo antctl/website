@@ -10,13 +10,13 @@ You need Node 24 or newer.
 npm i -g antctl
 ```
 
-When a newer version is on npm, antctl says so once a day, in one line after a command you run in a terminal, with the command that updates it; the UI's header and `antctl doctor` show it too. antctl never updates itself. The background helper asks npm at most once a day; commands never wait on the network. The line never shows with `--json`, in CI or inside an agent's run. To turn the check off, set `update_check = false` in `~/.antctl/colonies/main/antctl.toml`, or set the `NO_UPDATE_NOTIFIER` environment variable.
+When a newer version is on npm, antctl says so once a day, in one line after a command you run in a terminal, with the command that updates it; the UI's header and `antctl doctor` show it too. `antctl update` installs it and restarts the background helper. While agents are working it changes nothing and tells you; `--force` updates anyway and interrupts them. antctl never updates by itself. An antctl older than this command is updated with `npm i -g antctl`, then `antctl daemon stop` and `antctl daemon --detach`. The background helper asks npm at most once a day; commands never wait on the network. The line never shows with `--json`, in CI or inside an agent's run. To turn the check off, set `update_check = false` in `~/.antctl/colonies/main/antctl.toml`, or set the `NO_UPDATE_NOTIFIER` environment variable.
 
 ## Agent tools
 
 antctl runs your jobs on agent tools you install and log in to yourself. It supports Claude Code, Codex, Antigravity CLI and OpenCode. Install at least one and log in the way that tool says.
 
-antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (`--tools read`, for example), and antctl applies that as far as the agent tool allows. See [Security](https://github.com/antctl/antctl/blob/docs-0.5.0/SECURITY.md).
+antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (`--tools read`, for example), and antctl applies that as far as the agent tool allows. See [Security](https://github.com/antctl/antctl/blob/v0.6.0/SECURITY.md).
 
 ## Check the machine
 
@@ -104,4 +104,4 @@ antctl daemon --detach
 
 ---
 
-For antctl 0.5.0. This page: https://antctl.com/docs/getting-started/
+For antctl 0.6.0. This page: https://antctl.com/docs/getting-started/

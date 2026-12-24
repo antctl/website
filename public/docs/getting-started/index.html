@@ -46,10 +46,10 @@
 <h2 id="install"><a href="#install">Install</a></h2>
 <p>You need Node 24 or newer.</p>
 <div class="code"><pre tabindex="0"><code>npm i -g antctl</code></pre><button class="copy" type="button">Copy</button></div>
-<p>When a newer version is on npm, antctl says so once a day, in one line after a command you run in a terminal, with the command that updates it; the UI&#39;s header and <code>antctl doctor</code> show it too. antctl never updates itself. The background helper asks npm at most once a day; commands never wait on the network. The line never shows with <code>--json</code>, in CI or inside an agent&#39;s run. To turn the check off, set <code>update_check = false</code> in <code>~/.antctl/colonies/main/antctl.toml</code>, or set the <code>NO_UPDATE_NOTIFIER</code> environment variable.</p>
+<p>When a newer version is on npm, antctl says so once a day, in one line after a command you run in a terminal, with the command that updates it; the UI&#39;s header and <code>antctl doctor</code> show it too. <code>antctl update</code> installs it and restarts the background helper. While agents are working it changes nothing and tells you; <code>--force</code> updates anyway and interrupts them. antctl never updates by itself. An antctl older than this command is updated with <code>npm i -g antctl</code>, then <code>antctl daemon stop</code> and <code>antctl daemon --detach</code>. The background helper asks npm at most once a day; commands never wait on the network. The line never shows with <code>--json</code>, in CI or inside an agent&#39;s run. To turn the check off, set <code>update_check = false</code> in <code>~/.antctl/colonies/main/antctl.toml</code>, or set the <code>NO_UPDATE_NOTIFIER</code> environment variable.</p>
 <h2 id="agent-tools"><a href="#agent-tools">Agent tools</a></h2>
 <p>antctl runs your jobs on agent tools you install and log in to yourself. It supports Claude Code, Codex, Antigravity CLI and OpenCode. Install at least one and log in the way that tool says.</p>
-<p>antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (<code>--tools read</code>, for example), and antctl applies that as far as the agent tool allows. See <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/SECURITY.md">Security</a>.</p>
+<p>antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (<code>--tools read</code>, for example), and antctl applies that as far as the agent tool allows. See <a href="https://github.com/antctl/antctl/blob/v0.6.0/SECURITY.md">Security</a>.</p>
 <h2 id="check-the-machine"><a href="#check-the-machine">Check the machine</a></h2>
 <div class="code"><pre tabindex="0"><code>antctl doctor</code></pre><button class="copy" type="button">Copy</button></div>
 <p><code>doctor</code> shows which tools are installed and logged in, and which models each one offers. It enables the models that are ready and says how to fix the rest. You can run it any time. <code>antctl doctor --verbose</code> also shows notes you can&#39;t act on.</p>
@@ -92,7 +92,7 @@ antctl answer &lt;id&gt; &quot;yes, go on&quot;</code></pre></div>
 <p>The background helper runs your jobs, so they go on when you close the terminal. The first <code>antctl assign</code> starts it, and it stops by itself after 30 quiet minutes (<code>daemon_idle_stop</code> in <code>antctl.toml</code>). To keep it running, for example for flows on a schedule, start it yourself:</p>
 <div class="code"><pre tabindex="0"><code>antctl daemon --detach</code></pre><button class="copy" type="button">Copy</button></div>
 <p><code>antctl daemon stop</code> stops it. The runs it started end interrupted.</p>
-<footer><p>For antctl 0.5.0. <a href="/docs/getting-started.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/docs/getting-started.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.6.0. <a href="/docs/getting-started.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.6.0/docs/getting-started.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

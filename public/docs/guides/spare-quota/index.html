@@ -46,7 +46,7 @@
 <h2 id="send-simple-work-to-a-cheap-model"><a href="#send-simple-work-to-a-cheap-model">Send simple work to a cheap model</a></h2>
 <p>Name the model in the job:</p>
 <div class="code"><pre tabindex="0"><code>antctl assign --bare --lane claude-code/haiku --tools read --task &quot;List the TODOs in this project.&quot;</code></pre><button class="copy" type="button">Copy</button></div>
-<p>Or name none. <code>antctl assign &quot;list the TODOs in this project&quot;</code> takes the cheapest model that is ready: one with the tier <code>cheap</code>, else <code>mid</code>, and a <code>strong</code> one only when nothing cheaper is ready. <code>antctl status --lanes</code> shows each model&#39;s tier, and <code>antctl lane tier &lt;model&gt; cheap</code> changes it.</p>
+<p>Or name none. <code>antctl assign &quot;list the TODOs in this project&quot;</code> takes the cheapest model that is ready: one with the tier <code>cheap</code>, else <code>mid</code>. It never takes a <code>strong</code> one by itself: name that with <code>--lane</code>. <code>antctl status --lanes</code> shows each model&#39;s tier, and <code>antctl lane tier &lt;model&gt; cheap</code> changes it.</p>
 <p>To use only cheap models until you say otherwise, for example near the end of the week:</p>
 <div class="code"><pre tabindex="0"><code>antctl lane cap all cheap
 antctl lane cap all all     <i># every model again</i></code></pre></div>
@@ -68,7 +68,7 @@ antctl stats --tokens      <i># tokens per model</i></code></pre></div>
 <li><strong>The computer has to be awake</strong> for jobs that wait. <code>keep_awake = true</code> under <code>[later]</code> in <code>~/.antctl/colonies/main/antctl.toml</code> keeps it awake while such a job can run, on mains power.</li>
 <li>antctl uses each tool with your own login, within that plan&#39;s limits. It doesn&#39;t raise them.</li>
 </ul>
-<footer><p>For antctl 0.5.0. <a href="/docs/guides/spare-quota.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.5.0/docs/guides/spare-quota.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.6.0. <a href="/docs/guides/spare-quota.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.6.0/docs/guides/spare-quota.md">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

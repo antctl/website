@@ -104,4 +104,4 @@ More about flows: [Flows](https://antctl.com/docs/flows.md).
 
 ---
 
-For antctl 0.5.0. This page: https://antctl.com/docs/guides/review-with-another-model/
+For antctl 0.6.0. This page: https://antctl.com/docs/guides/review-with-another-model/
