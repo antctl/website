@@ -98,8 +98,8 @@ antctl flow output &lt;run&gt; morning</code></pre></div>
 <p>A time missed while the helper was off starts the flow once, when the helper is back. A new run waits until the one before has ended.</p>
 <h2 id="the-schedule"><a href="#the-schedule">The schedule</a></h2>
 <p>Five fields, in your local time: minute, hour, day of the month, month, day of the week. <code>0 7 * * 1-5</code> is Monday to Friday at 07:00. Remove the <code>when</code> line to stop it, and save the flow again.</p>
-<p><code>tools = &quot;shell&quot;</code> lets the agent run commands, such as <code>git log</code>. It runs as you while you sleep, so give a nightly agent work that only reads or reports, and look at its changes before you keep them. antctl is not a sandbox: see <a href="https://github.com/antctl/antctl/blob/v0.7.0/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>.</p>
-<footer><p>For antctl 0.7.0. <a href="/docs/guides/nightly-agent.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.7.0/docs/guides/nightly-agent.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<p><code>tools = &quot;shell&quot;</code> lets the agent run commands, such as <code>git log</code>. It runs as you while you sleep, so give a nightly agent work that only reads or reports, and look at its changes before you keep them. antctl is not a sandbox: see <a href="https://github.com/antctl/antctl/blob/v0.7.1/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>.</p>
+<footer><p>For antctl 0.7.1. <a href="/docs/guides/nightly-agent.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.7.1/docs/guides/nightly-agent.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

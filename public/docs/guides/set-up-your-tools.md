@@ -67,4 +67,4 @@ switches the others off. `antctl lane` pauses a single model or a tool for a whi
 
 ---
 
-For antctl 0.7.0. This page: https://antctl.com/docs/guides/set-up-your-tools/
+For antctl 0.7.1. This page: https://antctl.com/docs/guides/set-up-your-tools/
