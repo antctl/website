@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/touch.png">
 <link rel="stylesheet" href="/docs/docs.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flows in antctl: several coding agents on one request","description":"A flow gives each step of a job to an agent or a command, checks the result and asks you when a decision is needed. How to start, follow and schedule one.","url":"https://antctl.com/docs/flows/","dateModified":"2026-12-24","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Flows","item":"https://antctl.com/docs/flows/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flows in antctl: several coding agents on one request","description":"A flow gives each step of a job to an agent or a command, checks the result and asks you when a decision is needed. How to start, follow and schedule one.","url":"https://antctl.com/docs/flows/","dateModified":"2026-12-25","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Flows","item":"https://antctl.com/docs/flows/"}]}]}
 </script>
 </head>
 <body>
@@ -115,6 +115,10 @@ answers = [&quot;yes&quot;, &quot;no&quot;]</code></pre><button class="copy corn
 <td>What the agent may do: <code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code> or <code>full</code>, as far as its tool allows.</td>
 </tr>
 <tr>
+<td><code>effort</code></td>
+<td>How hard the model thinks: <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> or <code>max</code>. Without it, the agent&#39;s own, else your default.</td>
+</tr>
+<tr>
 <td><code>answers</code>, <code>next</code></td>
 <td>The answers a step can give, and the step each one leads to. Without <code>next</code>, the next one follows.</td>
 </tr>
@@ -150,7 +154,7 @@ antctl flow schema                <i># a flow file's keys and what they mean</i>
 <p>Files a run leaves behind (long outputs and what its commands printed) are deleted 30 days after it ended. <code>flow_files_days</code> under <code>[disk]</code> in <code>antctl.toml</code> changes that.</p>
 <p>A flow run shows in the UI under the session that started it, with one row per step. A step that waits for you shows as <code>waits for you</code>.</p>
 <p>Your agent session can also write a flow for you from a plain request. <code>antctl guide</code> gives agents the commands and examples for that.</p>
-<footer><p>For antctl 0.7.1. <a href="/docs/flows.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.7.1/docs/flows.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.8.0. <a href="/docs/flows.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.8.0/docs/flows.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

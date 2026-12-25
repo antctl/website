@@ -58,6 +58,7 @@ What the lines mean:
 | `does`             | The job, in your words.                                                                            |
 | `gets`, `gives`    | What the step reads and what it hands on. `input` is your request, `changes` is the diff so far.   |
 | `tools`            | What the agent may do: `none`, `read`, `edit`, `shell` or `full`, as far as its tool allows.       |
+| `effort`           | How hard the model thinks: `low`, `medium`, `high`, `xhigh` or `max`. Without it, the agent's own, else your default. |
 | `answers`, `next`  | The answers a step can give, and the step each one leads to. Without `next`, the next one follows. |
 | `loop`             | How often work may go back to the same step before you are asked. Here `test` and `review` share it. |
 
@@ -111,4 +112,4 @@ Your agent session can also write a flow for you from a plain request. `antctl g
 
 ---
 
-For antctl 0.7.1. This page: https://antctl.com/docs/flows/
+For antctl 0.8.0. This page: https://antctl.com/docs/flows/

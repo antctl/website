@@ -47,12 +47,13 @@ antctl assign reviewer --task "Review price.js." --done-when "Every finding is i
 
 A flow can use it too: write `who = "reviewer"` in a [flow's](https://antctl.com/docs/flows.md) step.
 
-## Rules, tools and limits are different things
+## Rules, tools, effort and limits are different things
 
 | What    | Example                                       | What it does                                                             |
 | ------- | --------------------------------------------- | ------------------------------------------------------------------------ |
 | A rule  | `antctl rule add reviewer "..."`              | The agent reads it and follows it. It is an instruction, not a lock.     |
 | Tools   | `antctl person set reviewer --tools read`     | What it can do at all, as far as its agent tool allows.                  |
+| Effort  | `antctl person set reviewer --effort high`    | How hard it thinks, unless a job or a flow step says otherwise.          |
 | A limit | `antctl limit set reviewer max_effort medium` | antctl itself holds to it: models, effort, budget, how many run at once. |
 
 What must never happen belongs in tools or a limit, not in a rule.
@@ -72,4 +73,4 @@ It keeps its name, rules and limits, and its open tasks move too. That is handy 
 
 ---
 
-For antctl 0.7.1. This page: https://antctl.com/docs/guides/reusable-agents/
+For antctl 0.8.0. This page: https://antctl.com/docs/guides/reusable-agents/
