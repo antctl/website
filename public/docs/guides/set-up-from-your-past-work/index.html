@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get coding agent flows that fit how you already work - antctl</title>
+<meta name="description" content="antctl reads your past Claude Code, Codex and OpenCode sessions in a project and suggests flows and agents for the work you repeat.">
+<link rel="canonical" href="https://antctl.com/docs/guides/set-up-from-your-past-work/">
+<link rel="alternate" type="text/markdown" href="/docs/guides/set-up-from-your-past-work.md">
+<meta property="og:title" content="Get coding agent flows that fit how you already work - antctl">
+<meta property="og:description" content="antctl reads your past Claude Code, Codex and OpenCode sessions in a project and suggests flows and agents for the work you repeat.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/guides/set-up-from-your-past-work/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Get coding agent flows that fit how you already work - antctl","description":"antctl reads your past Claude Code, Codex and OpenCode sessions in a project and suggests flows and agents for the work you repeat.","url":"https://antctl.com/docs/guides/set-up-from-your-past-work/","dateModified":"2026-12-25","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Flows from your past work","item":"https://antctl.com/docs/guides/set-up-from-your-past-work/"}]}]}
+</script>
+</head>
+<body>
+<span id="newtab" hidden>opens in a new tab</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl" target="_blank" rel="noopener" aria-describedby="newtab">npm</a><a href="https://github.com/antctl/antctl" target="_blank" rel="noopener" aria-describedby="newtab">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/" aria-current="page">Flows from your past work</a><ul><li><a href="#start-it-from-your-agent-session">Start it from your agent session</a></li><li><a href="#or-press-a-button">Or press a button</a></li><li><a href="#or-type-it">Or type it</a></li><li><a href="#what-it-reads">What it reads</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#later">Later</a></li></ul></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/" aria-current="page">Flows from your past work</a><ul><li><a href="#start-it-from-your-agent-session">Start it from your agent session</a></li><li><a href="#or-press-a-button">Or press a button</a></li><li><a href="#or-type-it">Or type it</a></li><li><a href="#what-it-reads">What it reads</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#later">Later</a></li></ul></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
+<h1>Get flows that fit how you already work</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#start-it-from-your-agent-session">Start it from your agent session</a></li><li><a href="#or-press-a-button">Or press a button</a></li><li><a href="#or-type-it">Or type it</a></li><li><a href="#what-it-reads">What it reads</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#later">Later</a></li></ul></details>
+<p>You have worked in this project with a coding agent for weeks. The steps you repeat are in those sessions: plan, build, test, have it checked. antctl can read them and suggest flows, agents and jobs for the work you do again and again, on the models you have.</p>
+<h2 id="start-it-from-your-agent-session"><a href="#start-it-from-your-agent-session">Start it from your agent session</a></h2>
+<p>In the project&#39;s folder, tell Claude Code, Codex, Antigravity CLI or OpenCode:</p>
+<blockquote>
+<p>Install antctl with <code>npm i -g antctl</code>, run <code>antctl doctor</code>, then <code>antctl guide</code>, and set it up for this project.</p>
+</blockquote>
+<p><code>antctl doctor</code> finds the agents you have, and <code>antctl guide</code> tells the session what it needs to know. In a folder with past sessions that was never set up, it also tells it to ask you one thing: may antctl look at how you worked here before? The session says how many past sessions there are and the most tokens it can use. It starts only after your yes.</p>
+<p>With antctl installed already you don&#39;t need that sentence. The first time a session uses antctl in such a folder, it asks you.</p>
+<h2 id="or-press-a-button"><a href="#or-press-a-button">Or press a button</a></h2>
+<p>Open the UI with <code>antctl</code>, then <code>[ Suggest flows ]</code> at the top, or press <code>f</code>. You see what there is to read and about how much it uses, then <code>[ Start ]</code> or <code>[ Not now ]</code>.</p>
+<h2 id="or-type-it"><a href="#or-type-it">Or type it</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl sync --list   <i># what it would read, and about how much that uses; starts nothing</i>
+antctl sync          <i># the same, then it asks you and starts</i></code></pre></div>
+<h2 id="what-it-reads"><a href="#what-it-reads">What it reads</a></h2>
+<ul>
+<li>The past sessions of Claude Code, Codex and OpenCode in this folder, at most the newest 20 from the last 90 days: what you wrote and the agent&#39;s last reply to it. Not the tool calls and what they printed. Antigravity CLI keeps its sessions in a form antctl can&#39;t read yet.</li>
+<li>The folder&#39;s instruction files, such as <code>AGENTS.md</code>, and your tools&#39; memory for it.</li>
+<li>The folder&#39;s commits.</li>
+</ul>
+<p>Secrets are removed before anything is sent to a model. A small model sums the sessions up, a stronger one makes the suggestions. By default one vendor&#39;s model reads the sessions of all your tools. To keep each tool&#39;s sessions with its own vendor, set <code>per_vendor = true</code> under <code>[sync]</code> in <code>~/.antctl/colonies/main/antctl.toml</code>.</p>
+<h2 id="what-you-get"><a href="#what-you-get">What you get</a></h2>
+<p>A few suggestions, in your session. Each says what was seen, what it does, which model does each step and about how much it uses. In one of our runs, over 9 small sessions, it suggested the ready setup <code>second-opinion</code>: one model builds, your tests run, and a model of another vendor reviews. That look used about 99,000 tokens.</p>
+<p>If you typed <code>antctl sync</code> in a plain terminal, <code>antctl inbox</code> shows them there, with the command to answer.</p>
+<p>Tell your session which ones you want, and what to change first. Only then are they made, in antctl&#39;s own folder. Your project and your tools&#39; settings stay as they are.</p>
+<p>If the sessions hold nothing that repeats, it says so and suggests no flow. A <a href="/docs/setups/">ready setup</a> is then the quicker start.</p>
+<h2 id="later"><a href="#later">Later</a></h2>
+<p><code>antctl sync</code> reads only what is new since the last time. Give it a hint to look for one thing:</p>
+<div class="code"><pre tabindex="0"><code>antctl sync &quot;how I deploy&quot;</code></pre><button class="copy" type="button">Copy</button></div>
+<p>After &quot;not now&quot; no session asks again in that folder, and the button at the top goes away. <code>f</code> in the UI and <code>antctl sync</code> still work.</p>
+<footer><p>For antctl 0.9.0. <a href="/docs/guides/set-up-from-your-past-work.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.9.0/docs/guides/set-up-from-your-past-work.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

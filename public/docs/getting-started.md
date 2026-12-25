@@ -2,6 +2,16 @@
 
 antctl is a command-line tool that runs coding agents (Claude Code, Codex, Antigravity CLI and OpenCode) together on your own machine, on the plans you already have. This page takes you from the install to your first finished job.
 
+## The short way
+
+In your project's folder, tell the agent session you already work in (Claude Code, Codex, Antigravity CLI or OpenCode):
+
+> Install antctl with `npm i -g antctl`, run `antctl doctor`, then `antctl guide`, and set it up for this project.
+
+The session installs it (you need Node 24 or newer), checks which of your agents are ready, learns how antctl works, and asks you whether it may look at how you worked in this folder before. It asks when there are past sessions of Claude Code, Codex or OpenCode here; those of Antigravity CLI can't be read yet. On yes you get a few suggestions that fit the project and the models you have. Nothing is made until you say yes to one. [What happens then](https://antctl.com/docs/guides/set-up-from-your-past-work.md), step by step.
+
+The rest of this page does the same by hand.
+
 ## Install
 
 You need Node 24 or newer.
@@ -20,7 +30,7 @@ antctl is not a sandbox. The agents run as you, so they can read and change what
 
 **Don't rely on your agent tools' own settings here.** antctl starts every agent without your or the project's settings, hooks and deny rules for that tool, as far as the tool allows. So a hook that protects a file in your own Claude Code session doesn't protect it from an agent antctl runs. For a rule every agent should follow, use `antctl rule add everyone "<rule>"`, or `antctl rule add project:<name> "<rule>"` for one project. A rule is an instruction the agent reads, not a lock.
 
-A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.8.0/SECURITY.md).
+A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.9.0/SECURITY.md).
 
 ## Check the machine
 
@@ -83,7 +93,9 @@ It reads:
 - the instruction files of the folder and your tools' memory for it;
 - the folder's commits.
 
-Secrets are removed from what it reads. You can also run `antctl sync` yourself at any time. `antctl sync --list` shows what it would read and starts nothing.
+Secrets are removed from what it reads. You can also run `antctl sync` yourself at any time. `antctl sync --list` shows what it would read and starts nothing. In the UI, `Suggest flows` does the same with a button; see [The UI](https://antctl.com/docs/the-ui.md).
+
+[Get flows that fit how you already work](https://antctl.com/docs/guides/set-up-from-your-past-work.md) shows one from start to end.
 
 ## Watching it
 
@@ -114,6 +126,7 @@ A finished task may wait for your decision. `antctl task <id> accept` takes it. 
 A ready setup is the quickest start: one command makes a flow or a person for a common job, with the models you have.
 
 - [Ready setups](https://antctl.com/docs/setups.md): what each one makes, and the command that makes it
+- [Get flows that fit how you already work](https://antctl.com/docs/guides/set-up-from-your-past-work.md)
 - [Have Gemini or GPT review what Claude Code wrote](https://antctl.com/docs/guides/review-with-another-model.md)
 - [Use Codex and Gemini from Claude Code](https://antctl.com/docs/guides/codex-and-gemini-from-claude-code.md)
 - [Run several agents at once with git worktrees](https://antctl.com/docs/guides/parallel-agents.md)
@@ -130,4 +143,4 @@ antctl daemon --detach
 
 ---
 
-For antctl 0.8.0. This page: https://antctl.com/docs/getting-started/
+For antctl 0.9.0. This page: https://antctl.com/docs/getting-started/

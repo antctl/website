@@ -20,6 +20,7 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 
 ## Guides
 
+- [Get flows that fit how you already work](https://antctl.com/docs/guides/set-up-from-your-past-work.md): antctl reads your past sessions in a project and suggests flows and agents
 - [Have another model review it](https://antctl.com/docs/guides/review-with-another-model.md): Claude writes, Gemini reviews, a failed review goes back
 - [Use Codex and Gemini from Claude Code](https://antctl.com/docs/guides/codex-and-gemini-from-claude-code.md): one session hands work to the others
 - [Run several agents at once](https://antctl.com/docs/guides/parallel-agents.md): each in its own git worktree, then merge
