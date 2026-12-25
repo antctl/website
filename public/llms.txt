@@ -6,7 +6,7 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 
 - Install: `npm i -g antctl`, then `antctl doctor` to see which agent tools and models are ready, then `antctl` for the UI.
 - Needs: Node 24 or newer, and at least one of Claude Code, Codex, Antigravity CLI or OpenCode, installed and logged in. No API keys of its own.
-- Systems: Windows is the main platform, Linux works, macOS is not tested yet.
+- Systems: Windows is the main platform, Linux works, macOS works (used by people on their Macs, not checked automatically yet).
 - Limits: antctl is not a sandbox. Agents run as your user; a job's tool limits are applied as far as the agent tool allows.
 - Licence: Apache-2.0. An early release (0.x).
 
