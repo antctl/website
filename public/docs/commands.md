@@ -29,7 +29,7 @@ These options work on every command:
 | `outputs`              | List what tasks produced and where each output is.                  |
 | `watch`                | Follow an agent live.                                               |
 
-`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.9.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer.
+`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.10.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer.
 
 `--effort` is `low`, `medium`, `high`, `xhigh` or `max`. The nearest one named wins: the job's `--effort`, then the flow step's `effort`, then the agent's own (`antctl person set <name> --effort high`, `antctl process set <name> --effort high`), then `[runs] effort` in the settings, which is `medium`. A model that doesn't offer that level runs at the nearest one it has.
 
@@ -178,7 +178,7 @@ Rules load whole at each start. Everything else an agent knows (knowledge, lesso
 | `helpers` | List the helpers (subagents) of every agent session in the folder. |
 | `browser` | antctl's browser profile: log in once, or finish a step by hand.   |
 
-A job that needs its own copy of the project works in a git worktree. New worktrees go in antctl's own folder; `antctl project set <name> --worktrees <folder>` puts them in `<folder>/<name>` instead, and `--worktrees default` goes back.
+A job that needs its own copy of the project works in a git worktree: `--worktree fresh` starts from the main branch, `--worktree copy` from your folder as it is now, changes you have not committed included. `antctl merge` puts the work of such a `copy` into your folder, not on a branch. New worktrees go in antctl's own folder; `antctl project set <name> --worktrees <folder>` puts them in `<folder>/<name>` instead, and `--worktrees default` goes back.
 
 ## Setup and limits
 
@@ -239,4 +239,4 @@ A fleet from a link is shown first, starting with what can do harm: the commands
 
 ---
 
-For antctl 0.9.0. This page: https://antctl.com/docs/commands/
+For antctl 0.10.0. This page: https://antctl.com/docs/commands/

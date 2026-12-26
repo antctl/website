@@ -53,4 +53,4 @@ After "not now" no session asks again in that folder, and the button at the top 
 
 ---
 
-For antctl 0.9.0. This page: https://antctl.com/docs/guides/set-up-from-your-past-work/
+For antctl 0.10.0. This page: https://antctl.com/docs/guides/set-up-from-your-past-work/

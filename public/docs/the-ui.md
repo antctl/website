@@ -134,4 +134,4 @@ The UI also opens by itself, once, when an agent session starts work in a folder
 
 ---
 
-For antctl 0.9.0. This page: https://antctl.com/docs/the-ui/
+For antctl 0.10.0. This page: https://antctl.com/docs/the-ui/

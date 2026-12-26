@@ -14,6 +14,7 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 
 - [Getting started](https://antctl.com/docs/getting-started.md): install, the first run, giving work, answering questions
 - [Flows](https://antctl.com/docs/flows.md): several steps and agents for one request, with checks between them
+- [Flows written as a script](https://antctl.com/docs/flow-scripts.md): for work whose steps only become clear on the way, with agents side by side and ready parts
 - [Commands](https://antctl.com/docs/commands.md): every command
 - [The UI](https://antctl.com/docs/the-ui.md): the tree, an agent's side, the keys
 - [Security](https://raw.githubusercontent.com/antctl/antctl/main/SECURITY.md): what antctl does not protect against, and how to report a problem

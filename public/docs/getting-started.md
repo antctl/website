@@ -30,7 +30,7 @@ antctl is not a sandbox. The agents run as you, so they can read and change what
 
 **Don't rely on your agent tools' own settings here.** antctl starts every agent without your or the project's settings, hooks and deny rules for that tool, as far as the tool allows. So a hook that protects a file in your own Claude Code session doesn't protect it from an agent antctl runs. For a rule every agent should follow, use `antctl rule add everyone "<rule>"`, or `antctl rule add project:<name> "<rule>"` for one project. A rule is an instruction the agent reads, not a lock.
 
-A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.9.0/SECURITY.md).
+A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.10.0/SECURITY.md).
 
 ## Check the machine
 
@@ -143,4 +143,4 @@ antctl daemon --detach
 
 ---
 
-For antctl 0.9.0. This page: https://antctl.com/docs/getting-started/
+For antctl 0.10.0. This page: https://antctl.com/docs/getting-started/

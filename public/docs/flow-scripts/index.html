@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow scripts in antctl: coding agents, steps decided on the way</title>
+<meta name="description" content="When the steps only become clear during the work, a flow can be a short script: agents side by side, ready parts, and a plan that can change while it runs.">
+<link rel="canonical" href="https://antctl.com/docs/flow-scripts/">
+<link rel="alternate" type="text/markdown" href="/docs/flow-scripts.md">
+<meta property="og:title" content="Flow scripts in antctl: coding agents, steps decided on the way">
+<meta property="og:description" content="When the steps only become clear during the work, a flow can be a short script: agents side by side, ready parts, and a plan that can change while it runs.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/flow-scripts/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flow scripts in antctl: coding agents, steps decided on the way","description":"When the steps only become clear during the work, a flow can be a short script: agents side by side, ready parts, and a plan that can change while it runs.","url":"https://antctl.com/docs/flow-scripts/","dateModified":"2026-12-26","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Flows written as a script","item":"https://antctl.com/docs/flow-scripts/"}]}]}
+</script>
+</head>
+<body>
+<span id="newtab" hidden>opens in a new tab</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl" target="_blank" rel="noopener" aria-describedby="newtab">npm</a><a href="https://github.com/antctl/antctl" target="_blank" rel="noopener" aria-describedby="newtab">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/flow-scripts/" aria-current="page">Flows written as a script</a><ul><li><a href="#an-example">An example</a></li><li><a href="#what-a-script-can-use">What a script can use</a></li><li><a href="#working-at-the-same-time">Working at the same time</a></li><li><a href="#when-something-goes-wrong">When something goes wrong</a></li><li><a href="#letting-the-plan-change-while-it-runs">Letting the plan change while it runs</a></li><li><a href="#parts-your-ready-ways-of-working">Parts: your ready ways of working</a></li><li><a href="#lines-at-the-top-of-a-script">Lines at the top of a script</a></li></ul></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/flow-scripts/" aria-current="page">Flows written as a script</a><ul><li><a href="#an-example">An example</a></li><li><a href="#what-a-script-can-use">What a script can use</a></li><li><a href="#working-at-the-same-time">Working at the same time</a></li><li><a href="#when-something-goes-wrong">When something goes wrong</a></li><li><a href="#letting-the-plan-change-while-it-runs">Letting the plan change while it runs</a></li><li><a href="#parts-your-ready-ways-of-working">Parts: your ready ways of working</a></li><li><a href="#lines-at-the-top-of-a-script">Lines at the top of a script</a></li></ul></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
+<h1>Flows written as a script</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#an-example">An example</a></li><li><a href="#what-a-script-can-use">What a script can use</a></li><li><a href="#working-at-the-same-time">Working at the same time</a></li><li><a href="#when-something-goes-wrong">When something goes wrong</a></li><li><a href="#letting-the-plan-change-while-it-runs">Letting the plan change while it runs</a></li><li><a href="#parts-your-ready-ways-of-working">Parts: your ready ways of working</a></li><li><a href="#lines-at-the-top-of-a-script">Lines at the top of a script</a></li></ul></details>
+<p>In a <a href="/docs/flows/">flow of steps</a> you know the steps before the work starts. Sometimes you don&#39;t: how many parts there are, who should look next, or whether another round is needed comes out of the work itself. For that, write the flow as a script. It is a short piece of JavaScript that says what is asked of whom, and decides what comes next from the answers.</p>
+<p>You rarely write one yourself. Ask your agent session for what you want, and it writes the script and starts it.</p>
+<h2 id="an-example"><a href="#an-example">An example</a></h2>
+<div class="code"><pre tabindex="0"><code>// for: finds and fixes spelling mistakes in the docs
+const files = await agent('Which files in docs/ have spelling mistakes?', {
+  who: 'claude-code/haiku',
+  gives: ['text'],
+});
+
+await all(files.map((file) =&gt;
+  agent(`Fix the spelling mistakes in ${file}. Change nothing else.`, {
+    who: 'claude-code/haiku',
+    tools: 'edit',
+  }),
+));
+
+const review = await agent('Did these changes alter the meaning of anything? Say where.', {
+  who: 'codex/gpt-6-luna',
+  changes: true,
+});
+return review;</code></pre></div>
+<p>Run it once from a file, or save it and start it by its name:</p>
+<div class="code"><pre tabindex="0"><code>antctl flow start -f fix-spelling.js
+antctl create flow fix-spelling -f fix-spelling.js
+antctl flow start fix-spelling</code></pre></div>
+<h2 id="what-a-script-can-use"><a href="#what-a-script-can-use">What a script can use</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>agent(text, { … })</code></td>
+<td>Gives a job to an agent and gives back its answer. <code>null</code> when it failed twice.</td>
+</tr>
+<tr>
+<td><code>open(who, { does })</code></td>
+<td>An agent that keeps its conversation: <code>await a.say('…')</code>, as often as you want.</td>
+</tr>
+<tr>
+<td><code>cmd(command)</code></td>
+<td>Runs a command: <code>{ ok, exit, text }</code>.</td>
+</tr>
+<tr>
+<td><code>ask(question, { answers })</code></td>
+<td>Asks you: <code>{ answer, note }</code>. With <code>after: '30m', then: 'yes'</code> it goes on by itself.</td>
+</tr>
+<tr>
+<td><code>part(name, inputs)</code></td>
+<td>Runs one of your ready parts, see below.</td>
+</tr>
+<tr>
+<td><code>all([…])</code>, <code>first([…])</code></td>
+<td>Waits for all, or takes the first that gives something and stops the others.</td>
+</tr>
+<tr>
+<td><code>merge([…])</code></td>
+<td>Joins the work of agents that had a copy of the folder.</td>
+</tr>
+<tr>
+<td><code>group(name)</code>, <code>log(text)</code></td>
+<td>A heading and a line for whoever watches.</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>What you gave with <code>--input</code>.</td>
+</tr>
+</tbody></table>
+</div><p>What an agent can be given:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>who</code></td>
+<td>A model or one of your agents.</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td><code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code> or <code>full</code>. A model without it may only read.</td>
+</tr>
+<tr>
+<td><code>gives</code></td>
+<td>The shape of the answer: <code>'text'</code>, <code>'number'</code>, <code>'yes/no'</code>, <code>'small|big'</code>, <code>['text']</code>, <code>{ file: 'text', 'why?': 'text' }</code>.</td>
+</tr>
+<tr>
+<td><code>effort</code></td>
+<td><code>low</code> to <code>max</code>.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>Its name in the list of steps.</td>
+</tr>
+<tr>
+<td><code>changes</code></td>
+<td><code>true</code>: it is given what the flow changed so far.</td>
+</tr>
+<tr>
+<td><code>shared</code></td>
+<td><code>true</code>: it may write in the folder while others do.</td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td><code>true</code>: it works in a copy of the folder as it is now. Needs git.</td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td>The answer of an agent with a copy: it works in the same one.</td>
+</tr>
+</tbody></table>
+</div><p>The script itself has no files, no network, no clock and no random numbers. Use <code>cmd</code> for those.</p>
+<h2 id="working-at-the-same-time"><a href="#working-at-the-same-time">Working at the same time</a></h2>
+<p>At most six steps of a run work at once. <code>--at-once 3</code> changes that for one run, and <code>at_once</code> under <code>[flows]</code> in <code>antctl.toml</code> for all; 0 means no limit. Agents that only read work side by side. Agents that may write, and commands, take turns, so nobody tests a half-made change.</p>
+<p>To let several write at the same time, give each a copy and join them:</p>
+<div class="code"><pre tabindex="0"><code>const [a, b] = await all([
+  agent('Build the export page', { who: 'claude-code/sonnet', tools: 'edit', copy: true }),
+  agent('Build the import page', { who: 'claude-code/sonnet', tools: 'edit', copy: true }),
+]);
+const joined = await merge([a, b]);
+for (const conflict of joined.conflicts) {
+  await agent('Solve the merge conflict in this folder.', { who: 'claude-code/sonnet', tools: 'edit', in: conflict });
+  await merge([conflict]);
+}</code></pre></div>
+<p>The changes land in your folder uncommitted, as if they had been made there.</p>
+<h2 id="when-something-goes-wrong"><a href="#when-something-goes-wrong">When something goes wrong</a></h2>
+<ul>
+<li><strong>You stop the helper, or the computer restarts.</strong> The run goes on where it was. A turn that was done is not run or paid again.</li>
+<li><strong>An agent fails.</strong> It is tried once more. Then the script gets <code>null</code> and decides.</li>
+<li><strong>The script has a mistake.</strong> The run is held with the line and the reason, and everything done is kept. Repair it and go on:</li>
+</ul>
+<div class="code"><pre tabindex="0"><code>antctl flow output &lt;run&gt; --script &gt; fixed.js
+antctl flow change &lt;run&gt; -f fixed.js --dry-run   <i># what it keeps</i>
+antctl flow change &lt;run&gt; -f fixed.js</code></pre></div>
+<ul>
+<li><strong>The work must pass a check.</strong> <code>--check &quot;npm test&quot;</code> runs it at the end. The run is only done when it passes.</li>
+</ul>
+<h2 id="letting-the-plan-change-while-it-runs"><a href="#letting-the-plan-change-while-it-runs">Letting the plan change while it runs</a></h2>
+<p>An agent may see that the plan is wrong for the job. In a script started with <code>-f</code>, it can say so. A lead then decides: go on, stop, or give a new script that starts from what is done. This works while you are away, and you are told afterwards. It happens at most three times in a run (<code>max_changes</code> under <code>[flows]</code> in <code>antctl.toml</code>, where <code>lead</code> also names who decides for every run).</p>
+<p>A flow you saved runs as you wrote it. <code>--may-change</code> allows it for one run, and the line <code>// may change</code> at the top for every run. <code>--keep-plan</code> turns it off for a script started with <code>-f</code>. <code>--lead claude-code/opus</code> names who decides.</p>
+<h2 id="parts-your-ready-ways-of-working"><a href="#parts-your-ready-ways-of-working">Parts: your ready ways of working</a></h2>
+<p>You may already have a good way to do one thing, for example clicking through the app in a real browser. Say what it does and when it belongs, and other work can take it in:</p>
+<div class="code"><pre tabindex="0"><code>[[step]]
+id = &quot;browser&quot;
+cmd = &quot;npx playwright test&quot;
+for = &quot;clicks through every screen in a real browser&quot;
+fits = &quot;something a person sees on a screen could have changed&quot;
+important = true</code></pre><button class="copy corner" type="button">Copy</button></div>
+<p><code>for</code> and <code>fits</code> also work for a whole flow, before its first step, and as <code>// for:</code> and <code>// fits:</code> at the top of a script. <code>projects = [&quot;shop&quot;]</code> keeps a part to some projects.</p>
+<p>Agents with a job in the project see the list. They judge whether the job needs the part: a job that only removes comments doesn&#39;t need a browser. With <code>important = true</code>, an agent that leaves it out must say why in its result.</p>
+<div class="code"><pre tabindex="0"><code>antctl flow parts                       <i># the parts of this project</i>
+antctl flow start my-flow/browser       <i># run one by itself</i></code></pre></div>
+<p>In a script it is <code>await part('my-flow/browser')</code>.</p>
+<h2 id="lines-at-the-top-of-a-script"><a href="#lines-at-the-top-of-a-script">Lines at the top of a script</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>// for: …</code>, <code>// fits: …</code></td>
+<td>What it does and when it belongs; makes it a part.</td>
+</tr>
+<tr>
+<td><code>// important</code>, <code>// projects: a, b</code></td>
+<td>As above.</td>
+</tr>
+<tr>
+<td><code>// input: …</code></td>
+<td>The input when you give none.</td>
+</tr>
+<tr>
+<td><code>// at once: 3</code></td>
+<td>How many steps work at the same time.</td>
+</tr>
+<tr>
+<td><code>// starts: 0 7 * * 1-5 in shop</code></td>
+<td>A schedule: minute, hour, day, month, weekday, then the project.</td>
+</tr>
+<tr>
+<td><code>// may change</code>, <code>// lead: &lt;who&gt;</code></td>
+<td>Its plan may change while it runs, and who decides.</td>
+</tr>
+</tbody></table>
+</div><footer><p>For antctl 0.10.0. <a href="/docs/flow-scripts.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.10.0/docs/flow-scripts.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>
