@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your skills and tools in every agent - antctl</title>
+<meta name="description" content="Agents that antctl starts use the skills, tool servers and plug-ins you already have in your coding agents. How to see them, and how to give less.">
+<link rel="canonical" href="https://antctl.com/docs/your-own-setup/">
+<link rel="alternate" type="text/markdown" href="/docs/your-own-setup.md">
+<meta property="og:title" content="Your skills and tools in every agent - antctl">
+<meta property="og:description" content="Agents that antctl starts use the skills, tool servers and plug-ins you already have in your coding agents. How to see them, and how to give less.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/your-own-setup/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Your skills and tools in every agent - antctl","description":"Agents that antctl starts use the skills, tool servers and plug-ins you already have in your coding agents. How to see them, and how to give less.","url":"https://antctl.com/docs/your-own-setup/","dateModified":"2026-12-28","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Your own setup","item":"https://antctl.com/docs/your-own-setup/"}]}]}
+</script>
+</head>
+<body>
+<span id="newtab" hidden>opens in a new tab</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl" target="_blank" rel="noopener" aria-describedby="newtab">npm</a><a href="https://github.com/antctl/antctl" target="_blank" rel="noopener" aria-describedby="newtab">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/flow-scripts/">Flows written as a script</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/your-own-setup/" aria-current="page">Your own setup</a><ul><li><a href="#saying-less">Saying less</a></li><li><a href="#everything-but-this">Everything but this</a></li><li><a href="#skills-work-with-every-tool">Skills work with every tool</a></li><li><a href="#what-each-tool-can-take">What each tool can take</a></li><li><a href="#online-accounts-are-left-out">Online accounts are left out</a></li><li><a href="#nobody-is-there-to-answer">Nobody is there to answer</a></li><li><a href="#what-it-costs">What it costs</a></li></ul></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/flow-scripts/">Flows written as a script</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/your-own-setup/" aria-current="page">Your own setup</a><ul><li><a href="#saying-less">Saying less</a></li><li><a href="#everything-but-this">Everything but this</a></li><li><a href="#skills-work-with-every-tool">Skills work with every tool</a></li><li><a href="#what-each-tool-can-take">What each tool can take</a></li><li><a href="#online-accounts-are-left-out">Online accounts are left out</a></li><li><a href="#nobody-is-there-to-answer">Nobody is there to answer</a></li><li><a href="#what-it-costs">What it costs</a></li></ul></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
+<h1>Your own setup</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#saying-less">Saying less</a></li><li><a href="#everything-but-this">Everything but this</a></li><li><a href="#skills-work-with-every-tool">Skills work with every tool</a></li><li><a href="#what-each-tool-can-take">What each tool can take</a></li><li><a href="#online-accounts-are-left-out">Online accounts are left out</a></li><li><a href="#nobody-is-there-to-answer">Nobody is there to answer</a></li><li><a href="#what-it-costs">What it costs</a></li></ul></details>
+<p>What you set up in your agent tools works in antctl too. When you say nothing, an agent gets what your own session in that folder gets: the project&#39;s setup and your personal one.</p>
+<div class="code"><pre tabindex="0"><code>antctl setup own</code></pre><button class="copy" type="button">Copy</button></div>
+<p>lists what was found in the folder you are in and in your home folder, for which tool, what an agent here gets and why the rest is left out. It never prints a tool server&#39;s settings.</p>
+<h2 id="saying-less"><a href="#saying-less">Saying less</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>own_setup</code></th>
+<th>What the agent gets</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;all&quot;</code> (the default)</td>
+<td>the project&#39;s and your personal setup</td>
+</tr>
+<tr>
+<td><code>&quot;project&quot;</code></td>
+<td>only what the project has set up</td>
+</tr>
+<tr>
+<td><code>&quot;skills&quot;</code></td>
+<td>only the skills, on every tool</td>
+</tr>
+<tr>
+<td><code>&quot;none&quot;</code></td>
+<td>nothing: the cheapest, and every run the same</td>
+</tr>
+<tr>
+<td>names, e.g. <code>[&quot;my-review&quot;, &quot;db-server&quot;]</code></td>
+<td>exactly these skills, subagents, commands, tool servers or plug-ins</td>
+</tr>
+</tbody></table>
+</div><p>The nearest saying wins:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>For</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a job</td>
+<td><code>antctl assign … --own-setup skills</code></td>
+</tr>
+<tr>
+<td>a flow&#39;s step</td>
+<td><code>own_setup = &quot;none&quot;</code>, or <code>agent(…, { own_setup: 'none' })</code> in a script</td>
+</tr>
+<tr>
+<td>a person or process</td>
+<td><code>antctl person set &lt;name&gt; --own-setup &lt;what&gt;</code></td>
+</tr>
+<tr>
+<td>a project</td>
+<td><code>antctl project set &lt;name&gt; --own-setup &lt;what&gt;</code></td>
+</tr>
+<tr>
+<td>everything</td>
+<td><code>own_setup = …</code> under <code>[runs]</code> in <code>antctl.toml</code></td>
+</tr>
+</tbody></table>
+</div><p><code>--own-setup default</code> on <code>set</code> takes a saying out. An agent that gives out work may say <code>skills</code> or <code>none</code>; anything that adds to what a run gets is yours to say.</p>
+<h2 id="everything-but-this"><a href="#everything-but-this">Everything but this</a></h2>
+<p>A name with a minus is left out. Alone, it means everything else:</p>
+<div class="code"><pre tabindex="0"><code>antctl assign ana --task &quot;tidy the notes&quot; --own-setup -notes-server
+antctl project set shop --own-setup all,-release-helper,-hooks
+antctl person set ana --own-setup project,-release-helper</code></pre></div>
+<p>In a file it is <code>own_setup = [&quot;-notes-server&quot;]</code>. Hooks have no names, so <code>-hooks</code> leaves all of them out; antctl&#39;s own settings for the job stay. A plug-in left out takes its skills with it.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Left out by a minus</th>
+<th>Claude Code</th>
+<th>Codex</th>
+<th>Antigravity</th>
+<th>OpenCode</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Skills antctl lists (every skill the tool doesn&#39;t load itself)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Skills the tool loads itself</td>
+<td>yes</td>
+<td>yes (antctl lists the others instead)</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Subagents, commands</td>
+<td>yes</td>
+<td>not loaded</td>
+<td>not loaded</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Tool servers</td>
+<td>yes</td>
+<td>yes</td>
+<td>yours</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Plug-ins</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Hooks</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody></table>
+</div><p>Where a tool can&#39;t leave one out, the job says so before it starts, and the part loads. A skill that came with a plug-in goes with the plug-in: it can&#39;t be left out on its own.</p>
+<p>A name the job&#39;s tool can&#39;t use is said before the job starts, and on its page (<code>antctl task &lt;id&gt;</code>), which also shows in one line what was loaded.</p>
+<h2 id="skills-work-with-every-tool"><a href="#skills-work-with-every-tool">Skills work with every tool</a></h2>
+<p>A skill is a folder with a <code>SKILL.md</code>. antctl finds the project&#39;s skills and yours, wherever any of the four tools keeps them (<code>.claude/skills</code>, <code>.agents/skills</code>, <code>.opencode/skills</code> and the matching folders of your home, and the skills of your plug-ins). A tool that opens a skill by itself does so; every other agent gets a list with each skill&#39;s name, description and path, and opens one when its job needs it. Skills that your Claude account syncs load in Claude Code only.</p>
+<h2 id="what-each-tool-can-take"><a href="#what-each-tool-can-take">What each tool can take</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Claude Code</th>
+<th>Codex</th>
+<th>Antigravity</th>
+<th>OpenCode</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Skills</td>
+<td>yes</td>
+<td>yes</td>
+<td>listed by antctl</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Subagents</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Commands</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Tool servers</td>
+<td>yes</td>
+<td>yes</td>
+<td>the project&#39;s always; yours unless their settings hold values</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Hooks</td>
+<td>yes</td>
+<td>yours that you trusted</td>
+<td>the project&#39;s own</td>
+<td>through plug-ins</td>
+</tr>
+<tr>
+<td>Plug-ins</td>
+<td>yes</td>
+<td>yes</td>
+<td>their skills</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Personal instructions</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><strong>Project setup only</strong> (<code>&quot;project&quot;</code>): Claude Code takes all of the project&#39;s parts, Codex its tool servers, and OpenCode what its project folders hold. Codex still reads your personal <code>AGENTS.md</code>.</li>
+<li><strong>By name:</strong> Claude Code takes subagents, commands, tool servers and plug-ins by name; Codex and Antigravity tool servers; OpenCode skills only.</li>
+<li><strong>Below the <code>full</code> tool level</strong> (<code>--tools read</code>, <code>edit</code>, <code>shell</code>) your tool servers and hooks are left out, so that nothing of yours widens what the job may do. On OpenCode the job then gets your skills only. Antigravity reads a project&#39;s own tool servers and hooks at every level, with any setting.</li>
+<li><strong>Instruction files</strong> of the project (<code>AGENTS.md</code>, <code>CLAUDE.md</code>) are loaded once: antctl loads them and tells the tool not to, except OpenCode, which reads <code>AGENTS.md</code> itself when it gets the project&#39;s setup.</li>
+</ul>
+<h2 id="online-accounts-are-left-out"><a href="#online-accounts-are-left-out">Online accounts are left out</a></h2>
+<p>The accounts connected to your Claude account (mail, calendar, files and the like) and Codex&#39;s apps are not part of <code>all</code>, since agents don&#39;t ask before they use a tool. Name one to give it, or <code>accounts</code> for all of them:</p>
+<div class="code"><pre tabindex="0"><code>antctl assign ana --task &quot;sum up this week's mail&quot; --own-setup all,Gmail</code></pre><button class="copy" type="button">Copy</button></div>
+<h2 id="nobody-is-there-to-answer"><a href="#nobody-is-there-to-answer">Nobody is there to answer</a></h2>
+<p>A job runs with nobody watching. The job&#39;s own rules win over a personal instruction that doesn&#39;t fit (such as &quot;ask me before you commit&quot;), and the agent is told so. A tool server that doesn&#39;t start is noted in the job&#39;s actions and the job goes on; one tool call of a server is cut off after ten minutes on Claude Code; a hook has its tool&#39;s own time limit, and every turn has antctl&#39;s.</p>
+<p>Your hooks run in agents&#39; sessions too. A hook that does something when a session starts, stops or reaches a limit does it for them as well.</p>
+<h2 id="what-it-costs"><a href="#what-it-costs">What it costs</a></h2>
+<p>Every part is read again in every turn. Tokens of a first turn that only answers &quot;ok&quot;, measured on one computer with a handful of skills, subagents, plug-ins and tool servers:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>own_setup</code></th>
+<th>Claude Code</th>
+<th>Codex</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>none</code></td>
+<td>31,975</td>
+<td>14,672</td>
+</tr>
+<tr>
+<td><code>skills</code></td>
+<td>32,323</td>
+<td>14,910</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>32,287</td>
+<td>14,227</td>
+</tr>
+<tr>
+<td><code>all</code></td>
+<td>39,013</td>
+<td>16,849</td>
+</tr>
+</tbody></table>
+</div><p>Yours will differ. Each job also starts its own tool servers, which takes memory when several jobs run at once.</p>
+<footer><p>For antctl 0.11.0. <a href="/docs/your-own-setup.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.11.0/docs/your-own-setup.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

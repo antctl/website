@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/touch.png">
 <link rel="stylesheet" href="/docs/docs.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flows in antctl: several coding agents on one request","description":"A flow gives each step of a job to an agent or a command, checks the result and asks you when a decision is needed. How to start, follow and schedule one.","url":"https://antctl.com/docs/flows/","dateModified":"2026-12-26","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Flows","item":"https://antctl.com/docs/flows/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flows in antctl: several coding agents on one request","description":"A flow gives each step of a job to an agent or a command, checks the result and asks you when a decision is needed. How to start, follow and schedule one.","url":"https://antctl.com/docs/flows/","dateModified":"2026-12-28","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Flows","item":"https://antctl.com/docs/flows/"}]}]}
 </script>
 </head>
 <body>
@@ -38,9 +38,9 @@
 <a class="skip" href="#text">Skip to the text</a>
 <header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl" target="_blank" rel="noopener" aria-describedby="newtab">npm</a><a href="https://github.com/antctl/antctl" target="_blank" rel="noopener" aria-describedby="newtab">GitHub</a></nav></header>
 <div class="page">
-<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/" aria-current="page">Flows</a><ul><li><a href="#an-example-plan-build-test-review">An example: plan, build, test, review</a></li><li><a href="#starting-a-flow">Starting a flow</a></li><li><a href="#the-commands">The commands</a></li><li><a href="#while-it-runs-and-after">While it runs, and after</a></li></ul></li><li><a href="/docs/flow-scripts/">Flows written as a script</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/" aria-current="page">Flows</a><ul><li><a href="#an-example-plan-build-test-review">An example: plan, build, test, review</a></li><li><a href="#starting-a-flow">Starting a flow</a></li><li><a href="#the-commands">The commands</a></li><li><a href="#while-it-runs-and-after">While it runs, and after</a></li></ul></li><li><a href="/docs/flow-scripts/">Flows written as a script</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/your-own-setup/">Your own setup</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></nav>
 <main id="text">
-<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/" aria-current="page">Flows</a><ul><li><a href="#an-example-plan-build-test-review">An example: plan, build, test, review</a></li><li><a href="#starting-a-flow">Starting a flow</a></li><li><a href="#the-commands">The commands</a></li><li><a href="#while-it-runs-and-after">While it runs, and after</a></li></ul></li><li><a href="/docs/flow-scripts/">Flows written as a script</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/" aria-current="page">Flows</a><ul><li><a href="#an-example-plan-build-test-review">An example: plan, build, test, review</a></li><li><a href="#starting-a-flow">Starting a flow</a></li><li><a href="#the-commands">The commands</a></li><li><a href="#while-it-runs-and-after">While it runs, and after</a></li></ul></li><li><a href="/docs/flow-scripts/">Flows written as a script</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/your-own-setup/">Your own setup</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li></ul></details>
 <h1>Flows</h1>
 <details class="here"><summary>On this page</summary><ul><li><a href="#an-example-plan-build-test-review">An example: plan, build, test, review</a></li><li><a href="#starting-a-flow">Starting a flow</a></li><li><a href="#the-commands">The commands</a></li><li><a href="#while-it-runs-and-after">While it runs, and after</a></li></ul></details>
 <p>A flow is a set of steps for one request. Each step says who does it: a model of Claude Code, Codex, Antigravity CLI or OpenCode, a plain command, or you. So one vendor&#39;s model can build and another&#39;s can review. antctl runs the flow in the background, passes each step&#39;s result to the next, and records it.</p>
@@ -86,6 +86,7 @@ id = &quot;ship&quot;
 who = &quot;you&quot;
 does = &quot;The change is built, tested and reviewed. Keep it?&quot;
 answers = [&quot;yes&quot;, &quot;no&quot;]</code></pre><button class="copy corner" type="button">Copy</button></div>
+<p>A command of several lines stops at the first line that fails and names it: <code>line 2 of 3 failed (exit 1): npm run lint</code>. On Windows a block (an <code>if</code> or a <code>for</code> over several lines) counts as one line, by how it ends; a command with a label, <code>goto</code>, <code>setlocal</code> or an early <code>exit /b</code> runs as written, only its last line counting. A line that may fail when all is well needs <code>|| true</code> (<code>|| ver &gt;nul</code> on Windows). <code>antctl flow check</code> names the steps with several lines.</p>
 <p>What the lines mean:</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -100,7 +101,7 @@ answers = [&quot;yes&quot;, &quot;no&quot;]</code></pre><button class="copy corn
 </tr>
 <tr>
 <td><code>cmd</code></td>
-<td>A command instead of a model. It passes when it ends with exit code 0 and fails with 1.</td>
+<td>A command instead of a model. It passes when it ends with exit code 0 and fails with 1. With several lines, each one has to work (see below).</td>
 </tr>
 <tr>
 <td><code>does</code></td>
@@ -117,6 +118,22 @@ answers = [&quot;yes&quot;, &quot;no&quot;]</code></pre><button class="copy corn
 <tr>
 <td><code>effort</code></td>
 <td>How hard the model thinks: <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> or <code>max</code>. Without it, the agent&#39;s own, else your default.</td>
+</tr>
+<tr>
+<td><code>fallback</code></td>
+<td>What takes over when the model can&#39;t be used: models, a group or <code>&quot;none&quot;</code> (wait). Without it, an equal model.</td>
+</tr>
+<tr>
+<td><code>own_setup</code></td>
+<td>How much of your agent tools&#39; setup the step gets: <code>all</code> (the default), <code>project</code>, <code>skills</code>, <code>none</code> or names. See <a href="/docs/your-own-setup/">Your own setup</a>.</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td><code>built-in</code>: the own reviewer of the step&#39;s tool looks at the change and gives <code>pass</code> or <code>fail</code>. See <a href="/docs/guides/review-with-another-model/">Who reviews</a>.</td>
+</tr>
+<tr>
+<td><code>paid_use</code></td>
+<td>Whether the step may go on for money once its plan is used up. Without it, the agent&#39;s, the project&#39;s or your default: no.</td>
 </tr>
 <tr>
 <td><code>answers</code>, <code>next</code></td>
@@ -157,7 +174,7 @@ antctl flow schema                <i># a flow file's keys and what they mean</i>
 <p>Files a run leaves behind (long outputs and what its commands printed) are deleted 30 days after it ended. <code>flow_files_days</code> under <code>[disk]</code> in <code>antctl.toml</code> changes that.</p>
 <p>A flow run shows in the UI under the session that started it, with one row per step. A step that waits for you shows as <code>waits for you</code>.</p>
 <p>Your agent session can also write a flow for you from a plain request. <code>antctl guide</code> gives agents the commands and examples for that.</p>
-<footer><p>For antctl 0.10.0. <a href="/docs/flows.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.10.0/docs/flows.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.11.0. <a href="/docs/flows.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.11.0/docs/flows.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

@@ -83,7 +83,7 @@ for (const conflict of joined.conflicts) {
 }
 ```
 
-The changes land in your folder uncommitted, as if they had been made there.
+The changes land in your folder uncommitted, as if they had been made there. A file or folder of yours that git ignores is never written over: the copy's version is left out, and `joined.kept` names it.
 
 ## When something goes wrong
 
@@ -142,4 +142,4 @@ In a script it is `await part('my-flow/browser')`.
 
 ---
 
-For antctl 0.10.0. This page: https://antctl.com/docs/flow-scripts/
+For antctl 0.11.0. This page: https://antctl.com/docs/flow-scripts/

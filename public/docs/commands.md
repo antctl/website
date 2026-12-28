@@ -29,7 +29,7 @@ These options work on every command:
 | `outputs`              | List what tasks produced and where each output is.                  |
 | `watch`                | Follow an agent live.                                               |
 
-`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.10.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer.
+`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.11.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md).
 
 `--effort` is `low`, `medium`, `high`, `xhigh` or `max`. The nearest one named wins: the job's `--effort`, then the flow step's `effort`, then the agent's own (`antctl person set <name> --effort high`, `antctl process set <name> --effort high`), then `[runs] effort` in the settings, which is `medium`. A model that doesn't offer that level runs at the nearest one it has.
 
@@ -50,7 +50,7 @@ To have a job checked, give the command with it:
 antctl assign "make total multiply each price by its count" --check "npm test"
 ```
 
-When the agent says done, antctl runs the command where the work was done. A failure goes back to the agent once, with the end of the output. If it fails again, the job waits for you: `antctl task <id> accept`, `retry` or `drop`. Jobs that wait for this one wait for the check too. `later` takes `--check` as well.
+When the agent says done, antctl runs the command where the work was done. A command of several lines passes only when every line does, and names the first that fails. A failure goes back to the agent once, with the end of the output. If it fails again, the job waits for you: `antctl task <id> accept`, `retry` or `drop`. Jobs that wait for this one wait for the check too. `later` takes `--check` as well.
 
 A passed check isn't proof: the agent can edit what the command runs, its tests included. When a mistake is expensive, have [another model review the work](https://antctl.com/docs/guides/review-with-another-model.md). `antctl stats` counts how much of your finished work was checked.
 
@@ -147,6 +147,8 @@ The numbers are settings, under `[watch]` in `~/.antctl/colonies/main/antctl.tom
 | `leave`    | Take this session out of antctl without closing it.                      |
 | `join`     | Bring this session back.                                                 |
 
+`antctl history --undo` leaves a file you edited after the job as it is and names it; `--over-my-edits` undoes it too, and your version stays in the history.
+
 In a folder that was never set up and has past agent sessions, `guide`, `here` and the end of other commands ask your agent session to ask you about `sync`.
 
 ## Your team
@@ -174,11 +176,14 @@ Rules load whole at each start. Everything else an agent knows (knowledge, lesso
 | --------- | ------------------------------------------------------------------ |
 | `diff`    | Show what a task or run changed.                                   |
 | `merge`   | Merge the commit a task handed in. `--undo` reverts a local merge. |
+| `worktree` | List the copies kept for unsaved work. `worktree remove` removes one. |
 | `project` | Add, change, remove, list or show projects.                        |
 | `helpers` | List the helpers (subagents) of every agent session in the folder. |
 | `browser` | antctl's browser profile: log in once, or finish a step by hand.   |
 
 A job that needs its own copy of the project works in a git worktree: `--worktree fresh` starts from the main branch, `--worktree copy` from your folder as it is now, changes you have not committed included. `antctl merge` puts the work of such a `copy` into your folder, not on a branch. New worktrees go in antctl's own folder; `antctl project set <name> --worktrees <folder>` puts them in `<folder>/<name>` instead, and `--worktrees default` goes back.
+
+Nothing of yours or of an agent's is deleted or written over by itself. A merge leaves your files that git ignores (such as `.env`) as they are and names what it left out. A copy with unsaved work is kept: `antctl status` names it, and `antctl worktree remove <folder>` removes it when you say so. If a finished job's work can't be committed, it is tried once more, and then the job says `done, not saved`, why, and which folder holds the work. A git repository an agent made inside its copy has its files saved as normal files.
 
 ## Setup and limits
 
@@ -192,6 +197,54 @@ A job that needs its own copy of the project works in a git worktree: `--worktre
 | `grant`, `revoke`, `credential` | Give an agent a credential, a site or a person to run as; take it back; store a value in your OS credential store. |
 | `mods`                          | List modifications.                                                                                               |
 | `sync`                          | Learn from this folder's past work, or sync what is new; it can also propose a ready setup. See [Getting started](https://antctl.com/docs/getting-started.md). |
+
+A stored password that turns up in text antctl is about to send to a model (a job's text, a diff to review, a message) is sent as `[hidden: <name>]`, and the job says how many were hidden. When the password store can't be read, nothing is sent: the job waits and is tried again by itself. This covers what antctl sends, not what an agent reads by itself, and passwords under 6 characters are not looked for.
+
+### Who may see a project
+
+`antctl limit set <project> allowed_vendors anthropic` lets only that company's models see the project. A company here is both the one that made a model and the one that runs it, so gets your text: Claude inside Antigravity needs `anthropic` and `google`, and a model through OpenCode needs whoever serves it there (OpenCode's own models: `opencode`). A refusal names the company and the command that allows it. A project inside another one's folder is held by both. An adapter you added says who runs its models with `runs_models` in its `adapter.toml`, or a model's entry in `lanes.toml` with `run_by`; with neither, only the maker is checked.
+
+The limit covers what antctl hands to a model. It doesn't stop an agent with a shell from reading any folder you can, and it doesn't cover sessions you open yourself or jobs outside every project.
+
+### When a plan is used up
+
+With nothing named, the job goes on by itself with an equal model on another plan, also another company's: only tools you set up, never against a project's limit, and it is said each time. Equal means of the same level, never up or down. When no equal model is free, the job waits and says until when.
+
+`antctl lane similar` shows the groups of equal models and whether each can be used now. `antctl lane similar mid add <model>`, `remove` and `reset` change a group; you can also write it in `antctl.toml` under `[similar]`. A group you wrote stays as you wrote it, the others get new models by themselves. Groups of your own work too.
+
+To have it otherwise, name what takes over: models in order, a group, or `"none"` (wait for its own plan). What you name is never broken. The nearest saying wins:
+
+| Where               | How                                                                 |
+| ------------------- | ------------------------------------------------------------------- |
+| a job               | `antctl assign … --fallback <model, group or none>`                  |
+| a flow's step       | `fallback = ["codex/gpt-6-luna"]` in the step, or `agent(…, { fallback })` |
+| a person or process | `antctl person set <name> --fallback <what>` (`--no-fallbacks` names nothing) |
+| a project           | `antctl project set <name> --fallback <what>`                        |
+| everything          | `fallback = …` under `[runs]` in `antctl.toml`                       |
+
+Limits stand above all of these. `antctl lane other-companies off` keeps all work with its own company's models. A second look by another company goes to a third company first; when none has room, the writer's own company looks, and the result says so.
+
+### Your own setup
+
+`antctl setup own` lists what you and the project set up in your agent tools and what an agent gets of it. `--own-setup all|project|skills|none|<names>` on `assign`, `person set`, `process set` and `project set` says how much; see [Your own setup](https://antctl.com/docs/your-own-setup.md).
+
+### A plan that is used up, and paid use
+
+A plan that is used up counts as empty, also when its company would go on for money (Claude's extra usage). The run stops as soon as Claude says it is on extra usage, the files it changed stay, and the job goes on with another model where it may, or waits. To let work go on for money, say `paid_use = true`; the nearest saying wins:
+
+| Where               | How                                                        |
+| ------------------- | ---------------------------------------------------------- |
+| a job               | `antctl assign … --paid-use` (`--no-paid-use` to forbid) |
+| a flow's step       | `paid_use = true` in the step                              |
+| a person or process | `antctl person set <name> --paid-use`, or its file         |
+| a project           | `antctl project set <name> --paid-use`                     |
+| everything          | `paid_use = true` under `[runs]` in `antctl.toml`          |
+
+Only you can allow it, not an agent. It is off by default. antctl reads this from Claude Code only: Codex, Antigravity CLI and OpenCode don't say in what antctl reads whether a turn cost extra, so for them set what they may spend on the company's own pages. A model OpenCode runs with your API key is paid for by use.
+
+### A tool that is logged out
+
+When a run fails because its tool isn't logged in, the tool's models get no work and you are told once how to log in. antctl checks again by itself and uses them once it sees the login; `antctl doctor` checks at once.
 
 ## Running
 
@@ -229,7 +282,7 @@ antctl fleet save my-team --share                        # writes a file you can
 antctl fleet apply -f https://…/my-team.toml --dry-run   # shows one from a link
 ```
 
-`--share` leaves out your settings, your projects and their folders, and models only your computer has. It hides known secrets and lists the lines to read before you post the file. antctl sends nothing anywhere.
+`--share` leaves out your settings, your projects and their folders, and models only your computer has. A stored password shows as `[hidden: <name>]` (if your password store can't be read, no file is written), other known secrets are hidden too, and it lists the lines to read before you post the file. antctl sends nothing anywhere.
 
 A fleet from a link is shown first, starting with what can do harm: the commands it runs, agents that can do anything, what starts by itself, and the credentials and sites it asks for. Then comes everything its agents are told. The preview ends with the command that applies exactly that file. If the file changed since, antctl refuses it. Links must be https, and a file is at most 256 KB.
 
@@ -239,4 +292,4 @@ A fleet from a link is shown first, starting with what can do harm: the commands
 
 ---
 
-For antctl 0.10.0. This page: https://antctl.com/docs/commands/
+For antctl 0.11.0. This page: https://antctl.com/docs/commands/

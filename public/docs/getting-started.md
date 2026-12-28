@@ -28,9 +28,11 @@ antctl runs your jobs on agent tools you install and log in to yourself. It supp
 
 antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (`--tools read`, for example), and antctl applies that as far as the agent tool allows.
 
-**Don't rely on your agent tools' own settings here.** antctl starts every agent without your or the project's settings, hooks and deny rules for that tool, as far as the tool allows. So a hook that protects a file in your own Claude Code session doesn't protect it from an agent antctl runs. For a rule every agent should follow, use `antctl rule add everyone "<rule>"`, or `antctl rule add project:<name> "<rule>"` for one project. A rule is an instruction the agent reads, not a lock.
+**Your own setup comes with you.** An agent gets what your own session in that folder gets, on the tool it runs on: skills, subagents, commands, tool servers, hooks, plug-ins and your personal instructions. To give it less, see [Your own setup](https://antctl.com/docs/your-own-setup.md).
 
-A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.10.0/SECURITY.md).
+**Still, don't rely on your agent tools' own settings to limit an agent.** It acts as you without asking, not every tool can take every part, and `own_setup` can leave them out. For a rule every agent should follow, use `antctl rule add everyone "<rule>"`, or `antctl rule add project:<name> "<rule>"` for one project. A rule is an instruction the agent reads, not a lock.
+
+A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.11.0/SECURITY.md).
 
 ## Check the machine
 
@@ -93,7 +95,7 @@ It reads:
 - the instruction files of the folder and your tools' memory for it;
 - the folder's commits.
 
-Secrets are removed from what it reads. You can also run `antctl sync` yourself at any time. `antctl sync --list` shows what it would read and starts nothing. In the UI, `Suggest flows` does the same with a button; see [The UI](https://antctl.com/docs/the-ui.md).
+Your stored passwords are hidden in what it reads (they show as `[hidden: <name>]`), and other known secrets are removed. You can also run `antctl sync` yourself at any time. `antctl sync --list` shows what it would read and starts nothing. In the UI, `Suggest flows` does the same with a button; see [The UI](https://antctl.com/docs/the-ui.md).
 
 [Get flows that fit how you already work](https://antctl.com/docs/guides/set-up-from-your-past-work.md) shows one from start to end.
 
@@ -143,4 +145,4 @@ antctl daemon --detach
 
 ---
 
-For antctl 0.10.0. This page: https://antctl.com/docs/getting-started/
+For antctl 0.11.0. This page: https://antctl.com/docs/getting-started/
