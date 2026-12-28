@@ -6,15 +6,16 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 
 - Install: `npm i -g antctl`, then `antctl doctor` to see which agent tools and models are ready, then `antctl` for the UI.
 - Needs: Node 24 or newer, and at least one of Claude Code, Codex, Antigravity CLI or OpenCode, installed and logged in, or a tool you add. No API keys of its own.
-- Systems: Windows is the main platform, Linux works, macOS works (used by people on their Macs, not checked automatically yet).
+- Systems: Windows is the main platform, Linux works, macOS works (people use it on their Macs).
 - When a plan is used up, an equal model on another plan takes the job, unless you named the only model it may use.
-- Other agent tools: `antctl create tool <name>` writes an adapter to fill in, `antctl check --tool <name>` tests it step by step and says what to fix. An agent can do both by following the guide: https://antctl.com/docs/guides/add-your-own-agent-tool.md
+- Other agent tools: nine known ones (GitHub Copilot CLI, Factory Droid, Kimi Code, Pi, Mistral Vibe, Qwen Code, Grok Build, Goose, Gemini CLI) have a ready adapter, made from their docs and not tried by us; `antctl create tool --list` shows them, and https://antctl.com/works-with.md has the list. For any other, `antctl create tool <name>` writes an adapter to fill in, `antctl check --tool <name>` tests it step by step and says what to fix. An agent can do both by following the guide: https://antctl.com/docs/guides/add-your-own-agent-tool.md
 - Your own setup comes along: skills, tool servers, hooks and instructions you have in your agent tools work in agents too, and a skill made for one of the four built-in tools works with all of them. Online accounts only when you name them.
 - Limits: antctl is not a sandbox. Agents run as your user; a job's tool limits are applied as far as the agent tool allows.
 - Licence: Apache-2.0. An early release (0.x).
 
 ## Docs
 
+- [Works with](https://antctl.com/works-with.md): the agent tools that are built in, those with a ready adapter, and how to add another
 - [Getting started](https://antctl.com/docs/getting-started.md): install, the first run, giving work, answering questions
 - [Flows](https://antctl.com/docs/flows.md): several steps and agents for one request, with checks between them
 - [Flows written as a script](https://antctl.com/docs/flow-scripts.md): for work whose steps only become clear on the way, with agents side by side and ready parts

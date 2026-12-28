@@ -73,7 +73,7 @@
      "name": "Do I need API keys?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. antctl starts the agent tools you have installed and logged in to, so the work runs on the plans you already have."
+      "text": "Yes, if it has a command line that takes a prompt. For nine known tools there is a ready adapter, made from the tool’s docs and not tried by us. For any other, antctl create tool writes a small adapter to fill in. Either way antctl check --tool says what works and what to fix, and your agent can do it for you. The guide goes through an example."
      }
     },
     {
@@ -263,7 +263,7 @@
     <h2>What else it does</h2>
     <div class="list">
       <div><h3>Makes agents from a request</h3><p>Tell your session to make a reviewer, a tester or a nightly check with antctl. You can change them later.</p></div>
-      <div><h3>Takes any agent tool</h3><p>Four are ready to use. Any other with a command line that takes a prompt can be added, by you or by your agent, and works in flows like the rest. <a href="/docs/guides/add-your-own-agent-tool/">Add your own agent tool.</a></p></div>
+      <div><h3>Takes any agent tool</h3><p>Four are built in. Nine more, like Copilot, Droid and Goose, have a ready adapter made from their docs, not tried by us. Any other with a command line that takes a prompt can be added. <a href="/works-with/">See what it works with.</a></p></div>
       <div><h3>Comes with ready setups</h3><p>Flows and agents you can use as they are, or change. <a href="/docs/setups/">See the list.</a></p></div>
       <div><h3>Runs flows written as a script</h3><p>For work whose steps only become clear on the way, with several agents side by side. <a href="/docs/flow-scripts/">How a script works.</a></p></div>
       <div><h3>Keeps working when you leave</h3><p>Runs belong to a background helper. Close the terminal or the UI and the work goes on.</p></div>
@@ -279,7 +279,7 @@
   <div class="wrap grid">
     <div>
       <h2>Start in three commands</h2>
-      <p class="lead">You need Node 24 or newer, and at least one of Claude Code, Codex, Antigravity CLI or OpenCode, installed and logged in. Or <a href="/docs/guides/add-your-own-agent-tool/">add your own tool</a>.</p>
+      <p class="lead">You need Node 24 or newer, and at least one of Claude Code, Codex, Antigravity CLI or OpenCode, installed and logged in. Or <a href="/works-with/">another tool</a>.</p>
       <p class="lead">Windows is the main platform. Linux works. macOS works too: people run it on their Macs. Reports are welcome.</p>
       <p class="lead"><a href="/docs/getting-started/">Getting started</a> goes through it step by step.</p>
     </div>
@@ -296,7 +296,7 @@
     <h2>Questions</h2>
     <div>
       <details open><summary>Do I need API keys?</summary><p>No. antctl starts the agent tools you have installed and logged in to, so the work runs on the plans you already have.</p></details>
-      <details><summary>Can I use an agent tool that isn’t one of the four?</summary><p>Yes, if it has a command line that takes a prompt. <code>antctl create tool</code> writes a small adapter to fill in, and <code>antctl check --tool</code> says what works and what to fix. Your agent can do it for you. <a href="/docs/guides/add-your-own-agent-tool/">The guide</a> goes through an example.</p></details>
+      <details><summary>Can I use an agent tool that isn’t one of the four?</summary><p>Yes, if it has a command line that takes a prompt. For <a href="/works-with/">nine known tools</a> there is a ready adapter, made from the tool’s docs and not tried by us. For any other, <code>antctl create tool</code> writes a small adapter to fill in. Either way <code>antctl check --tool</code> says what works and what to fix, and your agent can do it for you. <a href="/docs/guides/add-your-own-agent-tool/">The guide</a> goes through an example.</p></details>
       <details><summary>Where does my code go?</summary><p>antctl itself sends it nowhere, and its records stay on your machine. Each agent tool talks to its own vendor, as it does when you use it yourself. Once a day the background helper asks npm whether there is a newer antctl; you can turn that off.</p></details>
       <details><summary>Will it save me money?</summary><p>It depends on the work. Simple jobs can go to cheap models, and unused plans can take some of the load. A flow with several agents can also use more tokens than one prompt: what you get for that is a plan, a test and a second opinion.</p></details>
       <details><summary>What can the agents do on my machine?</summary><p>An agent can do what you can, unless you give it less. A flow’s step or a job can be limited to no tools, reading, editing or running commands, as far as the agent tool allows. Don’t rely on your agent tools’ own settings, hooks or deny rules to limit them: an agent works without asking, and not every tool takes every part of your setup. antctl is not a sandbox.</p></details>
@@ -315,6 +315,7 @@
     <a href="https://www.npmjs.com/package/antctl" target="_blank" rel="noopener" aria-describedby="newtab">npm</a>
     <a href="/docs/">Docs</a>
     <a href="/docs/commands/">Commands</a>
+    <a href="/works-with/">Works with</a>
     <a href="https://github.com/antctl/antctl/blob/main/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>
     <a href="https://github.com/antctl/antctl/blob/main/LICENSE" target="_blank" rel="noopener" aria-describedby="newtab">Apache-2.0</a>
     <p class="small">This site sets no cookies and has no tracking. antctl is an independent project. Claude Code, Codex, Antigravity, OpenCode and the models named here belong to their owners, who have no part in it.</p>

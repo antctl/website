@@ -1,0 +1,135 @@
+{
+  "builtIn": [
+    {
+      "name": "antigravity",
+      "label": "Antigravity CLI"
+    },
+    {
+      "name": "claude-code",
+      "label": "Claude Code"
+    },
+    {
+      "name": "codex",
+      "label": "Codex"
+    },
+    {
+      "name": "opencode",
+      "label": "OpenCode"
+    }
+  ],
+  "ready": [
+    {
+      "name": "copilot",
+      "label": "GitHub Copilot CLI",
+      "program": "copilot",
+      "version": "1.0.129",
+      "read": "2026-12-29",
+      "docs": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+      "tried": null
+    },
+    {
+      "name": "droid",
+      "label": "Factory Droid",
+      "program": "droid",
+      "version": "1.42.0",
+      "read": "2026-12-29",
+      "docs": "https://docs.factory.ai/droid-exec/overview",
+      "tried": null
+    },
+    {
+      "name": "kimi",
+      "label": "Kimi Code",
+      "program": "kimi",
+      "version": "2.11.1",
+      "read": "2026-12-29",
+      "docs": "https://moonshotai.github.io/kimi-code/en/reference/kimi-command",
+      "tried": null
+    },
+    {
+      "name": "pi",
+      "label": "Pi",
+      "program": "pi",
+      "version": "1.12.0",
+      "read": "2026-12-29",
+      "docs": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/cli.md",
+      "tried": null
+    },
+    {
+      "name": "vibe",
+      "label": "Mistral Vibe",
+      "program": "vibe",
+      "version": "3.2.9",
+      "read": "2026-12-29",
+      "docs": "https://docs.mistral.ai/vibe/code/cli/work-with-cli",
+      "tried": null
+    },
+    {
+      "name": "qwen-code",
+      "label": "Qwen Code",
+      "program": "qwen",
+      "version": "0.33.1",
+      "read": "2026-12-29",
+      "docs": "https://qwenlm.github.io/qwen-code-docs/en/users/features/headless",
+      "tried": null
+    },
+    {
+      "name": "grok-build",
+      "label": "Grok Build",
+      "program": "grok",
+      "version": "1.0.121",
+      "read": "2026-12-29",
+      "docs": "https://docs.x.ai/build/cli/headless-scripting",
+      "tried": null
+    },
+    {
+      "name": "goose",
+      "label": "Goose",
+      "program": "goose",
+      "version": "1.64.0",
+      "read": "2026-12-29",
+      "docs": "https://goose-docs.ai/docs/guides/goose-cli-commands",
+      "tried": null
+    },
+    {
+      "name": "gemini-cli",
+      "label": "Gemini CLI",
+      "program": "gemini",
+      "version": "0.74.1",
+      "read": "2026-12-29",
+      "docs": "https://geminicli.com/docs/cli/headless/",
+      "tried": null
+    }
+  ],
+  "withoutAdapter": [
+    {
+      "name": "kiro-cli",
+      "label": "Kiro CLI",
+      "docs": "https://kiro.dev/docs/cli/headless/",
+      "why": "its docs don't say how a run that went well tells its session id, which --resume-id needs"
+    },
+    {
+      "name": "cline",
+      "label": "Cline CLI",
+      "docs": "https://docs.cline.bot/cline-cli/cli-reference",
+      "why": "its docs don't say whether its last line, run_result, holds the session id, which --id needs"
+    },
+    {
+      "name": "auggie",
+      "label": "Auggie CLI",
+      "docs": "https://docs.augmentcode.com/cli/reference",
+      "why": "its docs don't say how a run tells its session id, and what --print does with a tool that needs approval"
+    },
+    {
+      "name": "crush",
+      "label": "Crush",
+      "docs": "https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go",
+      "why": "its docs don't say how a run tells its session id, which --session needs"
+    },
+    {
+      "name": "amp",
+      "label": "Amp",
+      "docs": "https://ampcode.com/docs/cli/execute-mode",
+      "why": "its docs don't say any \"don't ask\" flag: there is only your own setting amp.dangerouslyAllowAll"
+    }
+  ]
+}

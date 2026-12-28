@@ -1,6 +1,7 @@
 // node tools/docs.mjs <the antctl repo> [tag] : makes public/docs/ from antctl's own docs, as they are at a release.
 // Without a tag it takes the newest release in the repo. Corrections to a released version's docs go on the branch
 // docs-<version> (made from its tag, docs only); when there is one, the pages come from it. Needs `marked` in the folder you run it from.
+// It also makes public/works-with/ from tools/works-with.json, which is what `antctl create tool --list --json` prints.
 // Never edit public/docs/ by hand: the text comes from docs/*.md in github.com/antctl/antctl.
 import { execFileSync } from 'node:child_process'; import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const { marked } = await import(pathToFileURL(createRequire(path.join(process.cwd(), 'x.js')).resolve('marked')).href);
@@ -122,8 +123,63 @@ save('index.html', frame({
   body: `<h1>antctl docs</h1>\n<p>antctl is a free, open-source command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together on your own machine, on the plans you already have.</p>\n<div class="code"><pre tabindex="0"><code>npm i -g antctl</code></pre><button class="copy" type="button">Copy</button></div>\n${cards(pages.filter((p) => !isGuide(p)))}\n<h2 id="guides">Guides</h2>\n<p>One job each, with commands to copy and what came back in a real run.</p>\n${cards(pages.filter(isGuide))}\n<footer><p>For antctl ${version}. Something wrong or missing? <a href="https://github.com/antctl/antctl/issues">Tell us</a>.</p></footer>`,
   data: [{ '@type': 'CollectionPage', name: 'antctl docs', url: site + '/docs/', about, isPartOf: { '@id': site + '/#site' } }, crumbs()].map((d, i) => (i ? { ...d, itemListElement: d.itemListElement.slice(0, 2) } : d)),
 }));
+// Works with: the tools antctl runs, from the app's own list, so it can't name one that has no adapter.
+const tools = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'works-with.json'), 'utf8')), added = 'guides/add-your-own-agent-tool', readOn = tools.ready.map((t) => t.read).sort().at(-1);
+const works = `# Works with
+
+antctl runs coding agents that have a command line. Four are built in. For nine more there is a ready adapter, and any other tool can be added.
+
+## Built in
+
+${tools.builtIn.map((t) => `- ${t.label}`).join('\n')}
+
+Install one and log in to it. \`antctl doctor\` then says which models are ready.
+
+## Ready adapters
+
+These are filled in from each tool's official docs. **We haven't run these tools ourselves**, so check yours before you give it work.
+
+| Tool | Create it | Made for version | From |
+|---|---|---|---|
+${tools.ready.map((t) => `| ${t.label} | \`antctl create tool ${t.name}\` | ${t.version} | [its docs](${t.docs}), read ${t.read} |`).join('\n')}
+
+Two commands make one yours, here for ${tools.ready[0].label}:
+
+\`\`\`sh
+antctl create tool ${tools.ready[0].name}
+antctl check --tool ${tools.ready[0].name}
+\`\`\`
+
+The first writes the adapter to your own antctl folder. The second runs the tool step by step and says what works and what to fix. If something doesn't fit your version, you or your agent can change it: it is one small file.
+
+Did it work, or did you have to fix it? [Tell us](https://github.com/antctl/antctl/issues), so the next person has it easier.
+
+## Known, without a ready adapter
+
+The docs of these tools leave out something antctl needs. \`antctl create tool <name>\` gives you an adapter to fill in.
+
+| Tool | Name | What is missing |
+|---|---|---|
+${tools.withoutAdapter.map((t) => `| [${t.label}](${t.docs}) | \`${t.name}\` | ${t.why} |`).join('\n')}
+
+## Any other tool
+
+A tool works with antctl when its command line takes a prompt, does the work and ends. [Add your own agent tool](/docs/${added}/) goes from nothing to a flow, and an agent can follow it for you.
+`;
+if (tools.ready.length !== 9) throw new Error('the words say nine ready adapters, the list has ' + tools.ready.length);
+const worksTitle = 'Works with: the coding agents antctl can run', worksAbout = 'Claude Code, Codex, Antigravity and OpenCode are built in. Copilot, Droid, Kimi, Pi, Vibe, Qwen Code, Grok, Goose and Gemini CLI have a ready adapter.';
+{
+  const heads = [], r = new marked.Renderer();
+  r.heading = function ({ tokens, depth }) { const html = this.parser.parseInline(tokens), id = slug(html); if (depth === 1) return `<h1>${html}</h1>\n`; heads.push([id, html]); return `<h${depth} id="${id}"><a href="#${id}">${html}</a></h${depth}>\n`; };
+  r.code = ({ text }) => `<div class="code"><pre tabindex="0"><code>${esc(text)}</code></pre></div>\n`;
+  const table = r.table; r.table = function (t) { return `<div class="table" tabindex="0">${table.call(this, t)}</div>`; };
+  const body = marked.parse(works, { renderer: r }) + '<footer><p>All names belong to their owners, who have no part in antctl. <a href="/works-with.md">This page as Markdown</a>.</p></footer>';
+  fs.mkdirSync(path.join(here, 'works-with'), { recursive: true });
+  fs.writeFileSync(path.join(here, 'works-with/index.html'), frame({ at: '/works-with/', title: worksTitle, about: worksAbout, md: '/works-with.md', side: list(''), body, data: [{ '@type': 'WebPage', name: worksTitle, description: worksAbout, url: site + '/works-with/', dateModified: readOn, about, isPartOf: { '@id': site + '/#site' } }, { '@type': 'BreadcrumbList', itemListElement: [['antctl', '/'], ['Works with', '/works-with/']].map(([name, at], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + at })) }] }));
+  fs.writeFileSync(path.join(here, 'works-with.md'), works.replace(`/docs/${added}/`, `${site}/docs/${added}.md`) + `\n---\n\nThis page: ${site}/works-with/\n`);
+}
 const old = fs.readFileSync(path.join(here, 'sitemap.xml'), 'utf8'), home = /<loc>https:\/\/antctl\.com\/<\/loc><lastmod>(.*?)</.exec(old)[1], newest = map.map(([, d]) => d).sort().at(-1);
-fs.writeFileSync(path.join(here, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['/', home], ['/docs/', newest], ...map].map(([a, d]) => `<url><loc>${site}${a}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(here, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['/', home], ['/works-with/', readOn], ['/docs/', newest], ...map].map(([a, d]) => `<url><loc>${site}${a}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 // Without the last slash the same page answers with a lasting redirect, not Cloudflare's temporary one.
-fs.writeFileSync(path.join(here, '_redirects'), ['/docs', ...map.map(([a]) => a.slice(0, -1))].map((a) => `${a} ${a}/ 301`).join('\n') + '\n');
+fs.writeFileSync(path.join(here, '_redirects'), ['/works-with', '/docs', ...map.map(([a]) => a.slice(0, -1))].map((a) => `${a} ${a}/ 301`).join('\n') + '\n');
 console.log(`${pages.length} docs of antctl ${version}, from ${ref}`);

@@ -36,7 +36,7 @@ async function words() {
 }
 /** The docs: every page in the sitemap opens, has words of its own, and its links and headings lead somewhere. */
 async function docs() {
-  const map = [...(await (await get(url + 'sitemap.xml')).text()).matchAll(/<loc>https:\/\/antctl\.com\/(docs\/.*?)<\/loc>/g)].map((m) => m[1]), titles = new Set(), text = new Map();
+  const map = [...(await (await get(url + 'sitemap.xml')).text()).matchAll(/<loc>https:\/\/antctl\.com\/((?:docs|works-with)\/.*?)<\/loc>/g)].map((m) => m[1]), titles = new Set(), text = new Map();
   const load = async (at) => { if (!text.has(at)) text.set(at, get(new URL(at, url).href).then(async (r) => [r.status, await r.text()])); return text.get(at); };
   say(map.length >= 5, 'docs in the sitemap', map.length);
   for (const at of map) {
@@ -68,7 +68,7 @@ async function screens() {
     const side = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     say(flow && rest && under && over && plays && side <= 0 && !wrong.length && hosts.size === 1, `${w} wide`, `recordings ${flow && rest}, ants ${under && over}, the run plays ${plays}, sideways ${side}, hosts ${[...hosts]}, errors ${wrong.join('; ') || 'none'}`);
   }));
-  const all = [...(await (await get(url + 'sitemap.xml')).text()).matchAll(/antctl\.com\/(docs\/.*?)<\/loc>/g)].map((m) => m[1]);
+  const all = [...(await (await get(url + 'sitemap.xml')).text()).matchAll(/antctl\.com\/((?:docs|works-with)\/.*?)<\/loc>/g)].map((m) => m[1]);
   const todo = [1440, 390].flatMap((w) => all.map((at) => [w, at]));
   await Promise.all([1, 2, 3, 4].map(async () => { for (let next; (next = todo.shift()); ) {
     const [w, at] = next;
