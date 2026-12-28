@@ -48,7 +48,7 @@ The docs of these tools leave out something antctl needs. `antctl create tool <n
 | [Cline CLI](https://docs.cline.bot/cline-cli/cli-reference) | `cline` | its docs don't say whether its last line, run_result, holds the session id, which --id needs |
 | [Auggie CLI](https://docs.augmentcode.com/cli/reference) | `auggie` | its docs don't say how a run tells its session id, and what --print does with a tool that needs approval |
 | [Crush](https://github.com/charmbracelet/crush/blob/main/internal/cmd/run.go) | `crush` | its docs don't say how a run tells its session id, which --session needs |
-| [Amp](https://ampcode.com/docs/cli/execute-mode) | `amp` | its docs don't say any "don't ask" flag: there is only your own setting amp.dangerouslyAllowAll |
+| [Amp](https://ampcode.com/docs/cli/execute-mode) | `amp` | its docs name no "don't ask" flag, only your own setting amp.dangerouslyAllowAll |
 
 ## Any other tool
 

@@ -129,7 +129,7 @@
       "name": "amp",
       "label": "Amp",
       "docs": "https://ampcode.com/docs/cli/execute-mode",
-      "why": "its docs don't say any \"don't ask\" flag: there is only your own setting amp.dangerouslyAllowAll"
+      "why": "its docs name no \"don't ask\" flag, only your own setting amp.dangerouslyAllowAll"
     }
   ]
 }
