@@ -31,7 +31,7 @@ Run it once from a file, or save it and start it by its name:
 
 ```sh
 antctl flow start -f fix-spelling.js
-antctl create flow fix-spelling -f fix-spelling.js
+cat fix-spelling.js | antctl create flow fix-spelling -f -
 antctl flow start fix-spelling
 ```
 
@@ -142,4 +142,4 @@ In a script it is `await part('my-flow/browser')`.
 
 ---
 
-For antctl 0.11.1. This page: https://antctl.com/docs/flow-scripts/
+For antctl 0.12.0. This page: https://antctl.com/docs/flow-scripts/

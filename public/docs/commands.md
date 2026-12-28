@@ -1,6 +1,6 @@
 # Commands
 
-antctl runs coding agents (Claude Code, Codex, Antigravity CLI and OpenCode) together on your own machine. These are its commands. New here? Start with [Getting started](https://antctl.com/docs/getting-started.md).
+antctl runs coding agents (Claude Code, Codex, Antigravity CLI and OpenCode) together on your own machine; you can also [add your own tool](https://antctl.com/docs/guides/add-your-own-agent-tool.md). These are its commands. New here? Start with [Getting started](https://antctl.com/docs/getting-started.md).
 
 `antctl --help` shows the start. `antctl --help all` lists every command. `antctl <command> --help` shows one.
 
@@ -29,7 +29,7 @@ These options work on every command:
 | `outputs`              | List what tasks produced and where each output is.                  |
 | `watch`                | Follow an agent live.                                               |
 
-`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.11.1/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md).
+`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.12.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md).
 
 `--effort` is `low`, `medium`, `high`, `xhigh` or `max`. The nearest one named wins: the job's `--effort`, then the flow step's `effort`, then the agent's own (`antctl person set <name> --effort high`, `antctl process set <name> --effort high`), then `[runs] effort` in the settings, which is `medium`. A model that doesn't offer that level runs at the nearest one it has.
 
@@ -193,6 +193,9 @@ Nothing of yours or of an agent's is deleted or written over by itself. A merge 
 | `init`                          | Set antctl up, or add what is missing. Your first command does it.                                                |
 | `check`                         | Run a tiny test task on each agent tool's cheapest model.                                                         |
 | `lane`                          | Pause or resume a model or a tool. `lane tier` sets a model's tier. `lane cap all cheap` uses only cheap models.  |
+| `create tool <name>`            | Write an adapter for [your own agent tool](https://antctl.com/docs/guides/add-your-own-agent-tool.md), to fill in. |
+| `check --tool <name>`           | Check one tool's adapter step by step, with two short turns of its cheapest model. |
+| `lane flags`                    | Show or set a tool's "don't ask" flags. Only you can change them. |
 | `limit`                         | Set or remove a limit on a person, process or project.                                                            |
 | `grant`, `revoke`, `credential` | Give an agent a credential, a site or a person to run as; take it back; store a value in your OS credential store. |
 | `mods`                          | List modifications.                                                                                               |
@@ -292,4 +295,4 @@ A fleet from a link is shown first, starting with what can do harm: the commands
 
 ---
 
-For antctl 0.11.1. This page: https://antctl.com/docs/commands/
+For antctl 0.12.0. This page: https://antctl.com/docs/commands/

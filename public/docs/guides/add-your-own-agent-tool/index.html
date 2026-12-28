@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add your own coding agent CLI to antctl</title>
+<meta name="description" content="Use any coding agent with a command line in antctl: write a small adapter, check it step by step, and run it in a flow with your other agents.">
+<link rel="canonical" href="https://antctl.com/docs/guides/add-your-own-agent-tool/">
+<link rel="alternate" type="text/markdown" href="/docs/guides/add-your-own-agent-tool.md">
+<meta property="og:title" content="Add your own coding agent CLI to antctl">
+<meta property="og:description" content="Use any coding agent with a command line in antctl: write a small adapter, check it step by step, and run it in a flow with your other agents.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/guides/add-your-own-agent-tool/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Add your own coding agent CLI to antctl","description":"Use any coding agent with a command line in antctl: write a small adapter, check it step by step, and run it in a flow with your other agents.","url":"https://antctl.com/docs/guides/add-your-own-agent-tool/","dateModified":"2026-12-28","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Add your own agent tool","item":"https://antctl.com/docs/guides/add-your-own-agent-tool/"}]}]}
+</script>
+</head>
+<body>
+<span id="newtab" hidden>opens in a new tab</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl" target="_blank" rel="noopener" aria-describedby="newtab">npm</a><a href="https://github.com/antctl/antctl" target="_blank" rel="noopener" aria-describedby="newtab">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/flow-scripts/">Flows written as a script</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/your-own-setup/">Your own setup</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li><li><a href="/docs/guides/add-your-own-agent-tool/" aria-current="page">Add your own agent tool</a><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#an-example-from-nothing-to-a-flow">An example, from nothing to a flow</a></li><li><a href="#when-the-check-says">When the check says ...</a></li><li><a href="#going-further">Going further</a></li><li><a href="#reference">Reference</a></li><li><a href="#limits">Limits</a></li></ul></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/flow-scripts/">Flows written as a script</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/your-own-setup/">Your own setup</a></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li><li><a href="/docs/guides/add-your-own-agent-tool/" aria-current="page">Add your own agent tool</a><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#an-example-from-nothing-to-a-flow">An example, from nothing to a flow</a></li><li><a href="#when-the-check-says">When the check says ...</a></li><li><a href="#going-further">Going further</a></li><li><a href="#reference">Reference</a></li><li><a href="#limits">Limits</a></li></ul></li></ul></details>
+<h1>Add your own agent tool to antctl</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#an-example-from-nothing-to-a-flow">An example, from nothing to a flow</a></li><li><a href="#when-the-check-says">When the check says ...</a></li><li><a href="#going-further">Going further</a></li><li><a href="#reference">Reference</a></li><li><a href="#limits">Limits</a></li></ul></details>
+<p>Claude Code, Codex, Antigravity CLI and OpenCode are ready to use. Any other agent tool that has a command line and takes a prompt can be added: you write a small adapter, two files in your own antctl folder. The easy way is to tell the agent session you already work in: &quot;add <code>&lt;tool&gt;</code> to antctl, following <a href="https://antctl.com/docs/guides/add-your-own-agent-tool.md">https://antctl.com/docs/guides/add-your-own-agent-tool.md</a>&quot;.</p>
+<p>If you are that agent: do what the sections below say, in order. Run <code>&lt;tool&gt; --help</code> first.</p>
+<h2 id="before-you-start"><a href="#before-you-start">Before you start</a></h2>
+<p>The tool has to:</p>
+<ul>
+<li>start from a command, with a prompt, print an answer and end by itself;</li>
+<li>go on in an earlier conversation, when you give it that conversation&#39;s id;</li>
+<li>run commands without asking you, or never ask at all.</li>
+</ul>
+<p>A tool that can&#39;t go on in an earlier conversation gives only one turn per run, and <code>check --tool</code> doesn&#39;t pass for it.</p>
+<p>Find these in the tool&#39;s <code>--help</code>:</p>
+<ul>
+<li>How do you pass a prompt: on its input (stdin), or as an argument?</li>
+<li>Which flag picks the model? Which model names does it take? Is there a command that lists them?</li>
+<li>Which flag lets it work without asking? Look for words like &quot;yolo&quot;, &quot;auto-approve&quot; or &quot;skip permissions&quot;.</li>
+<li>How does it name a conversation: can you give it an id of your own (<code>SESSION = 'chosen'</code> below), or does it make and print one (<code>'printed'</code>)? How do you go on in one?</li>
+<li>How do you print the version? How do you log in, and what does it print when you are logged out? Is there a command that says whether you are logged in?</li>
+<li>Does it print plain text or JSON? Does it print as it works, or only when it is done?</li>
+</ul>
+<p><strong>Where antctl finds the program.</strong> antctl starts it without a shell. On Windows it finds an <code>.exe</code>, or a command that npm installed (a <code>.cmd</code> file of npm&#39;s form). A <code>.cmd</code> or <code>.ps1</code> file you wrote by hand is not found. The background helper must see the program too: it has to be on your normal <code>PATH</code>, not only on one you set in a single terminal. The helper may run already: after you install the tool, stop it with <code>antctl daemon stop</code>. The next job starts it again. This stops the agents that are running.</p>
+<h2 id="an-example-from-nothing-to-a-flow"><a href="#an-example-from-nothing-to-a-flow">An example, from nothing to a flow</a></h2>
+<p>The tool here is made up. It is called Quill, its command is <code>quill</code>, and it takes these flags: <code>--version</code>, <code>--model &lt;name&gt;</code>, <code>--session-id &lt;id&gt;</code> for a new conversation, <code>--resume &lt;id&gt;</code> to go on in one, and <code>--auto</code> to work without asking. It reads the prompt from its input.</p>
+<h3 id="1-make-the-adapter"><a href="#1-make-the-adapter">1. Make the adapter</a></h3>
+<div class="code"><pre tabindex="0"><code>antctl create tool quill --model quill-mini --model quill-large --dont-ask &quot;--auto&quot; --company acme</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="code"><pre tabindex="0"><code>created the adapter of Quill:
+  wrote ~/.antctl/colonies/main/adapters/quill/adapter.toml
+  wrote ~/.antctl/colonies/main/adapters/quill/index.js
+next:
+  1. run `quill --help`, then fill in the top of ~/.antctl/colonies/main/adapters/quill/index.js
+  2. antctl check --tool quill     goes through it step by step and says what to fix
+  3. antctl assign --bare --lane quill/quill-mini --task &quot;...&quot;</code></pre></div>
+<p>The first model is the cheap one, and the one the check uses. Options: <code>--program</code> when the command isn&#39;t the name, <code>--label</code> for the name people see, <code>--company</code> for who runs the models (it decides which projects may use them).</p>
+<h3 id="2-fill-in-the-top-of-indexjs"><a href="#2-fill-in-the-top-of-indexjs">2. Fill in the top of index.js</a></h3>
+<p>The file holds the functions antctl calls, and above them the constants you fill in. <code>create tool</code> has written most of them from your options:</p>
+<div class="code"><pre tabindex="0"><code>const PROGRAM = &quot;quill&quot;;
+const VERSION_ARGS = ['--version'];
+const MODELS = [
+  { id: &quot;quill-mini&quot;, tier: &quot;cheap&quot; },
+  { id: &quot;quill-large&quot;, tier: &quot;mid&quot; },
+];
+const LIST_MODELS_ARGS = null;
+const VENDOR = &quot;acme&quot;;
+const DONT_ASK = [&quot;--auto&quot;];</code></pre></div>
+<p>Look at each, and at the ones further down. <code>LOGIN_ARGS</code> is a free command that tells whether the tool is logged in, such as <code>['auth', 'status']</code>; with <code>null</code> nobody looks, and only the first turn shows it. Put the tool&#39;s own words for logged out in <code>LOGGED_OUT</code>, and what to do then in <code>LOGIN</code>. <code>INSTALL</code> is said when the program isn&#39;t found. Then change three things: how one turn starts (<code>turnArgs</code>), how to read the answer (<code>answerIn</code>) and how a conversation goes on (<code>SESSION</code>). The file says this:</p>
+<div class="code"><pre tabindex="0"><code>function turnArgs({ model, prompt, session, resume, dontAsk }) {
+  const args = [...dontAsk];
+  if (model !== 'default') args.push('--model', model);
+  // e.g. if (session) args.push(resume ? '--resume' : '--session-id', session);
+  return { args, stdin: prompt };
+}
+...
+const SESSION = null;</code></pre></div>
+<p>Quill takes an id that we make up, so <code>SESSION</code> becomes <code>'chosen'</code> and the comment comes off the session line:</p>
+<div class="code"><pre tabindex="0"><code>  if (session) args.push(resume ? '--resume' : '--session-id', session);
+...
+const SESSION = 'chosen';</code></pre></div>
+<p>Keep the &quot;don&#39;t ask&quot; flags in <code>turnArgs</code>: they come in as <code>dontAsk</code>.</p>
+<p>Then look at <code>adapter.toml</code>. <code>create tool</code> wrote <code>prints_at_end = true</code> there, which is right for a tool that prints nothing until it is done. If yours prints as it works, remove the line (see &quot;When it prints&quot; below).</p>
+<h3 id="3-check-it"><a href="#3-check-it">3. Check it</a></h3>
+<div class="code"><pre tabindex="0"><code>antctl check --tool quill</code></pre><button class="copy" type="button">Copy</button></div>
+<p>The check uses two short turns of the tool&#39;s cheapest model. In the first it says a word to remember. In the second it asks the agent to hand in a report with that word. This is what it printed:</p>
+<div class="code"><pre tabindex="0"><code>ok         adapter       quill, from your colony (~/.antctl/colonies/main/adapters/quill)
+ok         functions     all 6 required
+note       functions     without interactiveCommand: its terminal can't be taken over
+note       functions     without supports: it gets no agent whose abilities need a program, a tool server, a browser, a credential or the web
+note       functions     without trim: it keeps its own base prompt and all of its tools
+note       functions     without parseUsage: its use is counted as runs
+note       functions     without isLimitError: a used-up quota isn't told apart from other failures
+note       functions     without historySource: it has no history of past sessions to read
+ok         found         .../quill-bin/quill.mjs, version 0.4.2
+note       logged in     its adapter doesn't look (LOGIN_ARGS): the first turn shows it
+ok         models        2: quill/quill-mini, quill/quill-large
+ok         don't ask     --auto (its adapter's own)
+ok         first turn    quill/quill-mini answered in 2 s
+ok         second turn   the same session went on
+ok         report        handed in with `antctl report`
+quill works: every step passed</code></pre></div>
+<p>A <code>note</code> is not a failure: it says what the tool can&#39;t do yet. The first time, the <code>models</code> line also says which lanes it added to <code>lanes.toml</code>. A lane is one model on one tool, for example <code>quill/quill-mini</code>.</p>
+<h3 id="4-give-it-a-job"><a href="#4-give-it-a-job">4. Give it a job</a></h3>
+<p>In your project&#39;s folder:</p>
+<div class="code"><pre tabindex="0"><code>antctl assign --bare --lane quill/quill-mini --task &quot;Say what this folder holds.&quot;
+antctl wait &lt;task&gt;
+antctl task &lt;task&gt;</code></pre></div>
+<div class="code"><pre tabindex="0"><code>  state: done, not checked
+  ...
+  report (run ...):
+    STATUS: done
+    SUMMARY: The folder holds one flow file, quill-flow.toml. Nothing was changed.
+    OUTPUTS: none
+    UNSURE: none
+    NEXT: none
+  tokens: 1 run, no count</code></pre></div>
+<h3 id="5-use-it-in-a-flow"><a href="#5-use-it-in-a-flow">5. Use it in a flow</a></h3>
+<p>Save this as <code>quill-flow.toml</code>. Quill plans, a command checks, and you say yes or no:</p>
+<div class="code"><pre tabindex="0"><code>name = &quot;quill-flow&quot;
+
+[[step]]
+id = &quot;plan&quot;
+who = &quot;quill/quill-mini&quot;
+does = &quot;Plan the change in at most five short lines. Change nothing.&quot;
+gets = [&quot;input&quot;]
+gives = [&quot;plan&quot;]
+
+[[step]]
+id = &quot;test&quot;
+cmd = &quot;node --version&quot;
+
+[[step]]
+id = &quot;ship&quot;
+who = &quot;you&quot;
+does = &quot;The plan is made and the check passed. Keep it?&quot;
+answers = [&quot;yes&quot;, &quot;no&quot;]</code></pre><button class="copy corner" type="button">Copy</button></div>
+<p>Put your project&#39;s test command in the place of <code>node --version</code>.</p>
+<div class="code"><pre tabindex="0"><code>cat quill-flow.toml | antctl create flow quill-flow -f -
+antctl flow start quill-flow --input &quot;Add a FRIEND5 code that takes 5% off&quot;
+antctl flow wait &lt;run&gt; --until you
+antctl flow answer &lt;run&gt; yes
+antctl flow show &lt;run&gt;</code></pre></div>
+<div class="code"><pre tabindex="0"><code>flow run ...: quill-flow (version ...), ended (done)
+  input: Add a FRIEND5 code that takes 5% off
+  plan pass 1: answered done (implied); 1 turn, 599ms; gave plan (text, 148 B)
+  test pass 1: answered pass (exit); 262ms
+  ship pass 1: answered yes; 13s</code></pre></div>
+<p>See <a href="/docs/flows/">Flows</a>. The <code>cat</code> line works in PowerShell too; antctl reads a flow file from its input, not from a project&#39;s folder. Windows PowerShell 5 garbles letters such as é on the way; there, use <code class="long">cmd /c &quot;antctl create flow quill-flow -f - &lt; quill-flow.toml&quot;</code>. Without <code>--until you</code>, <code>flow wait</code> waits until the whole run has ended. If the start says that no background helper is running, start it with <code>antctl daemon --detach</code>. If a model can&#39;t be used, a step goes on with a model of another tool, so a finished flow doesn&#39;t prove that yours ran: <code>antctl flow explain quill-flow</code> shows which may take over, and <code>fallback = &quot;none&quot;</code> in the step stops that.</p>
+<h2 id="when-the-check-says"><a href="#when-the-check-says">When the check says ...</a></h2>
+<p>Run <code>antctl check --tool &lt;name&gt;</code> again after each fix. Steps after a failed one say <code>not tried</code>. A model whose check turn failed because of the adapter is paused until a check of the tool passes.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step and message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>adapter</code>: there&#39;s no adapter named ...</td>
+<td>Make it with <code>antctl create tool &lt;name&gt;</code>. The message lists the ones there are.</td>
+</tr>
+<tr>
+<td><code>functions</code>: missing: ...</td>
+<td>Export those functions from <code>index.js</code>.</td>
+</tr>
+<tr>
+<td><code>functions</code>: an error from the code</td>
+<td>Fix <code>index.js</code>: it has to load as a JavaScript module.</td>
+</tr>
+<tr>
+<td><code>found</code>: <code>&lt;command&gt;</code> wasn&#39;t found</td>
+<td>Install the tool, or fix <code>PROGRAM</code>. On Windows see &quot;Where antctl finds the program&quot; above.</td>
+</tr>
+<tr>
+<td><code>found</code>: not installed (...)</td>
+<td>The version command failed. Run it yourself and fix <code>VERSION_ARGS</code>.</td>
+</tr>
+<tr>
+<td><code>found</code> or <code>logged in</code>: an error from the adapter</td>
+<td>Fix <code>detect</code> or <code>parseDetect</code>.</td>
+</tr>
+<tr>
+<td><code>logged in</code>: not logged in</td>
+<td>Log in to the tool with its own command.</td>
+</tr>
+<tr>
+<td><code>logged in</code>: a note that its adapter doesn&#39;t look</td>
+<td>Fine when the tool has no command for it. Else put that command in <code>LOGIN_ARGS</code>.</td>
+</tr>
+<tr>
+<td><code>first turn</code>: failed, the tool printed nothing</td>
+<td>Run it by hand. Some tools say nothing in plain text when they are logged out, and give the reason with JSON output.</td>
+</tr>
+<tr>
+<td><code>first turn</code>: not logged in</td>
+<td>Log in to the tool. If you are logged in, <code>LOGGED_OUT</code> matches too much.</td>
+</tr>
+<tr>
+<td><code>models</code>: parseDetect returned no model</td>
+<td>Put at least one model in <code>MODELS</code>.</td>
+</tr>
+<tr>
+<td><code>models</code>: couldn&#39;t be added to lanes.toml</td>
+<td>Check again in a moment.</td>
+</tr>
+<tr>
+<td><code>don't ask</code>: the turn&#39;s arguments lack the &quot;don&#39;t ask&quot; flags</td>
+<td>Put <code>dontAsk</code> in the arguments of every turn, also of a resumed one.</td>
+</tr>
+<tr>
+<td><code>don't ask</code>: still passes its own flags</td>
+<td>The owner set other flags. Use <code>run.dontAskFlags</code> when it is there, not your constant.</td>
+</tr>
+<tr>
+<td><code>first turn</code>: failed</td>
+<td>The lines below it show what the tool printed last. Try the same command yourself. <code>antctl watch &lt;task&gt; --full --last 50</code> shows more.</td>
+</tr>
+<tr>
+<td><code>first turn</code>: the tool printed nothing within 60 s</td>
+<td>It prints only when it is done: set <code>prints_at_end = true</code> under <code>[adapter]</code> in <code>adapter.toml</code>. If it should print as it works, it hangs: run it by hand.</td>
+</tr>
+<tr>
+<td><code>don't ask</code>: a note that your flags aren&#39;t passed at some tool levels</td>
+<td>Fine when the adapter keeps the tool from asking there in another way, such as a sandbox. Else use <code>run.dontAskFlags</code> there too.</td>
+</tr>
+<tr>
+<td><code>second turn</code>: the tool gave no session id</td>
+<td>Set <code>SESSION</code> to <code>'chosen'</code> or <code>'printed'</code>, and pass the session on in <code>turnArgs</code>.</td>
+</tr>
+<tr>
+<td><code>second turn</code>: it didn&#39;t know the word</td>
+<td><code>resumeCommand</code> started a new conversation. Pass the tool&#39;s resume flag with the id.</td>
+</tr>
+<tr>
+<td><code>second turn</code>: the report came in the first turn</td>
+<td>Run the check again: the first turn asks for no report.</td>
+</tr>
+<tr>
+<td><code>report</code>: it reported blocked or failed</td>
+<td>Read its summary. Often the tool couldn&#39;t run the command: give it the &quot;don&#39;t ask&quot; flag.</td>
+</tr>
+<tr>
+<td><code>report</code>: warning, printed, not handed in</td>
+<td>Runs work. But if the tool&#39;s shell can&#39;t run <code>antctl</code>, its agents can&#39;t ask or give work. Fix that in the tool.</td>
+</tr>
+<tr>
+<td><code>first turn</code>: not tried</td>
+<td>The line says why: the model is paused or capped, or its plan is out. Lift it, or wait.</td>
+</tr>
+</tbody></table>
+</div><p>For example, with <code>SESSION = null</code>:</p>
+<div class="code"><pre tabindex="0"><code>ok         first turn    quill/quill-mini answered in 1 s
+failed     second turn   the tool gave no session id, so there is no second turn: its adapter must return `session` from startCommand, or read it in parseTurn</code></pre></div>
+<h2 id="going-further"><a href="#going-further">Going further</a></h2>
+<p>Each of these is one more exported function in <code>index.js</code>. The reference below has what each takes and returns.</p>
+<p><strong>The session.</strong> With <code>SESSION = 'chosen'</code>, <code>startCommand</code> returns <code>session</code>, an id antctl made. With <code>'printed'</code>, <code>parseTurn</code> reads it from the output; the file&#39;s <code>sessionIn</code> finds &quot;session id: ...&quot; and you change it to fit. If the tool makes a new conversation without saying so when the old one is gone, add <code>sessionCheck</code>: it gives a command to run and the text it prints then. Add <code>cleanup</code> to remove a finished job&#39;s conversations from the tool.</p>
+<p><strong>Plain text and JSON answers.</strong> For plain text, <code>answerIn</code> returns what was printed. For JSON, parse it and return the answer&#39;s text; some tools print one object, others a list of events with the answer in one of them. Run the tool once by hand to see. <code>parseTurn</code> can also list the tool&#39;s actions and refused actions, so you see them in <code>watch</code>. Without them you see only whether a turn failed.</p>
+<p><strong>When it prints.</strong> A turn that has printed nothing on its output 60 seconds after its start is stopped as hanging, its models are paused and the job goes to another model. <code>prints_at_end = true</code> under <code>[adapter]</code> in <code>adapter.toml</code> turns that off, for a tool that prints only when it is done. Its turns still have their time limit, and a run with no sign of work for long is still reported and in the end stopped. Remove the line for a tool that prints as it works, so that a hanging turn ends early.</p>
+<p><strong>A tool that never asks.</strong> Set <code>DONT_ASK = []</code>. The check then says &quot;none: this tool never asks&quot;. (When you emptied the flags yourself with <code>lane flags --none</code>, it says so instead.) <code>permissionFlags</code> returns the empty list.</p>
+<p><strong>Changing the &quot;don&#39;t ask&quot; flags.</strong> You can set other flags than the adapter&#39;s own with <code>antctl lane flags &lt;tool&gt; '--' &lt;flags&gt;</code>, and go back with <code>--reset</code>. Only you can change them, typing a code in your own terminal; an agent can&#39;t. They reach the adapter as <code>run.dontAskFlags</code>, so pass those on.</p>
+<p><strong>Usage and limits.</strong> Without them antctl counts each turn as one run. Add <code>parseUsage</code> to read tokens from the output, or from files that <code>afterTurn</code> names. Add <code>isLimitError</code> so a used-up quota is told apart from other failures, with the time it comes back. <code>quotaCheck</code> and <code>parseQuota</code> read how much of the plan is used with no model call.</p>
+<p><strong>Taking over its terminal.</strong> <code>interactiveCommand</code> gives the command that opens the tool&#39;s own interactive mode on a conversation. Without it you can&#39;t take over its terminal. Add <code>askFlags</code> when the tool has a mode that asks first.</p>
+<p><strong>More.</strong> <code>supports</code> names the kinds of abilities it can take, such as a browser or a tool server; <code>startCommand</code> and <code>resumeCommand</code> must then turn <code>run.needs</code> into the tool&#39;s own arguments or config files. <code>trim</code> keeps a job to fewer tools: without it <code>--tools read</code> doesn&#39;t hold this tool back. <code>ownSetup</code> says where the tool keeps your skills and servers. <code>historySource</code> and <code>parseSession</code> let <code>antctl sync</code> read its past sessions.</p>
+<h2 id="reference"><a href="#reference">Reference</a></h2>
+<p>The adapter is a folder in <code>~/.antctl/colonies/main/adapters/&lt;name&gt;/</code> with <code>adapter.toml</code> and the code that <code>entry</code> names. The top of <code>adapter.toml</code>, as <code>create tool</code> writes it: <code>schema</code>, <code>name</code>, <code>kind = &quot;adapter&quot;</code>, <code>version</code>, <code>description</code>, <code>antctl</code> (the antctl versions it works with) and <code>entry</code>.</p>
+<!-- tables: made by scripts/adapter-doc.mjs, do not change by hand --><h3 id="the-functions"><a href="#the-functions">The functions</a></h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Needed</th>
+<th>Takes</th>
+<th>Returns</th>
+<th>Without it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>detect</code></td>
+<td>yes</td>
+<td>nothing</td>
+<td>the commands that tell installed, logged in and models</td>
+<td></td>
+</tr>
+<tr>
+<td><code>parseDetect</code></td>
+<td>yes</td>
+<td>whether the program was found, its path and what the commands printed</td>
+<td>the tool&#39;s state, version, models and pools</td>
+<td></td>
+</tr>
+<tr>
+<td><code>supports</code></td>
+<td>no</td>
+<td>nothing</td>
+<td>the kinds of ability need it can turn on</td>
+<td>it gets no agent whose abilities need a program, a tool server, a browser, a credential or the web</td>
+</tr>
+<tr>
+<td><code>testModel</code></td>
+<td>no</td>
+<td>the model names, the cheapest tier first</td>
+<td>the model a test task uses: the cheapest</td>
+<td>a test task uses the first model of its cheapest tier</td>
+</tr>
+<tr>
+<td><code>startCommand</code></td>
+<td>yes</td>
+<td>the run</td>
+<td>argv with the model and effort, stdin, setting variables, config files, the session id</td>
+<td></td>
+</tr>
+<tr>
+<td><code>resumeCommand</code></td>
+<td>yes</td>
+<td>the run, the session id and the new message</td>
+<td>the same for the next turn of the same session</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sessionCheck</code></td>
+<td>no</td>
+<td>the run and the session id</td>
+<td>how to tell that a session to go on in is gone, when the tool makes a new one silently</td>
+<td>a tool that silently replaces a lost session isn&#39;t noticed</td>
+</tr>
+<tr>
+<td><code>interactiveCommand</code></td>
+<td>no</td>
+<td>the run, and the session to open, the context file and whether not to ask</td>
+<td>argv, variables and files for the tool&#39;s interactive mode on a session, or a first turn first</td>
+<td>its terminal can&#39;t be taken over</td>
+</tr>
+<tr>
+<td><code>ownSetup</code></td>
+<td>no</td>
+<td>nothing</td>
+<td>where the tool keeps the skills, subagents, commands, tool servers, hooks and plug-ins you set up, and which a run can get</td>
+<td>its runs get only your skills, listed by antctl</td>
+</tr>
+<tr>
+<td><code>reviewer</code></td>
+<td>no</td>
+<td>nothing</td>
+<td>the tool&#39;s own reviewer, or null</td>
+<td>a built-in review uses antctl&#39;s review text</td>
+</tr>
+<tr>
+<td><code>reviewResult</code></td>
+<td>no</td>
+<td>the review turn&#39;s output and what afterTurn&#39;s steps read</td>
+<td>what the tool&#39;s own reviewer found</td>
+<td>findings its own reviewer keeps outside its answer can&#39;t be read</td>
+</tr>
+<tr>
+<td><code>permissionFlags</code></td>
+<td>yes</td>
+<td>nothing</td>
+<td>the tool&#39;s &quot;don&#39;t ask&quot; flags</td>
+<td></td>
+</tr>
+<tr>
+<td><code>askFlags</code></td>
+<td>no</td>
+<td>nothing</td>
+<td>the tool&#39;s &quot;ask first&quot; flags for its interactive mode, or null</td>
+<td>it counts as a tool that can&#39;t ask first</td>
+</tr>
+<tr>
+<td><code>trim</code></td>
+<td>no</td>
+<td>the platform</td>
+<td>whether the tool can take antctl&#39;s short base prompt, and how closely it keeps a tool level</td>
+<td>it keeps its own base prompt and all of its tools</td>
+</tr>
+<tr>
+<td><code>parseTurn</code></td>
+<td>no</td>
+<td>the turn&#39;s output</td>
+<td>session id, actions, refusals, and what a failure points at</td>
+<td>its session id, actions and refusals aren&#39;t read, only whether a turn failed</td>
+</tr>
+<tr>
+<td><code>parseReport</code></td>
+<td>yes</td>
+<td>the turn&#39;s output</td>
+<td>the run&#39;s last output, where a report may be</td>
+<td></td>
+</tr>
+<tr>
+<td><code>afterTurn</code></td>
+<td>no</td>
+<td>the run</td>
+<td>commands and session files to read for usage</td>
+<td>nothing more is read after a turn to count its use</td>
+</tr>
+<tr>
+<td><code>parseUsage</code></td>
+<td>no</td>
+<td>the turn&#39;s output, what afterTurn&#39;s steps read and the session&#39;s earlier totals</td>
+<td>tokens or runs, reported or estimated, and window shares</td>
+<td>its use is counted as runs</td>
+</tr>
+<tr>
+<td><code>isLimitError</code></td>
+<td>no</td>
+<td>the turn&#39;s output</td>
+<td>whether the tool hit its quota, and the reset time</td>
+<td>a used-up quota isn&#39;t told apart from other failures</td>
+</tr>
+<tr>
+<td><code>quotaCheck</code></td>
+<td>no</td>
+<td>nothing</td>
+<td>commands that tell the pool&#39;s window shares with no model call</td>
+<td>its limits can&#39;t be checked without a run</td>
+</tr>
+<tr>
+<td><code>parseQuota</code></td>
+<td>no</td>
+<td>what quotaCheck&#39;s steps read</td>
+<td>the window shares in quotaCheck&#39;s outputs</td>
+<td>what its quota check reads isn&#39;t understood</td>
+</tr>
+<tr>
+<td><code>cleanup</code></td>
+<td>no</td>
+<td>the run</td>
+<td>how to remove a final task&#39;s sessions from the tool</td>
+<td>its sessions stay in the tool</td>
+</tr>
+<tr>
+<td><code>userFiles</code></td>
+<td>no</td>
+<td>nothing</td>
+<td>your user-level files of the tool</td>
+<td>changes to your own files of the tool aren&#39;t noted</td>
+</tr>
+<tr>
+<td><code>historySource</code></td>
+<td>no</td>
+<td>the folder</td>
+<td>where the tool keeps a folder&#39;s sessions, how one is matched, and its own instruction and memory files</td>
+<td>it has no history of past sessions to read</td>
+</tr>
+<tr>
+<td><code>parseSession</code></td>
+<td>no</td>
+<td>a session&#39;s text</td>
+<td>one session: id, folder, start and end, model and vendor, the messages in order</td>
+<td>its past sessions can&#39;t be read</td>
+</tr>
+</tbody></table>
+</div><p><code>antctl check --tool</code> and <code>antctl doctor</code> name these when they are missing: <code>interactiveCommand</code>, <code>supports</code>, <code>trim</code>, <code>parseUsage</code>, <code>isLimitError</code>, <code>historySource</code>.</p>
+<h3 id="the-adapter-keys-of-adaptertoml"><a href="#the-adapter-keys-of-adaptertoml">The <code>[adapter]</code> keys of <code>adapter.toml</code></a></h3>
+<p>A key that starts with <code>session.</code> goes in the <code>[adapter.session]</code> table.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Needed</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tool</code></td>
+<td>yes</td>
+<td>The agent tool&#39;s name</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>no</td>
+<td>The tool&#39;s name in a few letters, for lists and sentences; <code>tool</code> without it</td>
+</tr>
+<tr>
+<td><code>instruction_files</code></td>
+<td>no</td>
+<td>The instruction files the tool reads from a repo, e.g. AGENTS.md</td>
+</tr>
+<tr>
+<td><code>skips_instruction_files</code></td>
+<td>no</td>
+<td>False when the tool&#39;s own loading of those files can&#39;t be turned off</td>
+</tr>
+<tr>
+<td><code>skips_web_tools</code></td>
+<td>no</td>
+<td>False when the tool&#39;s own web tools can&#39;t be turned off</td>
+</tr>
+<tr>
+<td><code>runs_models</code></td>
+<td>no</td>
+<td>The company that runs its models, or &quot;{provider}&quot; for the model id&#39;s part before &quot;/&quot;</td>
+</tr>
+<tr>
+<td><code>providers</code></td>
+<td>no</td>
+<td>Providers that go by another company&#39;s name, as provider = company</td>
+</tr>
+<tr>
+<td><code>login</code></td>
+<td>no</td>
+<td>How to log the tool in, in words</td>
+</tr>
+<tr>
+<td><code>paid_marker</code></td>
+<td>no</td>
+<td>A regular expression an output line matches when a run is on paid use</td>
+</tr>
+<tr>
+<td><code>prints_at_end</code></td>
+<td>no</td>
+<td>True when the tool prints nothing until it is done; without it, a turn that has printed nothing 60 s after its start is stopped</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>no</td>
+<td>A table saying how a shell inside the tool is told apart</td>
+</tr>
+<tr>
+<td><code>session.name</code></td>
+<td>yes, in its table</td>
+<td>What a session in the tool is called: lowercase letters, digits and dashes</td>
+</tr>
+<tr>
+<td><code>session.env</code></td>
+<td>yes, in its table</td>
+<td>Variables of which any one set means the shell runs inside the tool</td>
+</tr>
+<tr>
+<td><code>session.id</code></td>
+<td>no</td>
+<td>The variable with the session&#39;s id</td>
+</tr>
+<tr>
+<td><code>session.pid</code></td>
+<td>no</td>
+<td>The variable with the tool&#39;s process id</td>
+</tr>
+<tr>
+<td><code>session.program</code></td>
+<td>no</td>
+<td>The program names the tool runs as, a list</td>
+</tr>
+</tbody></table>
+</div><h3 id="what-each-function-returns"><a href="#what-each-function-returns">What each function returns</a></h3>
+<p>The result is checked against this shape before it is used. <code>?</code> marks a field you may leave out.</p>
+<div class="code"><pre tabindex="0"><code>detect: {
+  program: {
+    command: string
+    native?: string[]
+    paths?: string[]
+  }
+  env?: { [name]: string }
+  commands: {
+    id: string
+    args: string[]
+    stdin?: string
+    env?: { [name]: string }
+    timeoutSeconds?: number
+  }[]
+}
+
+parseDetect: {
+  status: &quot;not-installed&quot; | &quot;not-logged-in&quot; | &quot;ready&quot;
+  version?: string
+  models: {
+    model: string
+    name?: string
+    vendor: string
+    tier: &quot;strong&quot; | &quot;mid&quot; | &quot;cheap&quot; | &quot;unconfirmed&quot;
+    efforts?: (&quot;low&quot; | &quot;medium&quot; | &quot;high&quot; | &quot;xhigh&quot; | &quot;max&quot;)[]
+    strengths: string[]
+    pool: string
+  }[]
+  pools: {
+    name: string
+    windows: {
+      name?: string
+      period?: &quot;5h&quot; | &quot;daily&quot; | &quot;weekly&quot; | &quot;monthly&quot;
+      source: &quot;reported&quot; | &quot;default&quot;
+      quota_estimate?: number
+    }[]
+  }[]
+  loginUnchecked?: boolean
+  fix?: string
+  skipped?: {
+    count: number
+    note: string
+  }
+  partial?: string
+}
+
+supports: (&quot;program&quot; | &quot;tool-server&quot; | &quot;browser&quot; | &quot;credential&quot; | &quot;web&quot;)[]
+
+testModel: string | null
+
+startCommand: {
+  args: string[]
+  stdin: string
+  env?: { [name]: string }
+  notFromStore?: string[]
+  files?: {
+    path: string
+    content: string
+  }[]
+  session?: string
+}
+
+resumeCommand: {
+  args: string[]
+  stdin: string
+  env?: { [name]: string }
+  notFromStore?: string[]
+  files?: {
+    path: string
+    content: string
+  }[]
+  session?: string
+}
+
+sessionCheck: {
+  command: {
+    id: string
+    args: string[]
+    stdin?: string
+    env?: { [name]: string }
+    timeoutSeconds?: number
+  }
+  gone: string
+}
+
+interactiveCommand: {
+  firstTurn: true
+} | {
+  args: string[]
+  env?: { [name]: string }
+  files?: {
+    path: string
+    content: string
+  }[]
+  session?: string
+} | null
+
+ownSetup: {
+  project?: {
+    skills?: string[]
+    subagents?: string[]
+    commands?: string[]
+    plugins?: string[]
+    instructions?: string[]
+    tables?: {
+      kind: &quot;server&quot; | &quot;hook&quot; | &quot;plugin&quot; | &quot;accounts&quot;
+      file: string
+      format: &quot;json&quot; | &quot;toml&quot;
+      key: string
+      byFolder?: string
+      installed?: string
+    }[]
+  }
+  personal?: {
+    skills?: string[]
+    subagents?: string[]
+    commands?: string[]
+    plugins?: string[]
+    instructions?: string[]
+    tables?: {
+      kind: &quot;server&quot; | &quot;hook&quot; | &quot;plugin&quot; | &quot;accounts&quot;
+      file: string
+      format: &quot;json&quot; | &quot;toml&quot;
+      key: string
+      byFolder?: string
+      installed?: string
+    }[]
+  }
+  loads: {
+    project: (&quot;skill&quot; | &quot;subagent&quot; | &quot;command&quot; | &quot;server&quot; | &quot;hook&quot; | &quot;plugin&quot; | &quot;instructions&quot;)[]
+    all: (&quot;skill&quot; | &quot;subagent&quot; | &quot;command&quot; | &quot;server&quot; | &quot;hook&quot; | &quot;plugin&quot; | &quot;instructions&quot;)[]
+  }
+  named: (&quot;skill&quot; | &quot;subagent&quot; | &quot;command&quot; | &quot;server&quot; | &quot;hook&quot; | &quot;plugin&quot; | &quot;instructions&quot;)[]
+  leaves?: (&quot;skill&quot; | &quot;subagent&quot; | &quot;command&quot; | &quot;server&quot; | &quot;hook&quot; | &quot;plugin&quot; | &quot;instructions&quot;)[]
+  leavesByListing?: boolean
+  belowFull: (&quot;skill&quot; | &quot;subagent&quot; | &quot;command&quot; | &quot;server&quot; | &quot;hook&quot; | &quot;plugin&quot; | &quot;instructions&quot;)[]
+  projectSkills?: string[]
+  skillsNeedFull?: boolean
+  instructionFiles?: string[]
+  moved?: boolean
+  accounts?: boolean
+}
+
+reviewer: {
+  name: string
+  skill?: string
+  ask?: string
+  reads?: boolean
+} | null
+
+reviewResult: {
+  findings: {
+    file: string
+    line?: number
+    what: string
+  }[]
+} | null
+
+permissionFlags: string[]
+
+askFlags: string[] | null
+
+trim: {
+  base: boolean
+  tools: &quot;exact&quot; | &quot;coarse&quot; | &quot;none&quot;
+  baseAtFull?: boolean
+  allTools?: (&quot;none&quot; | &quot;read&quot; | &quot;edit&quot; | &quot;shell&quot; | &quot;full&quot;)[]
+  lists?: boolean
+}
+
+parseTurn: {
+  session?: string
+  actions: {
+    kind: &quot;command&quot; | &quot;tool&quot; | &quot;message&quot; | &quot;other&quot;
+    text: string
+    ok?: boolean
+    writes?: string[]
+  }[]
+  refusals: string[]
+  sessionGone?: boolean
+  failure?: {
+    kind: &quot;adapter&quot; | &quot;login&quot; | &quot;other&quot;
+    message: string
+  }
+}
+
+parseReport: {
+  text: string | null
+}
+
+afterTurn: {
+  commands?: {
+    id: string
+    args: string[]
+    stdin?: string
+    env?: { [name]: string }
+    timeoutSeconds?: number
+  }[]
+  files?: {
+    dir: string
+    depth?: number
+    removeEmpty?: boolean
+    newest?: number
+  }[]
+}
+
+parseUsage: {
+  unit: &quot;tokens&quot; | &quot;runs&quot;
+  source: &quot;reported&quot; | &quot;estimated&quot;
+  amounts: { [name]: number }
+  totals?: { [name]: number }
+  context?: number
+  windows?: {
+    name: string
+    period?: &quot;5h&quot; | &quot;daily&quot; | &quot;weekly&quot; | &quot;monthly&quot;
+    minutes?: number
+    used: number
+    resetsAt?: string
+    pool?: string
+  }[]
+} | null
+
+isLimitError: {
+  limited: boolean
+  resetAt?: string
+  paid?: boolean
+  message?: string
+}
+
+quotaCheck: {
+  commands?: {
+    id: string
+    args: string[]
+    stdin?: string
+    env?: { [name]: string }
+    timeoutSeconds?: number
+  }[]
+  files?: {
+    dir: string
+    depth?: number
+    removeEmpty?: boolean
+    newest?: number
+  }[]
+}
+
+parseQuota: {
+  name: string
+  period?: &quot;5h&quot; | &quot;daily&quot; | &quot;weekly&quot; | &quot;monthly&quot;
+  minutes?: number
+  used: number
+  resetsAt?: string
+  pool?: string
+}[]
+
+cleanup: {
+  commands?: {
+    id: string
+    args: string[]
+    stdin?: string
+    env?: { [name]: string }
+    timeoutSeconds?: number
+  }[]
+  files?: {
+    dir: string
+    depth?: number
+    removeEmpty?: boolean
+    newest?: number
+  }[]
+}
+
+userFiles: string[]
+
+historySource: {
+  none: string
+} | {
+  roots: string[]
+  sessions: ({
+    kind: &quot;files&quot;
+    dirs: string[]
+    depth?: number
+    name: string
+    match: &quot;place&quot; | &quot;field&quot;
+  } | {
+    kind: &quot;sqlite&quot;
+    files: string[]
+    sessions: string
+    read: {
+      name: string
+      sql: string
+    }[]
+  })[]
+  files: {
+    kind: &quot;instructions&quot; | &quot;memory&quot;
+    dirs: string[]
+    depth?: number
+    name: string
+  }[]
+}
+
+parseSession: {
+  id?: string
+  folder?: string
+  start?: string
+  end?: string
+  model?: string
+  vendor?: string
+  messages: {
+    role: &quot;user&quot; | &quot;agent&quot; | &quot;tool&quot;
+    text: string
+    at?: string
+  }[]
+}</code></pre></div>
+<!-- end of the tables --><h3 id="the-run-a-function-gets"><a href="#the-run-a-function-gets">The run a function gets</a></h3>
+<p><code>startCommand</code>, <code>resumeCommand</code>, <code>interactiveCommand</code>, <code>afterTurn</code> and <code>cleanup</code> get the run. These are the fields an adapter needs:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>model</code></td>
+<td>The model&#39;s id, as in your list.</td>
+</tr>
+<tr>
+<td><code>effort</code></td>
+<td><code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> or <code>max</code>; absent when the model has none.</td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>The job. It is the first turn&#39;s message; a later one comes to <code>resumeCommand</code>.</td>
+</tr>
+<tr>
+<td><code>contextText</code></td>
+<td>Who the agent is and its rules. <code>context</code> is a file with the same text.</td>
+</tr>
+<tr>
+<td><code>uuid</code></td>
+<td>A new id, for a tool whose conversation id you choose.</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>The conversation&#39;s id, once known.</td>
+</tr>
+<tr>
+<td><code>turn</code></td>
+<td>1 for the first turn.</td>
+</tr>
+<tr>
+<td><code>dir</code>, <code>cwd</code></td>
+<td>The job&#39;s own folder (config files go there) and the folder the tool starts in.</td>
+</tr>
+<tr>
+<td><code>platform</code></td>
+<td>The system, as Node names it, for example <code>win32</code>.</td>
+</tr>
+<tr>
+<td><code>dontAskFlags</code></td>
+<td>The owner&#39;s own flags; only there when they were set. Use them in place of yours.</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>The job&#39;s tool level: <code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code> or <code>full</code>; needs <code>trim</code>.</td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td><code>slim</code>: use <code>baseText</code> in place of the tool&#39;s own base prompt; <code>full</code>: keep it. Needs <code>trim</code>.</td>
+</tr>
+<tr>
+<td><code>baseText</code></td>
+<td>With <code>slim</code>: antctl&#39;s short base prompt, then the text of <code>contextText</code>.</td>
+</tr>
+<tr>
+<td><code>needs</code></td>
+<td>What the agent&#39;s abilities need; its shape is below.</td>
+</tr>
+<tr>
+<td><code>own</code></td>
+<td>What of your own setup the job gets; only there when <code>ownSetup</code> says it can.</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td>True for a review by the tool&#39;s own reviewer, which changes no file.</td>
+</tr>
+</tbody></table>
+</div><p>What <code>startCommand</code> returns is under &quot;What each function returns&quot;: <code>args</code>, <code>stdin</code>, <code>env</code>, <code>files</code> and <code>session</code>.</p>
+<p><code>needs</code> is <code class="long">{ servers: { name, command, args, env }[], web: boolean, browser: boolean, adapters }</code>. <code>servers</code> are tool servers to give the tool, <code>web</code> says whether its own web tools may be on, and <code>adapters</code> holds each ability&#39;s data for your adapter, by ability.</p>
+<p>The other input: <code>parseDetect</code> gets <code>{ found: false }</code>, or <code>{ found: true, program, outputs }</code> with each command&#39;s <code>code</code>, <code>stdout</code>, <code>stderr</code> and <code>timedOut</code>, by its id. The output readers get a turn&#39;s <code>stdout</code>, <code>stderr</code>, <code>code</code>, <code>signal</code>, <code>timedOut</code> and <code>error</code>. <code>parseUsage</code> gets that output, then <code>{ outputs, files }</code> with what <code>afterTurn</code> asked for, then the conversation&#39;s earlier <code>totals</code>. <code>interactiveCommand</code> gets the run, then <code>{ session, contextFile, dontAsk }</code>: no <code>session</code> means a new one, and <code>dontAsk: false</code> means the tool must ask first.</p>
+<h2 id="limits"><a href="#limits">Limits</a></h2>
+<ul>
+<li>A tool with no command line can&#39;t be added.</li>
+<li>&quot;Doing now&quot; in the UI, and the warnings about odd behaviour, stay empty for a tool you add.</li>
+<li>An adapter is code that antctl runs. Read one that you got from someone else before you use it.</li>
+</ul>
+<footer><p>For antctl 0.12.0. <a href="/docs/guides/add-your-own-agent-tool.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.12.0/docs/guides/add-your-own-agent-tool.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

@@ -113,7 +113,7 @@ Write your own house rules into the reviewer's `does`. Here it must fail a funct
 If you made the flow by hand, not with the quick way, first create it. In your project's folder:
 
 ```sh
-antctl create flow second-opinion -f second-opinion.toml
+cat second-opinion.toml | antctl create flow second-opinion -f -
 antctl flow start second-opinion --input "Add count(items) to price.js: how many things are in the basket."
 ```
 
@@ -161,4 +161,4 @@ More about flows: [Flows](https://antctl.com/docs/flows.md).
 
 ---
 
-For antctl 0.11.1. This page: https://antctl.com/docs/guides/review-with-another-model/
+For antctl 0.12.0. This page: https://antctl.com/docs/guides/review-with-another-model/

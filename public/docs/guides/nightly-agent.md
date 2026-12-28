@@ -45,7 +45,7 @@ The test step hands what it printed to the next one (`gives` and `gets`), and bo
 If the quick way made the flow, skip the `create` line.
 
 ```sh
-antctl create flow nightly-check -f nightly-check.toml
+cat nightly-check.toml | antctl create flow nightly-check -f -
 antctl flow explain nightly-check
 antctl daemon --detach
 ```
@@ -84,8 +84,8 @@ A time missed while the helper was off starts the flow once, when the helper is 
 
 Five fields, in your local time: minute, hour, day of the month, month, day of the week. `0 7 * * 1-5` is Monday to Friday at 07:00. Remove the `when` line to stop it, and save the flow again.
 
-`tools = "shell"` lets the agent run commands, such as `git log`. It runs as you while you sleep, so give a nightly agent work that only reads or reports, and look at its changes before you keep them. antctl is not a sandbox: see [Security](https://github.com/antctl/antctl/blob/v0.11.1/SECURITY.md).
+`tools = "shell"` lets the agent run commands, such as `git log`. It runs as you while you sleep, so give a nightly agent work that only reads or reports, and look at its changes before you keep them. antctl is not a sandbox: see [Security](https://github.com/antctl/antctl/blob/v0.12.0/SECURITY.md).
 
 ---
 
-For antctl 0.11.1. This page: https://antctl.com/docs/guides/nightly-agent/
+For antctl 0.12.0. This page: https://antctl.com/docs/guides/nightly-agent/

@@ -4,7 +4,7 @@
 antctl
 ```
 
-The antctl UI shows, in a terminal, what all your coding agents are doing: Claude Code, Codex, Antigravity CLI and OpenCode, in one tree. `antctl` with no command opens it. `antctl ui [folder]` opens it for another folder. The UI works in any terminal. Open it in a terminal window of its own, such as a second PowerShell window, next to your agent session.
+The antctl UI shows, in a terminal, what all your coding agents are doing: Claude Code, Codex, Antigravity CLI, OpenCode and [any you added](https://antctl.com/docs/guides/add-your-own-agent-tool.md), in one tree. `antctl` with no command opens it. `antctl ui [folder]` opens it for another folder. The UI works in any terminal. Open it in a terminal window of its own, such as a second PowerShell window, next to your agent session.
 
 The UI is for watching. It starts nothing. Closing it stops nothing, and opening it again shows everything as it is. The window must be at least 60 columns wide and 12 rows high.
 
@@ -138,4 +138,4 @@ The UI also opens by itself, once, when an agent session starts work in a folder
 
 ---
 
-For antctl 0.11.1. This page: https://antctl.com/docs/the-ui/
+For antctl 0.12.0. This page: https://antctl.com/docs/the-ui/

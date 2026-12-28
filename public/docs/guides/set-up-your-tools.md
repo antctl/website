@@ -1,6 +1,6 @@
 # Set up Claude Code, Codex, Antigravity and OpenCode together
 
-antctl runs the agent tools you already have, on the plans you already pay for. One tool is enough to start. This page is about getting all four ready, and what is special about each.
+antctl runs the agent tools you already have, on the plans you already pay for. One tool is enough to start. This page is about getting all four ready, and what is special about each. For another tool, [add your own](https://antctl.com/docs/guides/add-your-own-agent-tool.md).
 
 ## Install and log in
 
@@ -67,4 +67,4 @@ switches the others off. `antctl lane` pauses a single model or a tool for a whi
 
 ---
 
-For antctl 0.11.1. This page: https://antctl.com/docs/guides/set-up-your-tools/
+For antctl 0.12.0. This page: https://antctl.com/docs/guides/set-up-your-tools/
