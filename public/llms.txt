@@ -7,6 +7,8 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 - Install: `npm i -g antctl`, then `antctl doctor` to see which agent tools and models are ready, then `antctl` for the UI.
 - Needs: Node 24 or newer, and at least one of Claude Code, Codex, Antigravity CLI or OpenCode, installed and logged in. No API keys of its own.
 - Systems: Windows is the main platform, Linux works, macOS works (used by people on their Macs, not checked automatically yet).
+- When a plan is used up, an equal model on another plan takes the job, unless you named the only model it may use.
+- Your own setup comes along: skills, tool servers, hooks and instructions you have in your agent tools work in agents too, and a skill made for one tool works with all four. Online accounts only when you name them.
 - Limits: antctl is not a sandbox. Agents run as your user; a job's tool limits are applied as far as the agent tool allows.
 - Licence: Apache-2.0. An early release (0.x).
 
@@ -16,7 +18,9 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 - [Flows](https://antctl.com/docs/flows.md): several steps and agents for one request, with checks between them
 - [Flows written as a script](https://antctl.com/docs/flow-scripts.md): for work whose steps only become clear on the way, with agents side by side and ready parts
 - [Commands](https://antctl.com/docs/commands.md): every command
-- [The UI](https://antctl.com/docs/the-ui.md): the tree, an agent's side, the keys
+- [The UI](https://antctl.com/docs/the-ui.md): the tree, an agent's side, the Setup screen, the keys
+- [Your own setup](https://antctl.com/docs/your-own-setup.md): what agents get of your skills, tool servers and hooks, and how to give less
+- [Ready setups](https://antctl.com/docs/setups.md): flows and agents you can use as they are
 - [Security](https://raw.githubusercontent.com/antctl/antctl/main/SECURITY.md): what antctl does not protect against, and how to report a problem
 
 ## Guides
