@@ -17,7 +17,7 @@ export default async ({ term, sleep, at, sh }) => {
     const n = +(/(\d+) entr/.exec(line)?.[1] ?? 0);
     while (seen < n) { for (let i = 0; i < (seen === 0 ? 3 : 1); i++) { ui.key('\x1b[B'); await sleep(250); } seen++; console.log(at(), 'step', seen); }
     if (/waits for you/.test(line) && !answered) { await sleep(16000); console.log(at(), 'answer'); await c.type('Yes, keep it.', 60); await sleep(500); c.key('\r'); answered = true; }
-    if (answered && /  done  /.test(line)) { console.log(at(), 'flow done'); await sleep(12000); console.log('ENDED ok'); return; }
+    if (answered && /  (done|ended \(done\))  /.test(line)) { console.log(at(), 'flow done'); await sleep(12000); console.log('ENDED ok'); return; }
   }
   console.log('ENDED timeout');
 };

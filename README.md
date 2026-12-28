@@ -22,10 +22,10 @@ Copy `tools/*.mjs`, `tools/*.sh` and `tools/scenes` into it and make a folder `c
 
 1. `bash <this repo>/tools/demo/setup.sh` makes the sandbox: a sample project in `C:\demo\tiny-shop` and an antctl folder of
    its own in `C:\demo\nest`, never yours.
-2. `bash reset.sh` (and `bash persons.sh` for the second scene), then `node rec.mjs scenes/flow.mjs` or `scenes/three.mjs`.
+2. `bash reset.sh` (and `bash persons.sh` for the scenes with named agents), then `node rec.mjs scenes/flow.mjs`, `takeover`, `skill` or `setup`.
    This runs real agents and uses a little of your plans.
 3. `node frames.mjs casts/<name>.cast <this repo>/public/data/<name>.json 0 <last second>`
-4. Set the seconds in `public/stories.js`, then `node <this repo>/tools/film.mjs flow|three|stills <this repo>/pictures`.
+4. Set the seconds in `public/stories.js`, then `node <this repo>/tools/film.mjs flow|setup|stills <this repo>/pictures`.
 
 Read a recording before publishing it: everything on screen is in the file.
 
