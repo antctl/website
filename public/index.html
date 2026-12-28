@@ -97,7 +97,7 @@
      "name": "What can the agents do on my machine?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "An agent can do what you can, unless you give it less. A flow’s step or a job can be limited to no tools, reading, editing or running commands, as far as the agent tool allows. Don’t rely on your agent tools’ own settings, hooks or deny rules to limit them: antctl starts agents without those, as far as each tool allows. antctl is not a sandbox."
+      "text": "An agent can do what you can, unless you give it less. A flow’s step or a job can be limited to no tools, reading, editing or running commands, as far as the agent tool allows. Don’t rely on your agent tools’ own settings, hooks or deny rules to limit them: an agent works without asking, and not every tool takes every part of your setup. antctl is not a sandbox."
      }
     },
     {
@@ -186,7 +186,7 @@
 <section class="ground">
   <div class="wrap on-ground">
     <div id="flow" aria-label="A recorded run: a request becomes a plan, a build, a test, a review and a question for you"></div>
-    <p class="note">A real run of antctl 0.3.0 on a small sample project, replayed as text. Waiting is sped up and the windows are cropped; the words are exactly what was on screen. The flow was saved before the recording started.</p>
+    <p class="note">A real run of antctl 0.11.0 on a small sample project, replayed as text. Waiting is sped up and the windows are cropped; the words are exactly what was on screen. The flow was saved before the recording started.</p>
     <noscript><img src="assets/ui.png" alt="The antctl UI: a flow of five steps, four done and one waiting for you"></noscript>
   </div>
 </section>
@@ -194,19 +194,19 @@
 <section class="nest" id="how">
   <div class="wrap">
     <div class="head">
-      <h2>One request, many steps, many vendors</h2>
+      <h2>Give one request to a whole team</h2>
       <p class="lead">This is the run above. Each step went to the agent chosen for it, and passed its result to the next. You were needed twice: to ask, and to decide. An agent can start helpers of its own and write to the others, like email. You can write to any of them.</p>
     </div>
     <div class="tunnels" id="tunnels">
       <svg aria-hidden="true"></svg>
-      <article class="room"><h3>Plan</h3><b>Claude Sonnet, 8 seconds</b><p>Reads the project and says which files to touch. It can’t change anything.</p></article>
+      <article class="room"><h3>Plan</h3><b>Claude Sonnet, 10 seconds</b><p>Reads the project and says which files to touch. It can’t change anything.</p></article>
       <article class="room side"><h3>Check the plan</h3><b>Gemini 4 Hydrogen</b><p>A second opinion, on the side. It writes to Plan what is missing.</p></article>
-      <article class="room"><h3>Build</h3><b>GPT-6 Luna, 24 seconds</b><p>Gets the plan, writes the code and its tests.</p></article>
+      <article class="room"><h3>Build</h3><b>GPT-6 Luna, 23 seconds</b><p>Gets the plan, writes the code and its tests.</p></article>
       <div class="kids">
         <div class="kid"><h4>Write tests</h4><span>Claude Haiku</span></div>
         <div class="kid"><h4>Update README</h4><span>Gemini 4 Hydrogen</span></div>
       </div>
-      <article class="room"><h3>Test</h3><b>npm test, 2 seconds</b><p>A plain command. A failure goes back to Build.</p></article>
+      <article class="room"><h3>Test</h3><b>npm test, 1 second</b><p>A plain command. A failure goes back to Build.</p></article>
       <article class="room"><h3>Review</h3><b>Gemini 4 Hydrogen, 14 seconds</b><p>Checks the changes against the plan. A fail goes back to Build too.</p></article>
       <article class="room"><h3>You decide</h3><b>“Keep it?”</b><p>The question comes to the session you asked in.</p></article>
     </div>
@@ -214,24 +214,57 @@
   </div>
 </section>
 
-<section class="three">
+<section class="wish leaf" id="check">
   <div class="wrap">
     <div class="head">
-      <h2>Or send three agents at once</h2>
-      <p>Give an agent a name, a model and its rules once. After that, a job is one line, and the terminal is yours again.</p>
+      <h2>Let another company’s model check the work</h2>
+      <div><p>Say who writes and who checks, and where a failed check goes back to. The check can be your own words, the reviewer that comes with Claude Code or Codex, or a skill of yours.</p><p class="more"><a href="/docs/guides/review-with-another-model/">How to have another model review it</a></p></div>
     </div>
-    <div id="three" aria-label="A recorded run: three jobs given to three agents that work at the same time"></div>
-    <p class="note">Also a real run. The reviewer is on Claude, the tester on GPT and the writer on Gemini.</p>
+    <div class="play" data-story="check" aria-label="A recorded run: Gemini reviews what GPT wrote"></div>
+    <p class="note">The review step of the run above.</p>
+  </div>
+</section>
+
+<section class="wish soil" id="takeover">
+  <div class="wrap">
+    <div class="head">
+      <h2>Keep going when a plan is empty</h2>
+      <div><p>When a plan is used up, an equal model on another plan takes the job, and antctl says so. You can change which models count as equal. If you name a model as the only one, antctl waits for it instead.</p><p class="more"><a href="/docs/commands/#when-a-plan-is-used-up">What happens when a plan is used up</a></p></div>
+    </div>
+    <div class="play" data-story="takeover" aria-label="A recorded run: GPT-6 Luna is paused, and Gemini does its job"></div>
+    <p class="note">A real run. The model was paused by hand; an empty plan goes the same way.</p>
+  </div>
+</section>
+
+<section class="wish sky2" id="skill">
+  <div class="wrap">
+    <div class="head">
+      <h2>Use the skills you already have</h2>
+      <div><p>Skills, tool servers and instructions you set up in your agent tools come along. A skill made for one tool works with all four. Your online accounts stay out until you name them.</p><p class="more"><a href="/docs/your-own-setup/">What an agent gets of your own setup</a></p></div>
+    </div>
+    <div class="play" data-story="skill" aria-label="A recorded run: Gemini follows a review skill made for Claude Code"></div>
+    <p class="note">A real run.</p>
+  </div>
+</section>
+
+<section class="wish deep" id="setup">
+  <div class="wrap">
+    <div class="head">
+      <h2>See how it is all set up</h2>
+      <div><p>The UI shows who does what, live. One key away is Setup: your agents, flows and jobs, and how much of each plan is used. To change something, tell your session.</p><p class="more"><a href="/docs/the-ui/">What the UI shows</a></p></div>
+    </div>
+    <div class="play" data-story="setup" aria-label="A recorded tour of the Setup screen: agents, a flow, one of its steps, and the plans"></div>
+    <p class="note">The same sample project. Setup only reads, apart from one button: it looks at how you worked before and suggests flows.</p>
   </div>
 </section>
 
 <section class="get">
   <div class="wrap">
-    <h2>What antctl does for you</h2>
+    <h2>What else it does</h2>
     <div class="list">
       <div><h3>Makes agents from a request</h3><p>Tell your session to make a reviewer, a tester or a nightly check with antctl. You can change them later.</p></div>
-      <div><h3>Lets one vendor check another</h3><p>A flow says who does each step and where to go when a check fails.</p></div>
-      <div><h3>Shows everything in one tree</h3><p>Who started what, what is running, what it said. Pick an agent to follow what it says and does, live.</p></div>
+      <div><h3>Comes with ready setups</h3><p>Flows and agents you can use as they are, or change. <a href="/docs/setups/">See the list.</a></p></div>
+      <div><h3>Runs flows written as a script</h3><p>For work whose steps only become clear on the way, with several agents side by side. <a href="/docs/flow-scripts/">How a script works.</a></p></div>
       <div><h3>Keeps working when you leave</h3><p>Runs belong to a background helper. Close the terminal or the UI and the work goes on.</p></div>
       <div><h3>Brings questions to you</h3><p>An agent that needs a decision asks. The question goes to the session its work came from, and waits in the UI and in <code>antctl inbox</code>.</p></div>
       <div><h3>Stays inside your limits</h3><p>Pause a model, limit an agent, or run <code>antctl lane cap all cheap</code> to use only cheap models. Nothing is limited until you say so.</p></div>
@@ -264,7 +297,7 @@
       <details open><summary>Do I need API keys?</summary><p>No. antctl starts the agent tools you have installed and logged in to, so the work runs on the plans you already have.</p></details>
       <details><summary>Where does my code go?</summary><p>antctl itself sends it nowhere, and its records stay on your machine. Each agent tool talks to its own vendor, as it does when you use it yourself. Once a day the background helper asks npm whether there is a newer antctl; you can turn that off.</p></details>
       <details><summary>Will it save me money?</summary><p>It depends on the work. Simple jobs can go to cheap models, and unused plans can take some of the load. A flow with several agents can also use more tokens than one prompt: what you get for that is a plan, a test and a second opinion.</p></details>
-      <details><summary>What can the agents do on my machine?</summary><p>An agent can do what you can, unless you give it less. A flow’s step or a job can be limited to no tools, reading, editing or running commands, as far as the agent tool allows. Don’t rely on your agent tools’ own settings, hooks or deny rules to limit them: antctl starts agents without those, as far as each tool allows. antctl is not a sandbox.</p></details>
+      <details><summary>What can the agents do on my machine?</summary><p>An agent can do what you can, unless you give it less. A flow’s step or a job can be limited to no tools, reading, editing or running commands, as far as the agent tool allows. Don’t rely on your agent tools’ own settings, hooks or deny rules to limit them: an agent works without asking, and not every tool takes every part of your setup. antctl is not a sandbox.</p></details>
       <details><summary>Does it replace Claude Code or Codex?</summary><p>No, it runs them. You keep working in the session you like, and antctl starts the other agents and keeps track of them.</p></details>
       <details><summary>Is this Antrea’s antctl?</summary><p>No. Antrea’s antctl is a tool for Kubernetes networks. This antctl runs coding agents, and the two have nothing to do with each other.</p></details>
       <details><summary>Is it ready?</summary><p>It is an early release, so expect rough edges. <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us what breaks.</a></p></details>

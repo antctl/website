@@ -45,7 +45,8 @@
       return { win, screen: Screen(box) };
     };
     const ui = make('ui');
-    const you = make('you');
+    // A story told by the UI alone has no window of yours.
+    const you = shots.some((s) => s.who === 'you') ? make('you') : null;
     const foot = el('div', 'foot');
     const toggle = el('button', 'toggle');
     toggle.type = 'button';
@@ -64,7 +65,7 @@
       now = Math.max(0, Math.min(t, length));
       const { shot, second } = locate(shots, now);
       const part = shot.who === 'ui' ? ui : you;
-      const view = shot.who === 'ui' && narrow && small.matches ? narrow : crop[shot.who];
+      const view = shot.who === 'ui' && narrow && small.matches ? { ...narrow, ...shot.narrow } : crop[shot.who];
       part.screen.show(recs[shot.rec], second, shot.rows ? { ...view, rows: shot.rows } : view);
       if (shot.who === 'you') {
         // Both recordings run on one clock, so the window behind shows the same moment.

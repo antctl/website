@@ -41,9 +41,11 @@
   function Screen(box) {
     const pre = document.createElement('pre');
     box.append(pre);
-    let rec, at, lines, from, to, cols;
+    let rec, at, lines, from, to, cols, left;
     const fit = () => {
       if (cols) pre.style.fontSize = `calc(100cqw / ${cols} / var(--cell, .6))`;
+      // `left` columns are cut off at the start: a small screen shows only the right side of the UI.
+      pre.style.marginLeft = left ? `calc(${-left}em * var(--cell, .6))` : '';
     };
     function show(next, second, crop = {}) {
       const rows = crop.rows ?? [0, next.rows];
@@ -60,6 +62,7 @@
         }
       }
       cols = crop.cols ?? next.cols;
+      left = crop.left ?? 0;
       fit();
       if (at && rec.frames[at - 1][0] > second) {
         at = 0;

@@ -55,7 +55,7 @@ function read(name) {
   r.code = ({ text, lang }) => `<div class="code"><pre tabindex="0"><code>${esc(text).split('\n').map((l) => (/^(sh|toml|powershell)$/.test(lang ?? '') ? l.replace(/(^|\s{2,})(#.*)$/, '$1<i>$2</i>') : l)).join('\n')}</code></pre>${lang === 'sh' && !text.includes('\n') ? '<button class="copy" type="button">Copy</button>' : lang === 'toml' && text.includes('\n') ? '<button class="copy corner" type="button">Copy</button>' : ''}</div>\n`;
   r.codespan = ({ text }) => `<code${text.length > 45 ? ' class="long"' : ''}>${esc(text)}</code>`;
   const table = r.table; r.table = function (t) { return `<div class="table" tabindex="0">${table.call(this, t)}</div>`; };
-  return { md, heads, html: marked.parse(md, { renderer: r }), date: git('log', '-1', '--format=%cs', ref, '--', `docs/${name}.md`).trim() };
+  return { md, heads, html: marked.parse(md, { renderer: r }).replaceAll(`src="${site}/`, `src="/`), date: git('log', '-1', '--format=%cs', ref, '--', `docs/${name}.md`).trim() };
 }
 const menu = (side) => `<details class="here menu"><summary>All docs and guides</summary>${side}</details>\n`;
 // Links that leave antctl.com open in a new tab, and say so to screen readers.

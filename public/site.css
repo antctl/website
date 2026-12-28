@@ -52,7 +52,7 @@ nav a:hover { text-decoration: underline; }
 .windows { position: relative; }
 .win { background: var(--night); color: #e8dcc4; border-radius: var(--r); box-shadow: 0 24px 60px #0008, 0 0 0 1px #ffffff1c; overflow: hidden; transition: transform .6s cubic-bezier(.3, .8, .3, 1), filter .5s; }
 .win .title { background: #1e232e; color: #b9ae98; font-size: 14px; line-height: 1; padding: 11px 16px; }
-.screen { container-type: inline-size; padding: 0; margin: 10px 14px 12px; }
+.screen { overflow: clip; container-type: inline-size; padding: 0; margin: 10px 14px 12px; }
 .screen pre { margin: 0; line-height: 1.34; overflow: hidden; white-space: pre; font-variant-ligatures: none; }
 .screen pre div { height: 1.34em; }
 .screen pre i { display: inline-block; width: calc(var(--cell, .6) * 1em); font-style: normal; text-align: center; overflow: visible; line-height: 1; }
@@ -106,11 +106,13 @@ nav a:hover { text-decoration: underline; }
 .room:nth-of-type(6) .slip { left: -10px; bottom: -52px; }
 .nest .note { margin-top: 78px; } .nest .note code { color: var(--paper); font-size: .9em; overflow-wrap: anywhere; }
 
-/* three at once */
-.three { position: relative; overflow: clip; background: var(--leaf-deep); color: #fff; padding-block: clamp(60px, 8vw, 110px); }
-.three .head { max-width: 760px; margin-bottom: 34px; }
-.three .head p { margin-top: 14px; font-size: 19px; }
-.three .note { color: #d5f3e5; }
+/* the wishes: each with a sentence, a recording and a link */
+.wish { position: relative; overflow: clip; padding-block: clamp(60px, 8vw, 110px); }
+.wish .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 56px; align-items: end; margin-bottom: 34px; }
+.wish .head p { font-size: 19px; } .wish .more { margin-top: 12px; font-weight: 600; }
+.wish.leaf { background: var(--leaf-deep); color: #fff; } .wish.leaf .note { color: #d5f3e5; } .wish.leaf .steps button[data-past] { background: #07452e; }
+.wish.soil { background: var(--soil); } .wish.deep { background: var(--deep); }
+.wish.sky2 { background: var(--leaf); color: var(--ink); } .wish.sky2 .note { color: var(--ink); }
 
 /* what you get */
 .get { background: var(--paper); color: var(--ink); padding-block: clamp(60px, 8vw, 110px); }
@@ -147,7 +149,7 @@ footer .small { flex-basis: 100%; font-size: 15px; color: #a9c0b3; max-width: 92
 @keyframes legs { 50% { transform: skewX(14deg); } }
 
 @media (max-width: 900px) {
-  .top, .nest .head, .start .grid, .ask .grid { grid-template-columns: minmax(0, 1fr); }
+  .top, .nest .head, .wish .head, .start .grid, .ask .grid { grid-template-columns: minmax(0, 1fr); }
   .bighead { width: 90vw; top: 40px; }
   .nest .head { margin-bottom: 70px; }
   .room { padding-inline: 24px; } .room b { font-size: 16px; }

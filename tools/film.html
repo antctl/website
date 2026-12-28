@@ -23,7 +23,6 @@ const q = new URLSearchParams(location.search), kind = q.get('kind') ?? 'film', 
 if (kind !== 'film') document.body.classList.add(kind);
 if (kind === 'card') x.innerHTML = '<img class="h" src="../public/assets/icon.svg"><div class="b"><img src="../public/assets/logo.png">antctl</div><h1>Run your coding agents as one team</h1>';
 const wide = kind === 'still';
-const crop = { ui: { rows: [0, wide ? 22 : 20], ...(wide ? {} : { cols: 82 }) }, you: { rows: name === 'flow' ? [9, 30] : [6, 30] } };
-if (name === 'three') STORIES.three.forEach((s) => { if (s.rows) s.rows = s.rows[0] ? [6, 30] : [0, 24]; });
+const crop = { ui: { rows: [0, kind === 'card' ? 20 : 25], ...(kind === 'card' ? { cols: 82 } : {}) }, you: { rows: name === 'flow' ? [9, 30] : [6, 30] } };
 window.ready = AntStage(s, STORIES[name], { crop, base: '../public/', auto: false, titles: { you: name === 'flow' ? 'Claude Code' : 'PowerShell', ui: 'antctl' } }).then((a) => { window.stage = a; return document.fonts.ready.then(() => a.length); });
 </script></body></html>
