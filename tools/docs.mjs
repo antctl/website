@@ -28,6 +28,7 @@ const pages = [
   ['guides/nightly-agent', 'An agent every night', 'Schedule a coding agent to run every night - antctl', 'A flow that runs your tests at night and leaves a short note for the morning. The file to copy, how to turn it on, and what must be running.', 'Runs your tests at night and leaves a note for the morning.'],
   ['guides/spare-quota', 'Cheap models and spare quota', 'Use cheap models and the AI quota you do not use up - antctl', 'Send small jobs to small models, and let jobs that can wait run when one of your AI plans has quota to spare, before it expires unused.', 'Small jobs on small models, and jobs that wait for spare quota.'],
   ['guides/set-up-your-tools', 'Set up all four tools', 'Set up Claude Code, Codex, Antigravity and OpenCode - antctl', 'Get all four coding agents ready for antctl on the plans you have: log in, check that they work, and what is special about each on Windows.', 'Log in, check that they work, and what is special about each.'],
+  ['guides/add-your-own-agent-tool', 'Add your own agent tool', 'Add your own coding agent CLI to antctl', 'Use any coding agent with a command line in antctl: write a small adapter, check it step by step, and run it in a flow with your other agents.', 'Any tool with a command line, from nothing to a flow.'],
 ];
 const known = new Set(pages.map(([s]) => s)), isGuide = ([s]) => s.startsWith('guides/');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

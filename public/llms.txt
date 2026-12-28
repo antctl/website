@@ -1,14 +1,15 @@
 # antctl
 
-> antctl is a free, open-source command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together on your own machine, on the plans you already have. You ask in the agent session you already use; antctl gives each part to an agent, and its terminal UI shows all of it in one tree.
+> antctl is a free, open-source command-line tool that runs Claude Code, Codex, Antigravity and OpenCode together on your own machine, on the plans you already have. Those four are ready to use; any other agent tool with a command line can be added. You ask in the agent session you already use; antctl gives each part to an agent, and its terminal UI shows all of it in one tree.
 
 This is not Antrea's antctl, which is a tool for Kubernetes networks. The two are not related.
 
 - Install: `npm i -g antctl`, then `antctl doctor` to see which agent tools and models are ready, then `antctl` for the UI.
-- Needs: Node 24 or newer, and at least one of Claude Code, Codex, Antigravity CLI or OpenCode, installed and logged in. No API keys of its own.
+- Needs: Node 24 or newer, and at least one of Claude Code, Codex, Antigravity CLI or OpenCode, installed and logged in, or a tool you add. No API keys of its own.
 - Systems: Windows is the main platform, Linux works, macOS works (used by people on their Macs, not checked automatically yet).
 - When a plan is used up, an equal model on another plan takes the job, unless you named the only model it may use.
-- Your own setup comes along: skills, tool servers, hooks and instructions you have in your agent tools work in agents too, and a skill made for one tool works with all four. Online accounts only when you name them.
+- Other agent tools: `antctl create tool <name>` writes an adapter to fill in, `antctl check --tool <name>` tests it step by step and says what to fix. An agent can do both by following the guide: https://antctl.com/docs/guides/add-your-own-agent-tool.md
+- Your own setup comes along: skills, tool servers, hooks and instructions you have in your agent tools work in agents too, and a skill made for one of the four built-in tools works with all of them. Online accounts only when you name them.
 - Limits: antctl is not a sandbox. Agents run as your user; a job's tool limits are applied as far as the agent tool allows.
 - Licence: Apache-2.0. An early release (0.x).
 
@@ -33,6 +34,7 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 - [Run an agent every night](https://antctl.com/docs/guides/nightly-agent.md): a flow on a schedule
 - [Use cheap models and spare quota](https://antctl.com/docs/guides/spare-quota.md): small jobs on small models, and jobs that wait until a plan has room
 - [Set up all four tools](https://antctl.com/docs/guides/set-up-your-tools.md): logging in, checking, and what is special about each
+- [Add your own agent tool](https://antctl.com/docs/guides/add-your-own-agent-tool.md): an adapter for any tool with a command line, from nothing to a flow, then every function and key
 
 ## Elsewhere
 
