@@ -1,6 +1,6 @@
 # Getting started
 
-antctl is a command-line tool that runs coding agents (Claude Code, Codex, Antigravity CLI and OpenCode) together on your own machine, on the plans you already have. Those four are ready to use, or [add your own](https://antctl.com/docs/guides/add-your-own-agent-tool.md). This page takes you from the install to your first finished job.
+antctl is a command-line tool that runs coding agents (Claude Code, Codex, Antigravity CLI and OpenCode) together on your own machine, on the plans you already have. Those four are ready to use, or [add your own](https://antctl.com/docs/guides/add-your-own-agent-tool.md): for a known tool there may be a ready adapter, filled in from the tool's own docs and not tried by us, listed by `antctl create tool --list`. This page takes you from the install to your first finished job.
 
 ## The short way
 
@@ -24,7 +24,7 @@ When a newer version is on npm, antctl says so once a day, in one line after a c
 
 ## Agent tools
 
-antctl runs your jobs on agent tools you install and log in to yourself. Claude Code, Codex, Antigravity CLI and OpenCode are ready to use; you can also [add your own](https://antctl.com/docs/guides/add-your-own-agent-tool.md). Install at least one and log in the way that tool says.
+antctl runs your jobs on agent tools you install and log in to yourself. Claude Code, Codex, Antigravity CLI and OpenCode are ready to use; install at least one and log in the way that tool says. You can also [add your own](https://antctl.com/docs/guides/add-your-own-agent-tool.md); look in `antctl create tool --list` first.
 
 antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (`--tools read`, for example), and antctl applies that as far as the agent tool allows.
 
@@ -32,7 +32,7 @@ antctl is not a sandbox. The agents run as you, so they can read and change what
 
 **Still, don't rely on your agent tools' own settings to limit an agent.** It acts as you without asking, not every tool can take every part, and `own_setup` can leave them out. For a rule every agent should follow, use `antctl rule add everyone "<rule>"`, or `antctl rule add project:<name> "<rule>"` for one project. A rule is an instruction the agent reads, not a lock.
 
-A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.12.0/SECURITY.md).
+A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.13.0/SECURITY.md).
 
 ## Check the machine
 
@@ -44,12 +44,6 @@ antctl doctor
 
 The first antctl command on a machine sets up your own folder, `~/.antctl`, with settings at their defaults and an empty ledger. It does not change your projects.
 
-To use only cheap models:
-
-```sh
-antctl lane cap all cheap
-```
-
 ## Open the UI
 
 ```sh
@@ -57,6 +51,48 @@ antctl
 ```
 
 Open it in a terminal window of its own, such as a second PowerShell window, next to the agent session you work in. See [The UI](https://antctl.com/docs/the-ui.md).
+
+## Try it in two minutes
+
+One model writes a small change, the tests run, a model of another company reviews it, and you decide. This makes a tiny project to try it on. The commands are the same in PowerShell and in a Unix shell; you need git.
+
+```sh
+mkdir basket
+cd basket
+git init
+npm init -y
+npm pkg set type=module scripts.test="node --test"
+git add .
+git commit -m start
+antctl setups use second-opinion --set test="npm test"
+antctl flow start second-opinion --input "Add price.js with total(items), the sum of price times count, and a test."
+```
+
+The start names the two models and prints the run's id. Watch it in the UI, or wait until it needs you:
+
+```sh
+antctl flow wait <run> --until you
+antctl flow answer <run> yes
+```
+
+In a real run it took under a minute and about 70,000 tokens, more than half of them re-read from the cache. The reviewer sent the first version back once, because the function had no comment that says what it returns. The new files are in the folder, not committed. When you are done, delete the folder, and the flow's file `~/.antctl/colonies/main/flows/second-opinion.toml`.
+
+**With one agent tool only,** let the model write with a check, then have the tool's own reviewer look at it. Here with Claude Code; for Codex, name one of its models:
+
+```sh
+antctl assign --bare --lane claude-code/haiku --check "npm test" --task "Add price.js with total(items), the sum of price times count, and a test."
+antctl wait <task>
+antctl assign --bare --lane claude-code/haiku --review built-in --task "Review what I haven't committed."
+```
+
+**To use only cheap models** from now on:
+
+```sh
+antctl lane cap all cheap
+antctl lane cap all all     # every model again
+```
+
+The example above and some other ready setups ask for a stronger model. With only cheap ones, name the model yourself: `--model writer=claude-code/haiku`.
 
 ## Your first job
 
@@ -143,6 +179,21 @@ antctl daemon --detach
 
 `antctl daemon stop` stops it. The runs it started end interrupted.
 
+## Remove antctl
+
+First look for work you still want: the copies agents worked in are in `~/.antctl/colonies/main/work`, and what they handed in is on branches in your projects. Then:
+
+1. `antctl daemon stop`, and close the UI's windows.
+2. `npm rm -g antctl`
+3. Delete the folder `~/.antctl`. Your settings, agents, flows and the history of all work are in it, and are gone for good.
+
+antctl adds nothing to your agent tools. These stay behind, if you had them:
+
+- **Branches in your projects.** Work done in a copy has a branch whose name starts with `antctl/`. In the project, `git worktree prune` forgets the deleted copies, `git branch --list "antctl/*"` shows the branches, and `git branch -D <name>` deletes one.
+- **Credentials you stored.** They are in your system's credential store, under names that start with `antctl:`.
+- **Folders you chose yourself,** with `antctl project set <name> --worktrees <folder>` or `ANTCTL_HOME`.
+- **Files agents wrote or changed** in your projects, and the past sessions your agent tools keep.
+
 ---
 
-For antctl 0.12.0. This page: https://antctl.com/docs/getting-started/
+For antctl 0.13.0. This page: https://antctl.com/docs/getting-started/

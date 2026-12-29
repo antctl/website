@@ -29,7 +29,7 @@ These options work on every command:
 | `outputs`              | List what tasks produced and where each output is.                  |
 | `watch`                | Follow an agent live.                                               |
 
-`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.12.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md).
+`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.13.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md).
 
 `--effort` is `low`, `medium`, `high`, `xhigh` or `max`. The nearest one named wins: the job's `--effort`, then the flow step's `effort`, then the agent's own (`antctl person set <name> --effort high`, `antctl process set <name> --effort high`), then `[runs] effort` in the settings, which is `medium`. A model that doesn't offer that level runs at the nearest one it has.
 
@@ -140,6 +140,7 @@ The numbers are settings, under `[watch]` in `~/.antctl/colonies/main/antctl.tom
 | `tree`     | A folder's work as a tree.                                               |
 | `here`     | What runs in this folder, what waits, what's new. `--full` shows all.    |
 | `ui`       | Open the UI.                                                             |
+| `checkup`  | What could be better in your agents and flows, each a yes or a no.      |
 | `stats`    | The scorecard per model, effort, person and kind; `--tokens` for tokens. |
 | `history`  | A file's or a run's changes: list, compare or undo.                      |
 | `ledger`   | List history rows.                                                       |
@@ -150,6 +151,29 @@ The numbers are settings, under `[watch]` in `~/.antctl/colonies/main/antctl.tom
 `antctl history --undo` leaves a file you edited after the job as it is and names it; `--over-my-edits` undoes it too, and your version stays in the history.
 
 In a folder that was never set up and has past agent sessions, `guide`, `here` and the end of other commands ask your agent session to ask you about `sync`.
+
+### The check-up
+
+Your agents and flows are looked over when an agent tool offers a new model, and every 30 days. No model is called, and nothing changes without your yes. When there are suggestions, `antctl status` and `antctl here` say so in one line, and your session is told once.
+
+```sh
+antctl checkup               # asks your tools for their models, then lists
+antctl checkup yes <id>      # makes the change
+antctl checkup no <id>       # keeps it as it is, until something about it changes
+antctl checkup undo <id>     # takes a yes back
+antctl checkup --answered    # your yes and no so far
+```
+
+It can suggest:
+
+- a newer model of the same family and level, or one in place of a model that is gone;
+- adding models a tool offers that you don't have yet, or adding one to a group of yours in `[similar]`;
+- dropping fallbacks that are all on the plan of the agent's own model, so they can't help;
+- another model for a step of a flow, from your own numbers: one that passed where this one fails half the time, or one of a lower level that passed as often. Each model needs 8 jobs with a result in the last 60 days.
+
+A result is your rating, the job's check, a report that says failed, the pass or fail of the step that judged it, or the step's own pass or fail when it changes files. A "done" that nothing checked doesn't count.
+
+An agent or flow not started for 60 days gets a note with the command you can run yourself. Flows written as scripts are not looked over. The numbers are yours to change under `[checkup]` in `antctl.toml`; `every_days = 0` turns it off.
 
 ## Your team
 
@@ -183,7 +207,7 @@ Rules load whole at each start. Everything else an agent knows (knowledge, lesso
 
 A job that needs its own copy of the project works in a git worktree: `--worktree fresh` starts from the main branch, `--worktree copy` from your folder as it is now, changes you have not committed included. `antctl merge` puts the work of such a `copy` into your folder, not on a branch. New worktrees go in antctl's own folder; `antctl project set <name> --worktrees <folder>` puts them in `<folder>/<name>` instead, and `--worktrees default` goes back.
 
-Nothing of yours or of an agent's is deleted or written over by itself. A merge leaves your files that git ignores (such as `.env`) as they are and names what it left out. A copy with unsaved work is kept: `antctl status` names it, and `antctl worktree remove <folder>` removes it when you say so. If a finished job's work can't be committed, it is tried once more, and then the job says `done, not saved`, why, and which folder holds the work. A git repository an agent made inside its copy has its files saved as normal files.
+Nothing of yours or of an agent's is deleted or written over by itself. A merge leaves your files that git ignores (such as `.env`) as they are and names what it left out. A copy with unsaved work is kept, and so is one whose `.git` is gone, since nobody can tell what it holds: `antctl status` names it, and `antctl worktree remove <folder>` removes it when you say so. If a finished job's work can't be committed, it is tried once more, and then the job says `done, not saved`, why, and which folder holds the work. A git repository an agent made inside its copy has its files saved as normal files.
 
 ## Setup and limits
 
@@ -193,7 +217,8 @@ Nothing of yours or of an agent's is deleted or written over by itself. A merge 
 | `init`                          | Set antctl up, or add what is missing. Your first command does it.                                                |
 | `check`                         | Run a tiny test task on each agent tool's cheapest model.                                                         |
 | `lane`                          | Pause or resume a model or a tool. `lane tier` sets a model's tier. `lane cap all cheap` uses only cheap models.  |
-| `create tool <name>`            | Write an adapter for [your own agent tool](https://antctl.com/docs/guides/add-your-own-agent-tool.md), to fill in. |
+| `create tool <name>`            | Write an adapter for [your own agent tool](https://antctl.com/docs/guides/add-your-own-agent-tool.md): a ready one for a known tool, else one to fill in. |
+| `create tool --list`            | List the known tools that have a ready adapter, from the tools' own docs and not tried by us. Look here first. |
 | `check --tool <name>`           | Check one tool's adapter step by step, with two short turns of its cheapest model. |
 | `lane flags`                    | Show or set a tool's "don't ask" flags. Only you can change them. |
 | `limit`                         | Set or remove a limit on a person, process or project.                                                            |
@@ -287,7 +312,7 @@ antctl fleet apply -f https://…/my-team.toml --dry-run   # shows one from a li
 
 `--share` leaves out your settings, your projects and their folders, and models only your computer has. A stored password shows as `[hidden: <name>]` (if your password store can't be read, no file is written), other known secrets are hidden too, and it lists the lines to read before you post the file. antctl sends nothing anywhere.
 
-A fleet from a link is shown first, starting with what can do harm: the commands it runs, agents that can do anything, what starts by itself, and the credentials and sites it asks for. Then comes everything its agents are told. The preview ends with the command that applies exactly that file. If the file changed since, antctl refuses it. Links must be https, and a file is at most 256 KB.
+A fleet from a link is shown first, starting with what can do harm: the commands it runs, agents that can do anything (also the ones that can by your default), steps that may spend money or ask for your own setup, what starts by itself, and the credentials and sites it asks for. Then comes everything its agents are told. Each line of the file's own text stands behind a `|`, and a character that can't be seen is shown as its code. With `--json`, `harm` and `told` hold the same. The preview ends with the command that applies exactly that file. If the file changed since, antctl refuses it. Links must be https, and a file is at most 256 KB.
 
 ## Used by agents
 
@@ -295,4 +320,4 @@ A fleet from a link is shown first, starting with what can do harm: the commands
 
 ---
 
-For antctl 0.12.0. This page: https://antctl.com/docs/commands/
+For antctl 0.13.0. This page: https://antctl.com/docs/commands/

@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/touch.png">
 <link rel="stylesheet" href="/docs/docs.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Add your own coding agent CLI to antctl","description":"Use any coding agent with a command line in antctl: write a small adapter, check it step by step, and run it in a flow with your other agents.","url":"https://antctl.com/docs/guides/add-your-own-agent-tool/","dateModified":"2026-12-28","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Add your own agent tool","item":"https://antctl.com/docs/guides/add-your-own-agent-tool/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Add your own coding agent CLI to antctl","description":"Use any coding agent with a command line in antctl: write a small adapter, check it step by step, and run it in a flow with your other agents.","url":"https://antctl.com/docs/guides/add-your-own-agent-tool/","dateModified":"2026-12-29","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Add your own agent tool","item":"https://antctl.com/docs/guides/add-your-own-agent-tool/"}]}]}
 </script>
 </head>
 <body>
@@ -44,7 +44,16 @@
 <h1>Add your own agent tool to antctl</h1>
 <details class="here"><summary>On this page</summary><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#an-example-from-nothing-to-a-flow">An example, from nothing to a flow</a></li><li><a href="#when-the-check-says">When the check says ...</a></li><li><a href="#going-further">Going further</a></li><li><a href="#reference">Reference</a></li><li><a href="#limits">Limits</a></li></ul></details>
 <p>Claude Code, Codex, Antigravity CLI and OpenCode are ready to use. Any other agent tool that has a command line and takes a prompt can be added: you write a small adapter, two files in your own antctl folder. The easy way is to tell the agent session you already work in: &quot;add <code>&lt;tool&gt;</code> to antctl, following <a href="https://antctl.com/docs/guides/add-your-own-agent-tool.md">https://antctl.com/docs/guides/add-your-own-agent-tool.md</a>&quot;.</p>
-<p>If you are that agent: do what the sections below say, in order. Run <code>&lt;tool&gt; --help</code> first.</p>
+<p><strong>Look in the list first.</strong> For a known tool there may be a ready adapter:</p>
+<div class="code"><pre tabindex="0"><code>antctl create tool --list</code></pre><button class="copy" type="button">Copy</button></div>
+<p>It shows the known tools, with the version whose docs were read and the date (<code>--json</code> works too). A ready adapter is already filled in: program, models, &quot;don&#39;t ask&quot; flags, session, output and login. It comes from the tool&#39;s own docs and wasn&#39;t tried by us. The check is what tells whether it works on your computer:</p>
+<div class="code"><pre tabindex="0"><code>antctl create tool copilot
+antctl check --tool copilot</code></pre></div>
+<p>The check runs a small job on the tool. <code>--model</code>, <code>--program</code>, <code>--label</code>, <code>--company</code> and <code>--dont-ask</code> replace only what they name. The adapter is then your own file to change; antctl doesn&#39;t update it later.</p>
+<p>If a step fails, fix <code>index.js</code>: look up the message under &quot;When the check says ...&quot; below, then look at the constants at the top (<code>PROGRAM</code>, <code>VERSION_ARGS</code>, <code>MODELS</code>, <code>DONT_ASK</code>, <code>LOGIN_ARGS</code>, <code>LOGGED_OUT</code>, <code>SESSION</code>) and at <code>turnArgs</code> and <code>answerIn</code>. Then please <a href="https://github.com/antctl/antctl/issues/new?template=adapter.yml" target="_blank" rel="noopener" aria-describedby="newtab">send us the fix</a>.</p>
+<p>For a few known tools the docs leave out something antctl needs. The list names them, and <code>create tool</code> writes the adapter to fill in and says what is missing.</p>
+<p>The rest of this page is for a tool that isn&#39;t in the list, or for fixing an adapter.</p>
+<p>If you are that agent: look in the list first. When there is no ready adapter, do what the sections below say, in order, and run <code>&lt;tool&gt; --help</code> first.</p>
 <h2 id="before-you-start"><a href="#before-you-start">Before you start</a></h2>
 <p>The tool has to:</p>
 <ul>
@@ -277,7 +286,7 @@ failed     second turn   the tool gave no session id, so there is no second turn
 <p><strong>The session.</strong> With <code>SESSION = 'chosen'</code>, <code>startCommand</code> returns <code>session</code>, an id antctl made. With <code>'printed'</code>, <code>parseTurn</code> reads it from the output; the file&#39;s <code>sessionIn</code> finds &quot;session id: ...&quot; and you change it to fit. If the tool makes a new conversation without saying so when the old one is gone, add <code>sessionCheck</code>: it gives a command to run and the text it prints then. Add <code>cleanup</code> to remove a finished job&#39;s conversations from the tool.</p>
 <p><strong>Plain text and JSON answers.</strong> For plain text, <code>answerIn</code> returns what was printed. For JSON, parse it and return the answer&#39;s text; some tools print one object, others a list of events with the answer in one of them. Run the tool once by hand to see. <code>parseTurn</code> can also list the tool&#39;s actions and refused actions, so you see them in <code>watch</code>. Without them you see only whether a turn failed.</p>
 <p><strong>When it prints.</strong> A turn that has printed nothing on its output 60 seconds after its start is stopped as hanging, its models are paused and the job goes to another model. <code>prints_at_end = true</code> under <code>[adapter]</code> in <code>adapter.toml</code> turns that off, for a tool that prints only when it is done. Its turns still have their time limit, and a run with no sign of work for long is still reported and in the end stopped. Remove the line for a tool that prints as it works, so that a hanging turn ends early.</p>
-<p><strong>A tool that never asks.</strong> Set <code>DONT_ASK = []</code>. The check then says &quot;none: this tool never asks&quot;. (When you emptied the flags yourself with <code>lane flags --none</code>, it says so instead.) <code>permissionFlags</code> returns the empty list.</p>
+<p><strong>A tool that never asks.</strong> Set <code>DONT_ASK = []</code>. The check then says &quot;none in its adapter: fine for a tool that never asks; any other may ask&quot;, since it can&#39;t tell which yours is. (When you emptied the flags yourself with <code>lane flags --none</code>, it says so instead.) <code>permissionFlags</code> returns the empty list.</p>
 <p><strong>Changing the &quot;don&#39;t ask&quot; flags.</strong> You can set other flags than the adapter&#39;s own with <code>antctl lane flags &lt;tool&gt; '--' &lt;flags&gt;</code>, and go back with <code>--reset</code>. Only you can change them, typing a code in your own terminal; an agent can&#39;t. They reach the adapter as <code>run.dontAskFlags</code>, so pass those on.</p>
 <p><strong>Usage and limits.</strong> Without them antctl counts each turn as one run. Add <code>parseUsage</code> to read tokens from the output, or from files that <code>afterTurn</code> names. Add <code>isLimitError</code> so a used-up quota is told apart from other failures, with the time it comes back. <code>quotaCheck</code> and <code>parseQuota</code> read how much of the plan is used with no model call.</p>
 <p><strong>Taking over its terminal.</strong> <code>interactiveCommand</code> gives the command that opens the tool&#39;s own interactive mode on a conversation. Without it you can&#39;t take over its terminal. Add <code>askFlags</code> when the tool has a mode that asks first.</p>
@@ -703,6 +712,7 @@ ownSetup: {
   belowFull: (&quot;skill&quot; | &quot;subagent&quot; | &quot;command&quot; | &quot;server&quot; | &quot;hook&quot; | &quot;plugin&quot; | &quot;instructions&quot;)[]
   projectSkills?: string[]
   skillsNeedFull?: boolean
+  projectNeedsFull?: boolean
   instructionFiles?: string[]
   moved?: boolean
   accounts?: boolean
@@ -960,7 +970,7 @@ parseSession: {
 <li>&quot;Doing now&quot; in the UI, and the warnings about odd behaviour, stay empty for a tool you add.</li>
 <li>An adapter is code that antctl runs. Read one that you got from someone else before you use it.</li>
 </ul>
-<footer><p>For antctl 0.12.0. <a href="/docs/guides/add-your-own-agent-tool.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.12.0/docs/guides/add-your-own-agent-tool.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.13.0. <a href="/docs/guides/add-your-own-agent-tool.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.13.0/docs/guides/add-your-own-agent-tool.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

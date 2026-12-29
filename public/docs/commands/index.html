@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/touch.png">
 <link rel="stylesheet" href="/docs/docs.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"antctl commands: every command for running coding agents","description":"Every antctl command and what it does: give work to coding agents, look at runs, make agents, set limits, and run flows.","url":"https://antctl.com/docs/commands/","dateModified":"2026-12-28","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Commands","item":"https://antctl.com/docs/commands/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"antctl commands: every command for running coding agents","description":"Every antctl command and what it does: give work to coding agents, look at runs, make agents, set limits, and run flows.","url":"https://antctl.com/docs/commands/","dateModified":"2026-12-29","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Commands","item":"https://antctl.com/docs/commands/"}]}]}
 </script>
 </head>
 <body>
@@ -123,7 +123,7 @@
 <td>Follow an agent live.</td>
 </tr>
 </tbody></table>
-</div><p><code>assign</code> options include <code>--lane &lt;model&gt;</code> (for example <code>claude-code/haiku</code>), <code>--effort</code>, <code>--tools</code> (<code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code>, <code>full</code>), <code>--done-when</code>, <code>--check &quot;&lt;command&gt;&quot;</code>, <code>--waits-for</code> and <code>--worktree &lt;which&gt;</code>. By default a job works in the project&#39;s folder; <code>--worktree fresh</code> gives it a new copy to work in (also <code>own</code>, <code>mine</code> or <code>on:&lt;task&gt;</code>). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see <a href="https://github.com/antctl/antctl/blob/v0.12.0/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>). <code>--expect &lt;time&gt;</code> (<code>90s</code>, <code>10m</code>, <code>2h</code>) says how long the job should take, so you are told when it runs far longer. <code>--review built-in</code> has the tool&#39;s own reviewer look, only reading, at the work of the task <code>--reviews</code> names, else at what isn&#39;t committed in the project&#39;s folder; see <a href="/docs/guides/review-with-another-model/">Who reviews</a>.</p>
+</div><p><code>assign</code> options include <code>--lane &lt;model&gt;</code> (for example <code>claude-code/haiku</code>), <code>--effort</code>, <code>--tools</code> (<code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code>, <code>full</code>), <code>--done-when</code>, <code>--check &quot;&lt;command&gt;&quot;</code>, <code>--waits-for</code> and <code>--worktree &lt;which&gt;</code>. By default a job works in the project&#39;s folder; <code>--worktree fresh</code> gives it a new copy to work in (also <code>own</code>, <code>mine</code> or <code>on:&lt;task&gt;</code>). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see <a href="https://github.com/antctl/antctl/blob/v0.13.0/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>). <code>--expect &lt;time&gt;</code> (<code>90s</code>, <code>10m</code>, <code>2h</code>) says how long the job should take, so you are told when it runs far longer. <code>--review built-in</code> has the tool&#39;s own reviewer look, only reading, at the work of the task <code>--reviews</code> names, else at what isn&#39;t committed in the project&#39;s folder; see <a href="/docs/guides/review-with-another-model/">Who reviews</a>.</p>
 <p><code>--effort</code> is <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> or <code>max</code>. The nearest one named wins: the job&#39;s <code>--effort</code>, then the flow step&#39;s <code>effort</code>, then the agent&#39;s own (<code>antctl person set &lt;name&gt; --effort high</code>, <code>antctl process set &lt;name&gt; --effort high</code>), then <code>[runs] effort</code> in the settings, which is <code>medium</code>. A model that doesn&#39;t offer that level runs at the nearest one it has.</p>
 <h3 id="what-done-means"><a href="#what-done-means">What &quot;done&quot; means</a></h3>
 <p>An agent says it is done; antctl says what was checked. <code>task</code> and <code>wait</code> show it after &quot;done&quot;:</p>
@@ -267,6 +267,10 @@ antctl off coder                        <i># ends it; the agent, its rules and i
 <td>Open the UI.</td>
 </tr>
 <tr>
+<td><code>checkup</code></td>
+<td>What could be better in your agents and flows, each a yes or a no.</td>
+</tr>
+<tr>
 <td><code>stats</code></td>
 <td>The scorecard per model, effort, person and kind; <code>--tokens</code> for tokens.</td>
 </tr>
@@ -293,6 +297,22 @@ antctl off coder                        <i># ends it; the agent, its rules and i
 </tbody></table>
 </div><p><code>antctl history --undo</code> leaves a file you edited after the job as it is and names it; <code>--over-my-edits</code> undoes it too, and your version stays in the history.</p>
 <p>In a folder that was never set up and has past agent sessions, <code>guide</code>, <code>here</code> and the end of other commands ask your agent session to ask you about <code>sync</code>.</p>
+<h3 id="the-check-up"><a href="#the-check-up">The check-up</a></h3>
+<p>Your agents and flows are looked over when an agent tool offers a new model, and every 30 days. No model is called, and nothing changes without your yes. When there are suggestions, <code>antctl status</code> and <code>antctl here</code> say so in one line, and your session is told once.</p>
+<div class="code"><pre tabindex="0"><code>antctl checkup               <i># asks your tools for their models, then lists</i>
+antctl checkup yes &lt;id&gt;      <i># makes the change</i>
+antctl checkup no &lt;id&gt;       <i># keeps it as it is, until something about it changes</i>
+antctl checkup undo &lt;id&gt;     <i># takes a yes back</i>
+antctl checkup --answered    <i># your yes and no so far</i></code></pre></div>
+<p>It can suggest:</p>
+<ul>
+<li>a newer model of the same family and level, or one in place of a model that is gone;</li>
+<li>adding models a tool offers that you don&#39;t have yet, or adding one to a group of yours in <code>[similar]</code>;</li>
+<li>dropping fallbacks that are all on the plan of the agent&#39;s own model, so they can&#39;t help;</li>
+<li>another model for a step of a flow, from your own numbers: one that passed where this one fails half the time, or one of a lower level that passed as often. Each model needs 8 jobs with a result in the last 60 days.</li>
+</ul>
+<p>A result is your rating, the job&#39;s check, a report that says failed, the pass or fail of the step that judged it, or the step&#39;s own pass or fail when it changes files. A &quot;done&quot; that nothing checked doesn&#39;t count.</p>
+<p>An agent or flow not started for 60 days gets a note with the command you can run yourself. Flows written as scripts are not looked over. The numbers are yours to change under <code>[checkup]</code> in <code>antctl.toml</code>; <code>every_days = 0</code> turns it off.</p>
 <h2 id="your-team"><a href="#your-team">Your team</a></h2>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -378,7 +398,7 @@ antctl off coder                        <i># ends it; the agent, its rules and i
 </tr>
 </tbody></table>
 </div><p>A job that needs its own copy of the project works in a git worktree: <code>--worktree fresh</code> starts from the main branch, <code>--worktree copy</code> from your folder as it is now, changes you have not committed included. <code>antctl merge</code> puts the work of such a <code>copy</code> into your folder, not on a branch. New worktrees go in antctl&#39;s own folder; <code class="long">antctl project set &lt;name&gt; --worktrees &lt;folder&gt;</code> puts them in <code>&lt;folder&gt;/&lt;name&gt;</code> instead, and <code>--worktrees default</code> goes back.</p>
-<p>Nothing of yours or of an agent&#39;s is deleted or written over by itself. A merge leaves your files that git ignores (such as <code>.env</code>) as they are and names what it left out. A copy with unsaved work is kept: <code>antctl status</code> names it, and <code>antctl worktree remove &lt;folder&gt;</code> removes it when you say so. If a finished job&#39;s work can&#39;t be committed, it is tried once more, and then the job says <code>done, not saved</code>, why, and which folder holds the work. A git repository an agent made inside its copy has its files saved as normal files.</p>
+<p>Nothing of yours or of an agent&#39;s is deleted or written over by itself. A merge leaves your files that git ignores (such as <code>.env</code>) as they are and names what it left out. A copy with unsaved work is kept, and so is one whose <code>.git</code> is gone, since nobody can tell what it holds: <code>antctl status</code> names it, and <code>antctl worktree remove &lt;folder&gt;</code> removes it when you say so. If a finished job&#39;s work can&#39;t be committed, it is tried once more, and then the job says <code>done, not saved</code>, why, and which folder holds the work. A git repository an agent made inside its copy has its files saved as normal files.</p>
 <h2 id="setup-and-limits"><a href="#setup-and-limits">Setup and limits</a></h2>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -405,7 +425,11 @@ antctl off coder                        <i># ends it; the agent, its rules and i
 </tr>
 <tr>
 <td><code>create tool &lt;name&gt;</code></td>
-<td>Write an adapter for <a href="/docs/guides/add-your-own-agent-tool/">your own agent tool</a>, to fill in.</td>
+<td>Write an adapter for <a href="/docs/guides/add-your-own-agent-tool/">your own agent tool</a>: a ready one for a known tool, else one to fill in.</td>
+</tr>
+<tr>
+<td><code>create tool --list</code></td>
+<td>List the known tools that have a ready adapter, from the tools&#39; own docs and not tried by us. Look here first.</td>
 </tr>
 <tr>
 <td><code>check --tool &lt;name&gt;</code></td>
@@ -567,10 +591,10 @@ antctl setups use &lt;name&gt;              <i># make it: all of its parts, or n
 <div class="code"><pre tabindex="0"><code>antctl fleet save my-team --share                        <i># writes a file you can post</i>
 antctl fleet apply -f https://…/my-team.toml --dry-run   <i># shows one from a link</i></code></pre></div>
 <p><code>--share</code> leaves out your settings, your projects and their folders, and models only your computer has. A stored password shows as <code>[hidden: &lt;name&gt;]</code> (if your password store can&#39;t be read, no file is written), other known secrets are hidden too, and it lists the lines to read before you post the file. antctl sends nothing anywhere.</p>
-<p>A fleet from a link is shown first, starting with what can do harm: the commands it runs, agents that can do anything, what starts by itself, and the credentials and sites it asks for. Then comes everything its agents are told. The preview ends with the command that applies exactly that file. If the file changed since, antctl refuses it. Links must be https, and a file is at most 256 KB.</p>
+<p>A fleet from a link is shown first, starting with what can do harm: the commands it runs, agents that can do anything (also the ones that can by your default), steps that may spend money or ask for your own setup, what starts by itself, and the credentials and sites it asks for. Then comes everything its agents are told. Each line of the file&#39;s own text stands behind a <code>|</code>, and a character that can&#39;t be seen is shown as its code. With <code>--json</code>, <code>harm</code> and <code>told</code> hold the same. The preview ends with the command that applies exactly that file. If the file changed since, antctl refuses it. Links must be https, and a file is at most 256 KB.</p>
 <h2 id="used-by-agents"><a href="#used-by-agents">Used by agents</a></h2>
 <p><code>report</code>, <code>request</code>, <code>escalate</code> and <code>lesson</code> are for the agents antctl runs: they hand in a report, ask for a decision, pass a problem up, or write a lesson.</p>
-<footer><p>For antctl 0.12.0. <a href="/docs/commands.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.12.0/docs/commands.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.13.0. <a href="/docs/commands.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.13.0/docs/commands.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

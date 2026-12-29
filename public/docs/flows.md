@@ -59,7 +59,7 @@ What the lines mean:
 | `cmd`              | A command instead of a model. It passes when it ends with exit code 0 and fails with 1. With several lines, each one has to work (see below). |
 | `does`             | The job, in your words.                                                                            |
 | `gets`, `gives`    | What the step reads and what it hands on. `input` is your request, `changes` is the diff so far.   |
-| `tools`            | What the agent may do: `none`, `read`, `edit`, `shell` or `full`, as far as its tool allows.       |
+| `tools`            | What the agent may do: `none`, `read`, `edit`, `shell` or `full`, as far as its tool allows. A list of tools, such as `["Read", "Grep"]`, becomes the smallest level that covers it. |
 | `effort`           | How hard the model thinks: `low`, `medium`, `high`, `xhigh` or `max`. Without it, the agent's own, else your default. |
 | `fallback`         | What takes over when the model can't be used: models, a group or `"none"` (wait). Without it, an equal model. |
 | `own_setup`        | How much of your agent tools' setup the step gets: `all` (the default), `project`, `skills`, `none` or names. See [Your own setup](https://antctl.com/docs/your-own-setup.md). |
@@ -96,13 +96,13 @@ The schedule has five fields: minute, hour, day of the month, month and day of t
 
 ## The commands
 
-Flows are files. antctl comes with an example, `summary`. Ready flows, with the models you have, come from `antctl setups`: see [Ready setups](https://antctl.com/docs/setups.md).
+Flows are files. antctl comes with two examples: `summary`, and `until-done`, a [script that goes round by round until a goal is reached](https://antctl.com/docs/flow-scripts.md). Ready flows, with the models you have, come from `antctl setups`: see [Ready setups](https://antctl.com/docs/setups.md).
 
 ```sh
 antctl flow list                  # your flows, then the examples and how to copy each
 antctl flow explain <name>        # the flow in words: who does what, in which order
 antctl flow check <name>          # errors and warnings, with the line and how to fix it
-antctl flow start <name>          # start a run (--dry-run shows what a start would do)
+antctl flow start <name>          # start a run (--dry-run shows what a start would do; --budget 2M limits a script's tokens)
 antctl flow runs                  # your flow runs, newest first
 antctl flow show <run>            # each step's state, answer, cost and outputs
 antctl flow wait <run>            # wait until the run is done; --until you also stops when a step waits for you
@@ -110,7 +110,7 @@ antctl flow answer <run> <text>   # answer a step that is for you; --note "<text
 antctl flow output <run> [name]   # a run's latest output of that name
 antctl flow change <run> -f <file> # give a script's run a repaired script; what is done is kept
 antctl flow parts                 # flows and steps other work can take in
-antctl flow stop <run>            # stop a run
+antctl flow stop <run>            # stop a run, and the flows that are parts of it
 antctl flow schema                # a flow file's keys and what they mean
 ```
 
@@ -124,4 +124,4 @@ Your agent session can also write a flow for you from a plain request. `antctl g
 
 ---
 
-For antctl 0.12.0. This page: https://antctl.com/docs/flows/
+For antctl 0.13.0. This page: https://antctl.com/docs/flows/
