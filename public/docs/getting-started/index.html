@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/touch.png">
 <link rel="stylesheet" href="/docs/docs.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Get started with antctl: install it and give the first job","description":"Install antctl, check which coding agents are ready, open the UI and give your first job to Claude Code, Codex, Antigravity or OpenCode.","url":"https://antctl.com/docs/getting-started/","dateModified":"2026-12-29","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Getting started","item":"https://antctl.com/docs/getting-started/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Get started with antctl: install it and give the first job","description":"Install antctl, check which coding agents are ready, open the UI and give your first job to Claude Code, Codex, Antigravity or OpenCode.","url":"https://antctl.com/docs/getting-started/","dateModified":"2026-12-30","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Getting started","item":"https://antctl.com/docs/getting-started/"}]}]}
 </script>
 </head>
 <body>
@@ -60,10 +60,10 @@
 <p>antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (<code>--tools read</code>, for example), and antctl applies that as far as the agent tool allows.</p>
 <p><strong>Your own setup comes with you.</strong> An agent gets what your own session in that folder gets, on the tool it runs on: skills, subagents, commands, tool servers, hooks, plug-ins and your personal instructions. To give it less, see <a href="/docs/your-own-setup/">Your own setup</a>.</p>
 <p><strong>Still, don&#39;t rely on your agent tools&#39; own settings to limit an agent.</strong> It acts as you without asking, not every tool can take every part, and <code>own_setup</code> can leave them out. For a rule every agent should follow, use <code>antctl rule add everyone &quot;&lt;rule&gt;&quot;</code>, or <code>antctl rule add project:&lt;name&gt; &quot;&lt;rule&gt;&quot;</code> for one project. A rule is an instruction the agent reads, not a lock.</p>
-<p>A project&#39;s own <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>GEMINI.md</code> reaches every agent that works there. One in a folder above the project doesn&#39;t: the first job in the project names it and prints the command that makes it a rule. See <a href="https://github.com/antctl/antctl/blob/v0.14.0/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>.</p>
+<p>A project&#39;s own <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>GEMINI.md</code> reaches every agent that works there. One in a folder above the project doesn&#39;t: the first job in the project names it and prints the command that makes it a rule. See <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>.</p>
 <h2 id="check-the-machine"><a href="#check-the-machine">Check the machine</a></h2>
 <div class="code"><pre tabindex="0"><code>antctl doctor</code></pre><button class="copy" type="button">Copy</button></div>
-<p><code>doctor</code> shows which tools are installed and logged in, and which models each one offers. It enables the models that are ready and says how to fix the rest. You can run it any time. <code>antctl doctor --verbose</code> also shows notes you can&#39;t act on.</p>
+<p><code>doctor</code> checks your agent tools and your machine. It enables the models that are ready and lists only what needs you, with how to fix it. When nothing does, it says <code>all well</code>. You can run it any time. <code>antctl doctor --verbose</code> shows every check, with the tools that are ready and the models each one offers.</p>
 <p>The first antctl command on a machine sets up your own folder, <code>~/.antctl</code>, with settings at their defaults and an empty ledger. It does not change your projects.</p>
 <h2 id="open-the-ui"><a href="#open-the-ui">Open the UI</a></h2>
 <div class="code"><pre tabindex="0"><code>antctl</code></pre><button class="copy" type="button">Copy</button></div>
@@ -79,9 +79,9 @@ git add .
 git commit -m start
 antctl setups use second-opinion --set test=&quot;npm test&quot;
 antctl flow start second-opinion --input &quot;Add price.js with total(items), the sum of price times count, and a test.&quot;</code></pre></div>
-<p>The start names the two models and prints the run&#39;s id. Watch it in the UI, or wait until it needs you:</p>
-<div class="code"><pre tabindex="0"><code>antctl flow wait &lt;run&gt; --until you
-antctl flow answer &lt;run&gt; yes</code></pre></div>
+<p>The start names the two models and prints the run&#39;s id. Watch it in the UI, or wait until it waits for you:</p>
+<div class="code"><pre tabindex="0"><code>antctl wait &lt;run&gt;
+antctl answer &lt;run&gt; yes</code></pre></div>
 <p>In a real run it took under a minute and about 70,000 tokens, more than half of them re-read from the cache. The reviewer sent the first version back once, because the function had no comment that says what it returns. The new files are in the folder, not committed. When you are done, delete the folder, and the flow&#39;s file <code class="long">~/.antctl/colonies/main/flows/second-opinion.toml</code>.</p>
 <p><strong>With one agent tool only,</strong> let the model write with a check, then have the tool&#39;s own reviewer look at it. Here with Claude Code; for Codex, name one of its models:</p>
 <div class="code"><pre tabindex="0"><code>antctl assign --bare --lane claude-code/haiku --check &quot;npm test&quot; --task &quot;Add price.js with total(items), the sum of price times count, and a test.&quot;
@@ -115,7 +115,7 @@ antctl sync --setup-answer no    <i># not now</i></code></pre></div>
 <h2 id="watching-it"><a href="#watching-it">Watching it</a></h2>
 <ul>
 <li>Open the UI with <code>antctl</code>. Pick an agent in the tree to follow what it says and does.</li>
-<li><code>antctl status</code> lists what is running, what is done and what needs you.</li>
+<li><code>antctl status</code> lists what is running, what is done and what waits for you.</li>
 <li><code>antctl wait &lt;id&gt;</code> waits until the task is done or needs someone, then prints its result. It exits 0 when the task ended done.</li>
 <li><code>antctl diff &lt;id&gt;</code> shows what a task changed.</li>
 </ul>
@@ -154,7 +154,7 @@ antctl answer &lt;id&gt; &quot;yes, go on&quot;</code></pre></div>
 <li><strong>Folders you chose yourself,</strong> with <code class="long">antctl project set &lt;name&gt; --worktrees &lt;folder&gt;</code> or <code>ANTCTL_HOME</code>.</li>
 <li><strong>Files agents wrote or changed</strong> in your projects, and the past sessions your agent tools keep.</li>
 </ul>
-<footer><p>For antctl 0.14.0. <a href="/docs/getting-started.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.14.0/docs/getting-started.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.15.0. <a href="/docs/getting-started.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/docs/getting-started.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

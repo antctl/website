@@ -4,7 +4,7 @@
 
 This is not Antrea's antctl, which is a tool for Kubernetes networks. The two are not related.
 
-- Install: `npm i -g antctl`, then `antctl doctor` to see which agent tools and models are ready, then `antctl` for the UI.
+- Install: `npm i -g antctl`, then `antctl doctor --verbose` to see which agent tools and models are ready, then `antctl` for the UI.
 - Needs: Node 24 or newer, and at least one of Claude Code, Codex, Antigravity CLI or OpenCode, installed and logged in, or a tool you add. No API keys of its own.
 - Systems: Windows is the main platform, Linux works, macOS works (people use it on their Macs).
 - When a plan is used up, an equal model on another plan takes the job, unless you named the only model it may use.

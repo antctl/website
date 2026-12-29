@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/touch.png">
 <link rel="stylesheet" href="/docs/docs.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Set up Claude Code, Codex, Antigravity and OpenCode - antctl","description":"Get all four coding agents ready for antctl on the plans you have: log in, check that they work, and what is special about each on Windows.","url":"https://antctl.com/docs/guides/set-up-your-tools/","dateModified":"2026-12-29","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Set up all four tools","item":"https://antctl.com/docs/guides/set-up-your-tools/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Set up Claude Code, Codex, Antigravity and OpenCode - antctl","description":"Get all four coding agents ready for antctl on the plans you have: log in, check that they work, and what is special about each on Windows.","url":"https://antctl.com/docs/guides/set-up-your-tools/","dateModified":"2026-12-30","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Set up all four tools","item":"https://antctl.com/docs/guides/set-up-your-tools/"}]}]}
 </script>
 </head>
 <body>
@@ -47,8 +47,8 @@
 <h2 id="install-and-log-in"><a href="#install-and-log-in">Install and log in</a></h2>
 <p>Install each tool the way its vendor says and start it once to log in. antctl uses that login; you give antctl no password and no API key. Then:</p>
 <div class="code"><pre tabindex="0"><code>npm i -g antctl
-antctl doctor</code></pre></div>
-<p><code>doctor</code> has a line for each tool:</p>
+antctl doctor --verbose</code></pre></div>
+<p>It has a line for each tool:</p>
 <div class="code"><pre tabindex="0"><code>ok       Antigravity CLI 1.6.3: ready, 8 model(s): antigravity/&lt;model&gt;, ...
 ok       Claude Code 2.1.354: ready, 15 model(s): claude-code/opus, claude-code/fable, claude-code/sonnet, ...
 ok       Codex 0.172.0: ready, 2 model(s): codex/&lt;model&gt;, codex/&lt;model&gt;; 3 more aren't lanes: hidden in Codex's model picker; ...
@@ -103,7 +103,7 @@ antctl check --tool copilot      <i># does it work on your computer?</i></code><
 <li><a href="/docs/guides/review-with-another-model/">Have one model review another&#39;s work</a></li>
 <li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Use Codex and Gemini from Claude Code</a></li>
 </ul>
-<footer><p>For antctl 0.14.0. <a href="/docs/guides/set-up-your-tools.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.14.0/docs/guides/set-up-your-tools.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.15.0. <a href="/docs/guides/set-up-your-tools.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/docs/guides/set-up-your-tools.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

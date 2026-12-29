@@ -133,7 +133,7 @@ antctl runs coding agents that have a command line. Four are built in. For nine 
 
 ${tools.builtIn.map((t) => `- ${t.label}`).join('\n')}
 
-Install one and log in to it. \`antctl doctor\` then says which models are ready.
+Install one and log in to it. \`antctl doctor --verbose\` then says which models are ready.
 
 ## Ready adapters
 

@@ -23,13 +23,12 @@ These options work on every command:
 | `goal`                 | Add a goal, set its priority, cancel it or close it.                |
 | `plan <goal>`          | Write or change a goal's plan.                                      |
 | `inbox`                | List your inbox, or dismiss an item.                                |
-| `decide <id> <answer>` | Answer a request addressed to you.                                  |
-| `answer <id> [answer]` | Answer a question an agent asked you.                               |
+| `answer <id> [answer]` | Answer what waits for you: a question, a flow's step, a held run, a proposal. |
 | `message`              | Send a message to a person, a process or yourself.                  |
 | `outputs`              | List what tasks produced and where each output is.                  |
 | `watch`                | Follow an agent live.                                               |
 
-`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.14.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md).
+`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/docs-0.15.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md).
 
 `--effort` is `low`, `medium`, `high`, `xhigh` or `max`. The nearest one named wins: the job's `--effort`, then the flow step's `effort`, then the agent's own (`antctl person set <name> --effort high`, `antctl process set <name> --effort high`), then `[runs] effort` in the settings, which is `medium`. A model that doesn't offer that level runs at the nearest one it has.
 
@@ -56,7 +55,7 @@ A passed check isn't proof: the agent can edit what the command runs, its tests 
 
 A process given a job with `assign` does it for whoever asked: the report goes to them. Without `--task` it does its usual job.
 
-`answer` and `flow answer` take `--note "<text>"`: when a flow's step waits for you, the next step gets your note too, for example what to change.
+For a held flow run, the answer is the step to go on at (a flow written as a script: `go`), or `end`. `answer` takes `--note "<text>"`: when a flow's step waits for you, the next step gets your note too, for example what to change.
 
 While a task runs, `task <id>` shows what its agent does now and did last. `watch <task> --last <n>` also lists what it did in the turn it is in, and the commands still running.
 
@@ -102,7 +101,7 @@ antctl off coder                        # ends it; the agent, its rules and its 
 
 - `antctl assign coder --goal <id> --stay --task "…"` keeps it on after the task, until the goal ends. Two agents that are on in the same goal know of each other and talk by message.
 - `antctl assign coder --fresh --task "…"` starts a conversation of its own, for a job beside it.
-- `antctl status` shows who is on, what it used and when it looks around next.
+- `antctl status --all` shows who is on, what it used and when it looks around next.
 - `antctl on coder --check-every 15m --check "new comments on the open pull requests"` makes it look around by itself. With `--check-if "<command>"` it only looks when that command exits 0, so nothing is spent when there is nothing new.
 - `antctl on coder --project shop --find-work --budget 500k` lets it go on finding work, up to that many tokens a day. `--only-wait` stops both.
 - A long conversation starts anew by itself: past 100,000 tokens (`renew_tokens` under `[on]`) the agent writes a note of what was agreed and what is open, and goes on from it. The same happens when its rules change or it moves to another model.
@@ -136,7 +135,7 @@ The numbers are settings, under `[watch]` in `~/.antctl/colonies/main/antctl.tom
 
 | Command    | What it does                                                             |
 | ---------- | ------------------------------------------------------------------------ |
-| `status`   | What runs, what needs you, goals, the team and the models per tool.      |
+| `status`   | What waits for you, what runs, what is done, your plans (`--all`: more). |
 | `tree`     | A folder's work as a tree.                                               |
 | `here`     | What runs in this folder, what waits, what's new. `--full` shows all.    |
 | `ui`       | Open the UI.                                                             |
@@ -320,4 +319,4 @@ A fleet from a link is shown first, starting with what can do harm: the commands
 
 ---
 
-For antctl 0.14.0. This page: https://antctl.com/docs/commands/
+For antctl 0.15.0. This page: https://antctl.com/docs/commands/

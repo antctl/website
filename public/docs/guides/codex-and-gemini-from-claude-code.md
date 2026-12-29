@@ -8,7 +8,7 @@ You work in Claude Code, and you also pay for ChatGPT or Google AI. With antctl 
 
    ```sh
    npm i -g antctl
-   antctl doctor
+   antctl doctor --verbose
    ```
 
 2. Start Claude Code in your project, as always. antctl adds nothing to it: no plugin, no server, no change to its settings. Claude Code uses antctl by running its commands.
@@ -52,9 +52,9 @@ antctl ask "Which one thing in price.js would you change first, and why?"
 
 - **Questions come back to your session.** When an agent needs a decision, Claude Code sees it while it waits for the job, or the next time it runs an antctl command. The UI shows it at once.
 - **Watch it.** Run `antctl` in a second terminal window to see what each agent is doing.
-- **Limits.** "Read only" becomes `--tools read` on the job, as far as the other tool allows it. antctl is not a sandbox: see [Security](https://github.com/antctl/antctl/blob/v0.14.0/SECURITY.md).
+- **Limits.** "Read only" becomes `--tools read` on the job, as far as the other tool allows it. antctl is not a sandbox: see [Security](https://github.com/antctl/antctl/blob/docs-0.15.0/SECURITY.md).
 - A Codex or OpenCode session can do the same: it only has to run antctl's commands.
 
 ---
 
-For antctl 0.14.0. This page: https://antctl.com/docs/guides/codex-and-gemini-from-claude-code/
+For antctl 0.15.0. This page: https://antctl.com/docs/guides/codex-and-gemini-from-claude-code/

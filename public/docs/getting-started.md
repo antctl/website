@@ -32,7 +32,7 @@ antctl is not a sandbox. The agents run as you, so they can read and change what
 
 **Still, don't rely on your agent tools' own settings to limit an agent.** It acts as you without asking, not every tool can take every part, and `own_setup` can leave them out. For a rule every agent should follow, use `antctl rule add everyone "<rule>"`, or `antctl rule add project:<name> "<rule>"` for one project. A rule is an instruction the agent reads, not a lock.
 
-A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.14.0/SECURITY.md).
+A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/docs-0.15.0/SECURITY.md).
 
 ## Check the machine
 
@@ -40,7 +40,7 @@ A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that
 antctl doctor
 ```
 
-`doctor` shows which tools are installed and logged in, and which models each one offers. It enables the models that are ready and says how to fix the rest. You can run it any time. `antctl doctor --verbose` also shows notes you can't act on.
+`doctor` checks your agent tools and your machine. It enables the models that are ready and lists only what needs you, with how to fix it. When nothing does, it says `all well`. You can run it any time. `antctl doctor --verbose` shows every check, with the tools that are ready and the models each one offers.
 
 The first antctl command on a machine sets up your own folder, `~/.antctl`, with settings at their defaults and an empty ledger. It does not change your projects.
 
@@ -68,11 +68,11 @@ antctl setups use second-opinion --set test="npm test"
 antctl flow start second-opinion --input "Add price.js with total(items), the sum of price times count, and a test."
 ```
 
-The start names the two models and prints the run's id. Watch it in the UI, or wait until it needs you:
+The start names the two models and prints the run's id. Watch it in the UI, or wait until it waits for you:
 
 ```sh
-antctl flow wait <run> --until you
-antctl flow answer <run> yes
+antctl wait <run>
+antctl answer <run> yes
 ```
 
 In a real run it took under a minute and about 70,000 tokens, more than half of them re-read from the cache. The reviewer sent the first version back once, because the function had no comment that says what it returns. The new files are in the folder, not committed. When you are done, delete the folder, and the flow's file `~/.antctl/colonies/main/flows/second-opinion.toml`.
@@ -138,7 +138,7 @@ Your stored passwords are hidden in what it reads (they show as `[hidden: <name>
 ## Watching it
 
 - Open the UI with `antctl`. Pick an agent in the tree to follow what it says and does.
-- `antctl status` lists what is running, what is done and what needs you.
+- `antctl status` lists what is running, what is done and what waits for you.
 - `antctl wait <id>` waits until the task is done or needs someone, then prints its result. It exits 0 when the task ended done.
 - `antctl diff <id>` shows what a task changed.
 
@@ -196,4 +196,4 @@ antctl adds nothing to your agent tools. These stay behind, if you had them:
 
 ---
 
-For antctl 0.14.0. This page: https://antctl.com/docs/getting-started/
+For antctl 0.15.0. This page: https://antctl.com/docs/getting-started/

@@ -140,4 +140,4 @@ More in [the guide](https://antctl.com/docs/guides/review-with-another-model.md)
 
 ---
 
-For antctl 0.14.0. This page: https://antctl.com/docs/setups/
+For antctl 0.15.0. This page: https://antctl.com/docs/setups/

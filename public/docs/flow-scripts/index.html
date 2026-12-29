@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/touch.png">
 <link rel="stylesheet" href="/docs/docs.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flow scripts in antctl: coding agents, steps decided on the way","description":"When the steps only become clear during the work, a flow can be a short script: agents side by side, ready parts, and a plan that can change while it runs.","url":"https://antctl.com/docs/flow-scripts/","dateModified":"2026-12-29","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Flows written as a script","item":"https://antctl.com/docs/flow-scripts/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Flow scripts in antctl: coding agents, steps decided on the way","description":"When the steps only become clear during the work, a flow can be a short script: agents side by side, ready parts, and a plan that can change while it runs.","url":"https://antctl.com/docs/flow-scripts/","dateModified":"2026-12-30","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Flows written as a script","item":"https://antctl.com/docs/flow-scripts/"}]}]}
 </script>
 </head>
 <body>
@@ -177,10 +177,10 @@ antctl flow start fix-spelling</code></pre></div>
 <p><code>wait</code> also limits time: <code>await first([cmd('npm test'), wait('10m')])</code>.</p>
 <p>A waiting run shows when it goes on, e.g. <code>waits until 14:20</code>. The time is set when the wait is first reached, so a restart changes nothing, and a computer that slept past it goes on when it wakes. A wait uses no place at work and no turn in the folder. <code>antctl flow stop</code> ends it. While a run is held, or after <code>antctl stop --all</code>, the time goes on and what comes next waits. Giving the run another script drops an open wait.</p>
 <h2 id="long-runs-and-budgets"><a href="#long-runs-and-budgets">Long runs and budgets</a></h2>
-<p>A run is held after 1,000 steps, so a script that never ends stops. <code>antctl flow answer &lt;run&gt; go</code> gives it 1,000 more, as often as you want.</p>
+<p>A run is held after 1,000 steps, so a script that never ends stops. <code>antctl answer &lt;run&gt; go</code> gives it 1,000 more, as often as you want.</p>
 <p>Nothing limits the tokens of a run unless you say so:</p>
 <div class="code"><pre tabindex="0"><code>antctl flow start until-done --input &quot;…&quot; --budget 2M</code></pre><button class="copy" type="button">Copy</button></div>
-<p>When the agents of the run have used that many, no new agent starts; those at work finish, then the run is held and says how much was used. Commands still run. A job that an agent of the run hands out may still start while that agent is at work, but once the run is held for its budget, no job or wake of it starts until <code>antctl flow answer &lt;run&gt; go</code>, which gives the same amount again. A run can go a little over, since tokens are counted when an agent ends. Counted are input, output and cache writes, not cached reads, and the flows that are part of the run count too. <code>antctl flow show</code> tells where it stands.</p>
+<p>When the agents of the run have used that many, no new agent starts; those at work finish, then the run is held and says how much was used. Commands still run. A job that an agent of the run hands out may still start while that agent is at work, but once the run is held for its budget, no job or wake of it starts until <code>antctl answer &lt;run&gt; go</code>, which gives the same amount again. A run can go a little over, since tokens are counted when an agent ends. Counted are input, output and cache writes, not cached reads, and the flows that are part of the run count too. <code>antctl flow show</code> tells where it stands.</p>
 <h2 id="working-at-the-same-time"><a href="#working-at-the-same-time">Working at the same time</a></h2>
 <p>At most six steps of a run work at once. <code>--at-once 3</code> changes that for one run, and <code>at_once</code> under <code>[flows]</code> in <code>antctl.toml</code> for all; 0 means no limit. Agents that only read work side by side. Agents that may write, and commands, take turns, so nobody tests a half-made change.</p>
 <p>To let several write at the same time, give each a copy and join them:</p>
@@ -204,7 +204,7 @@ for (const conflict of joined.conflicts) {
 antctl flow change &lt;run&gt; -f fixed.js --dry-run   <i># what it keeps</i>
 antctl flow change &lt;run&gt; -f fixed.js</code></pre></div>
 <ul>
-<li><strong>It ran for 1,000 steps, or used its budget.</strong> It is held; <code>antctl flow answer &lt;run&gt; go</code> goes on.</li>
+<li><strong>It ran for 1,000 steps, or used its budget.</strong> It is held; <code>antctl answer &lt;run&gt; go</code> goes on.</li>
 <li><strong>The work must pass a check.</strong> <code>--check &quot;npm test&quot;</code> runs it at the end. The run is only done when it passes.</li>
 </ul>
 <h2 id="letting-the-plan-change-while-it-runs"><a href="#letting-the-plan-change-while-it-runs">Letting the plan change while it runs</a></h2>
@@ -256,7 +256,7 @@ antctl flow start my-flow/browser       <i># run one by itself</i></code></pre><
 <td>Its plan may change while it runs, and who decides.</td>
 </tr>
 </tbody></table>
-</div><footer><p>For antctl 0.14.0. <a href="/docs/flow-scripts.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.14.0/docs/flow-scripts.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+</div><footer><p>For antctl 0.15.0. <a href="/docs/flow-scripts.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/docs/flow-scripts.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>
