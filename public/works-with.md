@@ -36,7 +36,9 @@ antctl check --tool copilot
 
 The first writes the adapter to your own antctl folder. The second runs the tool step by step and says what works and what to fix. If something doesn't fit your version, you or your agent can change it: it is one small file.
 
-Did it work, or did you have to fix it? [Tell us](https://github.com/antctl/antctl/issues), so the next person has it easier.
+Did it work, or did you have to fix it? [Tell us, or send us the fix](https://github.com/antctl/antctl/issues/new?template=adapter.yml), so the next person has it easier.
+
+Whether your plan may be used through another program is up to each tool's terms.
 
 ## Known, without a ready adapter
 
