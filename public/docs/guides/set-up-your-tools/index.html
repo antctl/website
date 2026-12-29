@@ -49,17 +49,17 @@
 <div class="code"><pre tabindex="0"><code>npm i -g antctl
 antctl doctor</code></pre></div>
 <p><code>doctor</code> has a line for each tool:</p>
-<div class="code"><pre tabindex="0"><code>ok       Antigravity CLI 1.6.3: ready, 8 model(s): antigravity/gemini-4-neon, ...
+<div class="code"><pre tabindex="0"><code>ok       Antigravity CLI 1.6.3: ready, 8 model(s): antigravity/&lt;model&gt;, ...
 ok       Claude Code 2.1.354: ready, 15 model(s): claude-code/opus, claude-code/fable, claude-code/sonnet, ...
-ok       Codex 0.172.0: ready, 2 model(s): codex/gpt-6-luna, codex/gpt-5.6-luna; 3 more aren't lanes: hidden in Codex's model picker; ...
+ok       Codex 0.172.0: ready, 2 model(s): codex/&lt;model&gt;, codex/&lt;model&gt;; 3 more aren't lanes: hidden in Codex's model picker; ...
 ok       OpenCode 2.2.6: ready, 10 model(s): opencode/opencode/big-pickle, ...</code></pre></div>
 <p>A name like <code>claude-code/sonnet</code> is a lane: one model on one tool. You use it in <code>--lane</code> and in a flow&#39;s <code>who</code>. Your list will differ: it is what your logins offer.</p>
 <h2 id="see-that-they-really-work"><a href="#see-that-they-really-work">See that they really work</a></h2>
 <div class="code"><pre tabindex="0"><code>antctl check</code></pre><button class="copy" type="button">Copy</button></div>
 <p>It gives each tool&#39;s cheapest model a tiny task:</p>
 <div class="code"><pre tabindex="0"><code>passed   claude-code/haiku: check passed in 14 s, low effort
-passed   codex/gpt-6-luna: check passed in 13 s, low effort
-passed   antigravity/gemini-4-neon: check passed in 22 s, low effort</code></pre></div>
+passed   codex/&lt;model&gt;: check passed in 13 s, low effort
+passed   antigravity/&lt;model&gt;: check passed in 22 s, low effort</code></pre></div>
 <p>A tool whose quota is used up is skipped, with the time it comes back.</p>
 <h2 id="what-is-special-about-each"><a href="#what-is-special-about-each">What is special about each</a></h2>
 <div class="table" tabindex="0"><table>
@@ -103,7 +103,7 @@ antctl check --tool copilot      <i># does it work on your computer?</i></code><
 <li><a href="/docs/guides/review-with-another-model/">Have one model review another&#39;s work</a></li>
 <li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Use Codex and Gemini from Claude Code</a></li>
 </ul>
-<footer><p>For antctl 0.13.3. <a href="/docs/guides/set-up-your-tools.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.13.3/docs/guides/set-up-your-tools.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.14.0. <a href="/docs/guides/set-up-your-tools.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.14.0/docs/guides/set-up-your-tools.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

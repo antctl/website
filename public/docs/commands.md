@@ -29,7 +29,7 @@ These options work on every command:
 | `outputs`              | List what tasks produced and where each output is.                  |
 | `watch`                | Follow an agent live.                                               |
 
-`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.13.3/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md).
+`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.14.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md).
 
 `--effort` is `low`, `medium`, `high`, `xhigh` or `max`. The nearest one named wins: the job's `--effort`, then the flow step's `effort`, then the agent's own (`antctl person set <name> --effort high`, `antctl process set <name> --effort high`), then `[runs] effort` in the settings, which is `medium`. A model that doesn't offer that level runs at the nearest one it has.
 
@@ -83,7 +83,7 @@ antctl later drop <id>                      # not any more
 
 ```sh
 antctl ask "is the login safe against replay?"
-antctl ask "which of these two designs?" --lanes claude-code/opus,codex/gpt-6-sol
+antctl ask "which of these two designs?" --lanes "claude-code/opus,codex/<model>"
 antctl ask "which of these two designs?" --judge claude-code/opus   # a model compares them
 ```
 
@@ -148,7 +148,7 @@ The numbers are settings, under `[watch]` in `~/.antctl/colonies/main/antctl.tom
 | `leave`    | Take this session out of antctl without closing it.                      |
 | `join`     | Bring this session back.                                                 |
 
-`antctl history --undo` leaves a file you edited after the job as it is and names it; `--over-my-edits` undoes it too, and your version stays in the history.
+`antctl history --undo` leaves a file you edited after the job as it is and names it; `--over-my-edits` undoes it too, and your version stays in the history. If an agent works in that folder at that moment, the undo is done and says so.
 
 In a folder that was never set up and has past agent sessions, `guide`, `here` and the end of other commands ask your agent session to ask you about `sync`.
 
@@ -238,14 +238,14 @@ The limit covers what antctl hands to a model. It doesn't stop an agent with a s
 
 With nothing named, the job goes on by itself with an equal model on another plan, also another company's: only tools you set up, never against a project's limit, and it is said each time. Equal means of the same level, never up or down. When no equal model is free, the job waits and says until when.
 
-`antctl lane similar` shows the groups of equal models and whether each can be used now. `antctl lane similar mid add <model>`, `remove` and `reset` change a group; you can also write it in `antctl.toml` under `[similar]`. A group you wrote stays as you wrote it, the others get new models by themselves. Groups of your own work too.
+`antctl lane similar` shows the groups of equal models and whether each can be used now. `antctl lane similar mid add <model>`, `remove` and `reset` change a group; you can also write it in `antctl.toml` under `[similar]`, where `*` stands for a version: `codex/gpt-*-luna` is the newest Luna you have. `add` and `remove` take a `*` too, in quotes. A group you wrote stays as you wrote it, the others get new models by themselves. Groups of your own work too.
 
 To have it otherwise, name what takes over: models in order, a group, or `"none"` (wait for its own plan). What you name is never broken. The nearest saying wins:
 
 | Where               | How                                                                 |
 | ------------------- | ------------------------------------------------------------------- |
 | a job               | `antctl assign … --fallback <model, group or none>`                  |
-| a flow's step       | `fallback = ["codex/gpt-6-luna"]` in the step, or `agent(…, { fallback })` |
+| a flow's step       | `fallback = ["claude-code/sonnet"]` in the step, or `agent(…, { fallback })` |
 | a person or process | `antctl person set <name> --fallback <what>` (`--no-fallbacks` names nothing) |
 | a project           | `antctl project set <name> --fallback <what>`                        |
 | everything          | `fallback = …` under `[runs]` in `antctl.toml`                       |
@@ -320,4 +320,4 @@ A fleet from a link is shown first, starting with what can do harm: the commands
 
 ---
 
-For antctl 0.13.3. This page: https://antctl.com/docs/commands/
+For antctl 0.14.0. This page: https://antctl.com/docs/commands/

@@ -682,4 +682,4 @@ The other input: `parseDetect` gets `{ found: false }`, or `{ found: true, progr
 
 ---
 
-For antctl 0.13.3. This page: https://antctl.com/docs/guides/add-your-own-agent-tool/
+For antctl 0.14.0. This page: https://antctl.com/docs/guides/add-your-own-agent-tool/

@@ -60,7 +60,7 @@
 <p>antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (<code>--tools read</code>, for example), and antctl applies that as far as the agent tool allows.</p>
 <p><strong>Your own setup comes with you.</strong> An agent gets what your own session in that folder gets, on the tool it runs on: skills, subagents, commands, tool servers, hooks, plug-ins and your personal instructions. To give it less, see <a href="/docs/your-own-setup/">Your own setup</a>.</p>
 <p><strong>Still, don&#39;t rely on your agent tools&#39; own settings to limit an agent.</strong> It acts as you without asking, not every tool can take every part, and <code>own_setup</code> can leave them out. For a rule every agent should follow, use <code>antctl rule add everyone &quot;&lt;rule&gt;&quot;</code>, or <code>antctl rule add project:&lt;name&gt; &quot;&lt;rule&gt;&quot;</code> for one project. A rule is an instruction the agent reads, not a lock.</p>
-<p>A project&#39;s own <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>GEMINI.md</code> reaches every agent that works there. One in a folder above the project doesn&#39;t: the first job in the project names it and prints the command that makes it a rule. See <a href="https://github.com/antctl/antctl/blob/v0.13.3/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>.</p>
+<p>A project&#39;s own <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>GEMINI.md</code> reaches every agent that works there. One in a folder above the project doesn&#39;t: the first job in the project names it and prints the command that makes it a rule. See <a href="https://github.com/antctl/antctl/blob/v0.14.0/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>.</p>
 <h2 id="check-the-machine"><a href="#check-the-machine">Check the machine</a></h2>
 <div class="code"><pre tabindex="0"><code>antctl doctor</code></pre><button class="copy" type="button">Copy</button></div>
 <p><code>doctor</code> shows which tools are installed and logged in, and which models each one offers. It enables the models that are ready and says how to fix the rest. You can run it any time. <code>antctl doctor --verbose</code> also shows notes you can&#39;t act on.</p>
@@ -154,7 +154,7 @@ antctl answer &lt;id&gt; &quot;yes, go on&quot;</code></pre></div>
 <li><strong>Folders you chose yourself,</strong> with <code class="long">antctl project set &lt;name&gt; --worktrees &lt;folder&gt;</code> or <code>ANTCTL_HOME</code>.</li>
 <li><strong>Files agents wrote or changed</strong> in your projects, and the past sessions your agent tools keep.</li>
 </ul>
-<footer><p>For antctl 0.13.3. <a href="/docs/getting-started.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.13.3/docs/getting-started.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.14.0. <a href="/docs/getting-started.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.14.0/docs/getting-started.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>
