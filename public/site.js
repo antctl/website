@@ -69,10 +69,10 @@
   const took = (who, n) => `${who}, ${n} ${n === 1 ? 'second' : 'seconds'}`;
   const STEPS = [
     { at: 0.6, lasts: 4.6, secs: 10, who: 'Claude Sonnet', done: 'Read the project and wrote a plan in five points. No file was changed.' },
-    { at: 5.6, lasts: 6, who: 'Gemini 4 Hydrogen', turn: { from: 0.4, who: 'Gemini 4 Hydrogen → GPT-\u20606\u00a0Luna', say: 'Gemini’s plan is used up, so GPT goes on with the job.' }, done: 'One question about rounding went to Plan. Build didn’t wait for it.' },
-    { at: 5.6, lasts: 9, secs: 23, who: 'GPT-6 Luna', turn: { from: 0.17, say: 'Writes the code, while two helpers do the small parts.' }, done: 'Three files changed, and 4 tests pass.' },
+    { at: 5.6, lasts: 6, who: 'Gemini Hydrogen', turn: { from: 0.4, who: 'Gemini Hydrogen → GPT\u00a0Luna', say: 'Gemini’s plan is used up, so GPT goes on with the job.' }, done: 'One question about rounding went to Plan. Build didn’t wait for it.' },
+    { at: 5.6, lasts: 9, secs: 23, who: 'GPT Luna', turn: { from: 0.17, say: 'Writes the code, while two helpers do the small parts.' }, done: 'Three files changed, and 4 tests pass.' },
     { at: 15.2, lasts: 2, secs: 1, who: 'npm test', done: 'Every test passed, so the work goes on to Review.' },
-    { at: 17.8, lasts: 6.6, secs: 14, who: 'Gemini 4 Hydrogen', done: 'The changes passed the review, so nothing goes back to Build.' },
+    { at: 17.8, lasts: 6.6, secs: 14, who: 'Gemini Hydrogen', done: 'The changes passed the review, so nothing goes back to Build.' },
     { at: 25, lasts: 11, who: '“Keep it?”', after: '“Yes, keep it.”', done: 'Your answer goes in, and the run is done.' },
   ].map((s, i) => {
     const room = chambers[i], b = $('b', room), p = $('p', room);

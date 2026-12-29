@@ -200,14 +200,14 @@
     <div class="tunnels" id="tunnels">
       <svg aria-hidden="true"></svg>
       <article class="room"><h3>Plan</h3><b>Claude Sonnet, 10 seconds</b><p>Reads the project and says which files to touch. It can’t change anything.</p></article>
-      <article class="room side"><h3>Check the plan</h3><b>Gemini 4 Hydrogen</b><p>A second opinion, on the side. It writes to Plan what is missing.</p></article>
-      <article class="room"><h3>Build</h3><b>GPT-6 Luna, 23 seconds</b><p>Gets the plan, writes the code and its tests.</p></article>
+      <article class="room side"><h3>Check the plan</h3><b>Gemini Hydrogen</b><p>A second opinion, on the side. It writes to Plan what is missing.</p></article>
+      <article class="room"><h3>Build</h3><b>GPT Luna, 23 seconds</b><p>Gets the plan, writes the code and its tests.</p></article>
       <div class="kids">
         <div class="kid"><h4>Write tests</h4><span>Claude Haiku</span></div>
-        <div class="kid"><h4>Update README</h4><span>Gemini 4 Hydrogen</span></div>
+        <div class="kid"><h4>Update README</h4><span>Gemini Hydrogen</span></div>
       </div>
       <article class="room"><h3>Test</h3><b>npm test, 1 second</b><p>A plain command. A failure goes back to Build.</p></article>
-      <article class="room"><h3>Review</h3><b>Gemini 4 Hydrogen, 14 seconds</b><p>Checks the changes against the plan. A fail goes back to Build too.</p></article>
+      <article class="room"><h3>Review</h3><b>Gemini Hydrogen, 14 seconds</b><p>Checks the changes against the plan. A fail goes back to Build too.</p></article>
       <article class="room"><h3>You decide</h3><b>“Keep it?”</b><p>The question comes to the session you asked in.</p></article>
     </div>
     <p class="note">The steps from Plan to You decide, their times and results are from the real run, played faster. The check of the plan, the change of model, the helpers and the letters are examples. To write one yourself: <code>antctl message reviewer "Is it safe to ship today?"</code></p>
@@ -231,7 +231,7 @@
       <h2>Keep going when a plan is empty</h2>
       <div><p>When a plan is used up, an equal model on another plan takes the job, and antctl says so. You can change which models count as equal. If you name a model as the only one, antctl waits for it instead.</p><p class="more"><a href="/docs/commands/#when-a-plan-is-used-up">What happens when a plan is used up</a></p></div>
     </div>
-    <div class="play" data-story="takeover" aria-label="A recorded run: GPT-6 Luna is paused, and Gemini does its job"></div>
+    <div class="play" data-story="takeover" aria-label="A recorded run: GPT Luna is paused, and Gemini does its job"></div>
     <p class="note">A real run. The model was paused by hand; an empty plan goes the same way.</p>
   </div>
 </section>
