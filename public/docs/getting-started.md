@@ -32,7 +32,7 @@ antctl is not a sandbox. The agents run as you, so they can read and change what
 
 **Still, don't rely on your agent tools' own settings to limit an agent.** It acts as you without asking, not every tool can take every part, and `own_setup` can leave them out. For a rule every agent should follow, use `antctl rule add everyone "<rule>"`, or `antctl rule add project:<name> "<rule>"` for one project. A rule is an instruction the agent reads, not a lock.
 
-A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.13.2/SECURITY.md).
+A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.13.3/SECURITY.md).
 
 ## Check the machine
 
@@ -196,4 +196,4 @@ antctl adds nothing to your agent tools. These stay behind, if you had them:
 
 ---
 
-For antctl 0.13.2. This page: https://antctl.com/docs/getting-started/
+For antctl 0.13.3. This page: https://antctl.com/docs/getting-started/

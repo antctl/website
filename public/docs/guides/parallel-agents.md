@@ -68,4 +68,4 @@ If two jobs changed the same lines, nothing is merged and you are told. `antctl 
 
 ---
 
-For antctl 0.13.2. This page: https://antctl.com/docs/guides/parallel-agents/
+For antctl 0.13.3. This page: https://antctl.com/docs/guides/parallel-agents/

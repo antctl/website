@@ -73,4 +73,4 @@ It keeps its name, rules and limits, and its open tasks move too. That is handy 
 
 ---
 
-For antctl 0.13.2. This page: https://antctl.com/docs/guides/reusable-agents/
+For antctl 0.13.3. This page: https://antctl.com/docs/guides/reusable-agents/
