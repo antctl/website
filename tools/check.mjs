@@ -24,7 +24,7 @@ async function words() {
   const shown = clean(html.replace(/<script[\s\S]*?<\/script>/g, ''));
   const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { const d = JSON.parse(m[1]); return d['@graph'] ?? [d]; });
   say(data.length > 0, 'structured data', data.map((d) => d['@type']).join(', '));
-  for (const q of data.filter((d) => d['@type'] === 'FAQPage').flatMap((d) => d.mainEntity)) say(shown.includes(q.name) && shown.includes(clean(q.acceptedAnswer.text)), 'answer is on the page word for word:', q.name);
+  for (const q of data.filter((d) => d['@type'] === 'FAQPage').flatMap((d) => d.mainEntity)) say(shown.includes(q.name + clean(q.acceptedAnswer.text)), 'its own answer is on the page word for word:', q.name);
   for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'favicon.ico', 'assets/card.png']) { const x = await get(url + f); say(x.status === 200, f, x.status); }
   say((await get(url + 'no-such-page')).status === 404, 'unknown address gives 404');
   for (const a of ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot']) { const x = await get(url, { headers: { 'user-agent': `Mozilla/5.0 (compatible; ${a}/1.0)` } }); if (x.status !== 200) say(false, a + ' is let in', x.status); }

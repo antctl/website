@@ -73,6 +73,14 @@
      "name": "Do I need API keys?",
      "acceptedAnswer": {
       "@type": "Answer",
+      "text": "No. antctl starts the agent tools you have installed and logged in to, so the work runs on the plans you already have."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use an agent tool that isn’t one of the four?",
+     "acceptedAnswer": {
+      "@type": "Answer",
       "text": "Yes, if it has a command line that takes a prompt. For nine known tools there is a ready adapter, made from the tool’s docs and not tried by us. For any other, antctl create tool writes a small adapter to fill in. Either way antctl check --tool says what works and what to fix, and your agent can do it for you. The guide goes through an example."
      }
     },
@@ -90,6 +98,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "It depends on the work. Simple jobs can go to cheap models, and unused plans can take some of the load. A flow with several agents can also use more tokens than one prompt: what you get for that is a plan, a test and a second opinion."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it faster than one session?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "When the work splits into parts, yes, and it uses more tokens. In our own test, Claude Code wrote six small modules in 112 seconds in one session, and in 58 seconds as parts at the same time. For 24 modules it was 307 and 110 seconds. The tokens were worth 1.6 to 2 times as much, and the code passed the same tests either way. One small job alone is not faster: antctl adds some seconds. (One Windows computer, December 2026, the middle of three or more runs each.)"
      }
     },
     {
