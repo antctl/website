@@ -202,7 +202,7 @@
 <section class="ground">
   <div class="wrap on-ground">
     <div id="flow" aria-label="A recorded run: a request becomes a plan, a build, a test, a review and a question for you"></div>
-    <p class="note">A real run of antctl 0.11.0 on a small sample project, replayed as text. Waiting is sped up and the windows are cropped; the words are exactly what was on screen. The flow was saved before the recording started.</p>
+    <p class="note">A real run of antctl 0.16.0 on a small sample project, replayed as text. Waiting is sped up and the windows are cropped; the words are exactly what was on screen, without a few lines about our own account and computer. The flow was saved before the recording started.</p>
     <noscript><img src="assets/ui.png" alt="The antctl UI: a flow of five steps, four done and one waiting for you"></noscript>
   </div>
 </section>
@@ -215,9 +215,9 @@
     </div>
     <div class="tunnels" id="tunnels">
       <svg aria-hidden="true"></svg>
-      <article class="room"><h3>Plan</h3><b>Claude Sonnet, 10 seconds</b><p>Reads the project and says which files to touch. It can’t change anything.</p></article>
+      <article class="room"><h3>Plan</h3><b>Claude Sonnet, 8 seconds</b><p>Reads the project and says which files to touch. It can’t change anything.</p></article>
       <article class="room side"><h3>Check the plan</h3><b>Gemini Hydrogen</b><p>A second opinion, on the side. It writes to Plan what is missing.</p></article>
-      <article class="room"><h3>Build</h3><b>GPT Luna, 23 seconds</b><p>Gets the plan, writes the code and its tests.</p></article>
+      <article class="room"><h3>Build</h3><b>GPT Luna, 22 seconds</b><p>Gets the plan, writes the code and its tests.</p></article>
       <div class="kids">
         <div class="kid"><h4>Write tests</h4><span>Claude Haiku</span></div>
         <div class="kid"><h4>Update README</h4><span>Gemini Hydrogen</span></div>
@@ -247,8 +247,8 @@
       <h2>Keep going when a plan is empty</h2>
       <div><p>When a plan is used up, an equal model on another plan takes the job, and antctl says so. You can change which models count as equal. If you name a model as the only one, antctl waits for it instead.</p><p class="more"><a href="/docs/commands/#when-a-plan-is-used-up">What happens when a plan is used up</a></p></div>
     </div>
-    <div class="play" data-story="takeover" aria-label="A recorded run: GPT Luna is paused, and Gemini does its job"></div>
-    <p class="note">A real run. The model was paused by hand; an empty plan goes the same way.</p>
+    <div class="play" data-story="takeover" aria-label="A recorded run: Codex and Claude Code are paused, and Gemini does the job of GPT Luna"></div>
+    <p class="note">A real run. Codex and Claude Code were paused by hand; an empty plan goes the same way.</p>
   </div>
 </section>
 

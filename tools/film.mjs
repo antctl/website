@@ -8,7 +8,7 @@ const s = await serve(path.join(path.dirname(fileURLToPath(import.meta.url)), '.
 const b = await chromium.launch({ executablePath: process.env.CHROME });
 const open = async (query, w, h, scale = 1) => { const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale }); p.on('pageerror', (e) => console.log('ERROR', e.message)); await p.goto(`${s.url}tools/film.html?${query}`); return [p, await p.evaluate(() => window.ready)]; };
 if (what === 'stills') {
-  for (const [query, w, h, at, file, scale] of [['kind=still', 1440, 680, 26.5, 'ui.png', 1.5], ['kind=still&story=setup', 1440, 680, 6, 'setup.png', 1.5], ['kind=still&story=skill', 1440, 680, 14.5, 'skill.png', 1.5], ['kind=card', 1200, 630, 26.5, 'card.png', 1]]) { const [p] = await open(query, w, h, scale); await p.evaluate((t) => stage.seek(t), at); await (query.startsWith('kind=still') ? p.locator('.win.ui') : p).screenshot({ path: path.join(out, file) }); }
+  for (const [query, w, h, at, file, scale] of [['kind=still', 1440, 680, 22.4, 'ui.png', 1.5], ['kind=still&story=setup', 1440, 680, 6, 'setup.png', 1.5], ['kind=still&story=skill', 1440, 680, 14.5, 'skill.png', 1.5], ['kind=card', 1200, 630, 22.4, 'card.png', 1]]) { const [p] = await open(query, w, h, scale); await p.evaluate((t) => stage.seek(t), at); await (query.startsWith('kind=still') ? p.locator('.win.ui') : p).screenshot({ path: path.join(out, file) }); }
 } else {
   const [p, length] = await open(`story=${what}`, 1000, 720);
   await p.evaluate(() => stage.seek(0.1)); const h = Math.ceil((await p.evaluate(() => document.body.getBoundingClientRect().height)) / 2) * 2; await p.setViewportSize({ width: 1000, height: h });

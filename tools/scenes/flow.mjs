@@ -15,6 +15,7 @@ export default async ({ term, sleep, at, sh }) => {
     if (line !== last) { console.log(at(), line); last = line; }
     if (/no flow/.test(line) && Date.now() - t > 80000) { console.log('ENDED not started'); return; }
     const n = +(/(\d+) entr/.exec(line)?.[1] ?? 0);
+    if (seen < n) await sleep(1500); // the UI shows the new step first; a key before that is lost
     while (seen < n) { for (let i = 0; i < (seen === 0 ? 3 : 1); i++) { ui.key('\x1b[B'); await sleep(250); } seen++; console.log(at(), 'step', seen); }
     if (/waits for you/.test(line) && !answered) { await sleep(16000); console.log(at(), 'answer'); await c.type('Yes, keep it.', 60); await sleep(500); c.key('\r'); answered = true; }
     if (answered && /  (done|ended \(done\))  /.test(line)) { console.log(at(), 'flow done'); await sleep(12000); console.log('ENDED ok'); return; }

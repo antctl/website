@@ -22,6 +22,7 @@ body.card { width: 1200px; height: 630px; padding: 0; position: relative; overfl
 const q = new URLSearchParams(location.search), kind = q.get('kind') ?? 'film', name = q.get('story') ?? 'flow';
 if (kind !== 'film') document.body.classList.add(kind);
 if (kind === 'card') x.innerHTML = '<img class="h" src="../public/assets/icon.svg"><div class="b"><img src="../public/assets/logo.png">antctl</div><h1>Run your coding agents as one team</h1>';
+for (const shot of STORIES[name]) if (kind === 'film' && shot.film) shot.rows = shot.film;
 const wide = kind === 'still';
 const crop = { ui: { rows: [0, kind === 'card' ? 20 : 25], ...(kind === 'card' ? { cols: 82 } : {}) }, you: { rows: name === 'flow' ? [9, 30] : [6, 30] } };
 window.ready = AntStage(s, STORIES[name], { crop, base: '../public/', auto: false, titles: { you: name === 'flow' ? 'Claude Code' : 'PowerShell', ui: 'antctl' } }).then((a) => { window.stage = a; return document.fonts.ready.then(() => a.length); });
