@@ -135,7 +135,9 @@ quill works: every step passed</code></pre></div>
 <div class="code"><pre tabindex="0"><code>antctl assign --bare --lane quill/quill-mini --task &quot;Say what this folder holds.&quot;
 antctl wait &lt;task&gt;
 antctl task &lt;task&gt;</code></pre></div>
-<div class="code"><pre tabindex="0"><code>  state: done, not checked
+<div class="code"><pre tabindex="0"><code>done by quill/quill-mini
+changed   nothing
+nobody checked it
   ...
   report (run ...):
     STATUS: done
@@ -293,8 +295,7 @@ failed     second turn   the tool gave no session id, so there is no second turn
 <p><strong>More.</strong> <code>supports</code> names the kinds of abilities it can take, such as a browser or a tool server; <code>startCommand</code> and <code>resumeCommand</code> must then turn <code>run.needs</code> into the tool&#39;s own arguments or config files. <code>trim</code> keeps a job to fewer tools: without it <code>--tools read</code> doesn&#39;t hold this tool back. <code>ownSetup</code> says where the tool keeps your skills and servers. <code>historySource</code> and <code>parseSession</code> let <code>antctl sync</code> read its past sessions.</p>
 <h2 id="reference"><a href="#reference">Reference</a></h2>
 <p>The adapter is a folder in <code>~/.antctl/colonies/main/adapters/&lt;name&gt;/</code> with <code>adapter.toml</code> and the code that <code>entry</code> names. The top of <code>adapter.toml</code>, as <code>create tool</code> writes it: <code>schema</code>, <code>name</code>, <code>kind = &quot;adapter&quot;</code>, <code>version</code>, <code>description</code>, <code>antctl</code> (the antctl versions it works with) and <code>entry</code>.</p>
-<!-- tables: made by scripts/adapter-doc.mjs, do not change by hand -->
-<h3 id="the-functions"><a href="#the-functions">The functions</a></h3>
+<!-- tables: made by scripts/adapter-doc.mjs, do not change by hand --><h3 id="the-functions"><a href="#the-functions">The functions</a></h3>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -889,8 +890,7 @@ parseSession: {
     at?: string
   }[]
 }</code></pre></div>
-<!-- end of the tables -->
-<h3 id="the-run-a-function-gets"><a href="#the-run-a-function-gets">The run a function gets</a></h3>
+<!-- end of the tables --><h3 id="the-run-a-function-gets"><a href="#the-run-a-function-gets">The run a function gets</a></h3>
 <p><code>startCommand</code>, <code>resumeCommand</code>, <code>interactiveCommand</code>, <code>afterTurn</code> and <code>cleanup</code> get the run. These are the fields an adapter needs:</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -973,7 +973,7 @@ parseSession: {
 <li>&quot;Doing now&quot; in the UI, and the warnings about odd behaviour, stay empty for a tool you add.</li>
 <li>An adapter is code that antctl runs. Read one that you got from someone else before you use it.</li>
 </ul>
-<footer><p>For antctl 0.15.0. <a href="/docs/guides/add-your-own-agent-tool.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/docs/guides/add-your-own-agent-tool.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.16.0. <a href="/docs/guides/add-your-own-agent-tool.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.16.0/docs/guides/add-your-own-agent-tool.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

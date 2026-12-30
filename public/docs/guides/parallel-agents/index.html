@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/touch.png">
 <link rel="stylesheet" href="/docs/docs.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Run parallel coding agents with git worktrees - antctl","description":"Give Claude, GPT and Gemini jobs in the same project at the same time, each in its own git worktree, then look at the results and merge them.","url":"https://antctl.com/docs/guides/parallel-agents/","dateModified":"2026-12-29","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Several agents at once","item":"https://antctl.com/docs/guides/parallel-agents/"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Run parallel coding agents with git worktrees - antctl","description":"Give Claude, GPT and Gemini jobs in the same project at the same time, each in its own git worktree, then look at the results and merge them.","url":"https://antctl.com/docs/guides/parallel-agents/","dateModified":"2026-12-30","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"Several agents at once","item":"https://antctl.com/docs/guides/parallel-agents/"}]}]}
 </script>
 </head>
 <body>
@@ -61,16 +61,17 @@ antctl assign --bare --lane &quot;antigravity/&lt;model&gt;&quot; --worktree fre
 <p><code>antctl</code> opens the UI with all three in one tree. In a terminal:</p>
 <div class="code"><pre tabindex="0"><code>antctl status        <i># what runs, what is done, what isn't merged yet</i>
 antctl wait &lt;task&gt;   <i># wait for one, then print its report</i></code></pre></div>
-<p>A finished job says where its work is:</p>
-<div class="code"><pre tabindex="0"><code>made: commit 12dccfa Throw clear error in total() when item has no price
-result: on branch antctl/bare/501afb1a, not in your folder yet
-next: antctl diff 501afb1a · antctl merge 501afb1a</code></pre></div>
+<p>A finished job says who did it, what it changed and whether that is in your folder:</p>
+<div class="code"><pre tabindex="0"><code>done by claude-code/sonnet · 11k tokens
+changed   price.js
+nobody checked it
+yours?    not in your folder yet: antctl merge 501afb1a</code></pre></div>
 <h2 id="look-then-merge"><a href="#look-then-merge">Look, then merge</a></h2>
 <div class="code"><pre tabindex="0"><code>antctl diff &lt;task&gt;
 antctl merge &lt;task&gt;</code></pre></div>
 <p>This merges the commit into the main branch on your machine and pushes nothing. When a job handed in a pull request instead, it is merged on GitHub.</p>
 <p>In our run all three were merged one after the other. Two of them had changed the same two files in different places, which git put together, and all six tests passed afterwards. Run your tests after the last merge: each agent only tested its own copy.</p>
-<p>If two jobs changed the same lines, nothing is merged and you are told. <code>antctl merge &lt;task&gt; --undo</code> takes back a merge made on your machine.</p>
+<p>If two jobs changed the same lines, nothing is merged, you are told and <code>merge</code> exits 1. <code>antctl undo &lt;task&gt;</code> takes back a merge made on your machine. In <a href="/docs/the-ui/">the UI</a>, <code>v</code> shows a job&#39;s diff and <code>m</code> merges it.</p>
 <h2 id="good-to-know"><a href="#good-to-know">Good to know</a></h2>
 <ul>
 <li><strong>Split the work by place.</strong> Jobs that touch different parts of the code merge by themselves.</li>
@@ -79,7 +80,7 @@ antctl merge &lt;task&gt;</code></pre></div>
 <li><strong>A copy has only what is in git.</strong> Files git ignores, such as a local <code>.env</code>, aren&#39;t there unless the project&#39;s setup brings them.</li>
 <li><strong>Each agent uses its own plan.</strong> The three jobs above used 11,000, 65,000 and 26,000 tokens.</li>
 </ul>
-<footer><p>For antctl 0.15.0. <a href="/docs/guides/parallel-agents.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/docs/guides/parallel-agents.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.16.0. <a href="/docs/guides/parallel-agents.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.16.0/docs/guides/parallel-agents.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

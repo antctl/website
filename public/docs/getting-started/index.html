@@ -60,7 +60,7 @@
 <p>antctl is not a sandbox. The agents run as you, so they can read and change what you can. You can give a job fewer tools (<code>--tools read</code>, for example), and antctl applies that as far as the agent tool allows.</p>
 <p><strong>Your own setup comes with you.</strong> An agent gets what your own session in that folder gets, on the tool it runs on: skills, subagents, commands, tool servers, hooks, plug-ins and your personal instructions. To give it less, see <a href="/docs/your-own-setup/">Your own setup</a>.</p>
 <p><strong>Still, don&#39;t rely on your agent tools&#39; own settings to limit an agent.</strong> It acts as you without asking, not every tool can take every part, and <code>own_setup</code> can leave them out. For a rule every agent should follow, use <code>antctl rule add everyone &quot;&lt;rule&gt;&quot;</code>, or <code>antctl rule add project:&lt;name&gt; &quot;&lt;rule&gt;&quot;</code> for one project. A rule is an instruction the agent reads, not a lock.</p>
-<p>A project&#39;s own <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>GEMINI.md</code> reaches every agent that works there. One in a folder above the project doesn&#39;t: the first job in the project names it and prints the command that makes it a rule. See <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>.</p>
+<p>A project&#39;s own <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>GEMINI.md</code> reaches every agent that works there. One in a folder above the project doesn&#39;t: the first job in the project names it and prints the command that makes it a rule. See <a href="https://github.com/antctl/antctl/blob/v0.16.0/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>.</p>
 <h2 id="check-the-machine"><a href="#check-the-machine">Check the machine</a></h2>
 <div class="code"><pre tabindex="0"><code>antctl doctor</code></pre><button class="copy" type="button">Copy</button></div>
 <p><code>doctor</code> checks your agent tools and your machine. It enables the models that are ready and lists only what needs you, with how to fix it. When nothing does, it says <code>all well</code>. You can run it any time. <code>antctl doctor --verbose</code> shows every check, with the tools that are ready and the models each one offers.</p>
@@ -87,6 +87,7 @@ antctl answer &lt;run&gt; yes</code></pre></div>
 <div class="code"><pre tabindex="0"><code>antctl assign --bare --lane claude-code/haiku --check &quot;npm test&quot; --task &quot;Add price.js with total(items), the sum of price times count, and a test.&quot;
 antctl wait &lt;task&gt;
 antctl assign --bare --lane claude-code/haiku --review built-in --task &quot;Review what I haven't committed.&quot;</code></pre></div>
+<p><code>antctl wait</code> on the review prints its verdict, <code>approve</code> or <code>changes-requested</code>, with the findings, and exits 1 unless it approves.</p>
 <p><strong>To use only cheap models</strong> from now on:</p>
 <div class="code"><pre tabindex="0"><code>antctl lane cap all cheap
 antctl lane cap all all     <i># every model again</i></code></pre></div>
@@ -114,9 +115,9 @@ antctl sync --setup-answer no    <i># not now</i></code></pre></div>
 <p><a href="/docs/guides/set-up-from-your-past-work/">Get flows that fit how you already work</a> shows one from start to end.</p>
 <h2 id="watching-it"><a href="#watching-it">Watching it</a></h2>
 <ul>
-<li>Open the UI with <code>antctl</code>. Pick an agent in the tree to follow what it says and does.</li>
+<li>Open the UI with <code>antctl</code>. Pick an agent in the tree to follow what it says and does. When its job is done, <code>m</code> puts the change in your folder, <code>v</code> shows it and <code>o</code> opens its files.</li>
 <li><code>antctl status</code> lists what is running, what is done and what waits for you.</li>
-<li><code>antctl wait &lt;id&gt;</code> waits until the task is done or needs someone, then prints its result. It exits 0 when the task ended done.</li>
+<li><code>antctl wait &lt;id&gt;</code> waits until the task is done or needs someone, then prints its result. It exits 0 when the task ended done; for a review, when the reviewer approves.</li>
 <li><code>antctl diff &lt;id&gt;</code> shows what a task changed.</li>
 </ul>
 <h2 id="answering-a-question"><a href="#answering-a-question">Answering a question</a></h2>
@@ -154,7 +155,7 @@ antctl answer &lt;id&gt; &quot;yes, go on&quot;</code></pre></div>
 <li><strong>Folders you chose yourself,</strong> with <code class="long">antctl project set &lt;name&gt; --worktrees &lt;folder&gt;</code> or <code>ANTCTL_HOME</code>.</li>
 <li><strong>Files agents wrote or changed</strong> in your projects, and the past sessions your agent tools keep.</li>
 </ul>
-<footer><p>For antctl 0.15.0. <a href="/docs/getting-started.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/docs/getting-started.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.16.0. <a href="/docs/getting-started.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.16.0/docs/getting-started.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

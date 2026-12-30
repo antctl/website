@@ -6,7 +6,7 @@ antctl
 
 The antctl UI shows, in a terminal, what all your coding agents are doing: Claude Code, Codex, Antigravity CLI, OpenCode and [any you added](https://antctl.com/docs/guides/add-your-own-agent-tool.md), in one tree. `antctl` with no command opens it. `antctl ui [folder]` opens it for another folder. The UI works in any terminal. Open it in a terminal window of its own, such as a second PowerShell window, next to your agent session.
 
-The UI is for watching. It starts nothing. Closing it stops nothing, and opening it again shows everything as it is. The window must be at least 60 columns wide and 12 rows high.
+The UI is for watching, and for finishing what a job left: merge it, look at its change, open its files, try it again or drop it. You give jobs and answer questions in your session. Closing the UI stops nothing, and opening it again shows everything as it is. The window must be at least 60 columns wide and 12 rows high.
 
 ![The antctl UI: a flow of five steps on the left, and on the right what the reviewer said](https://antctl.com/assets/ui.png)
 
@@ -14,7 +14,7 @@ The UI is for watching. It starts nothing. Closing it stops nothing, and opening
 
 The UI shows the work of one folder's project: the tree of agents, tasks and flow runs on the left, and the one you select on the right.
 
-**The header** shows the folder, how many agent sessions are open, how many agents are working (and how many are queued), how many things wait for you, the tokens used, and the clock. It warns when the background helper is not running while something waits for it and, where there is room, names the command that starts it. The `[ Setup ]` button at its right end opens [Setup](#setup). In a narrow window the header shortens or leaves out the less needed words; the button, what waits for you and the warning stay.
+**The header** shows the folder, how many agent sessions are open, how many agents are working (and how many are queued), how many things wait for you, how many finished changes are not in your folder yet (`1 to merge`), the tokens used, and the clock. It warns when the background helper is not running while something waits for it and, where there is room, names the command that starts it. The `[ Setup ]` button at its right end opens [Setup](#setup). In a narrow window the header shortens or leaves out the less needed words; the button, what waits for you and the warning stay.
 
 In a folder where nothing has run yet, the UI says how to begin and which of your agent tools are ready.
 
@@ -22,12 +22,14 @@ In a folder where nothing has run yet, the UI says how to begin and which of you
 
 Under each session the work is in groups, in this order:
 
-- `waits for you`: a live agent is waiting for an answer from you.
+- `waits for you`: questions a live agent asks you, and ended jobs that are yours to decide: stopped short, blocked or waiting for a review.
 - `working now`: what runs or is queued.
 - `on, nothing to do`: agents that [stay on](https://antctl.com/docs/commands.md) and wait or sleep. Nothing runs for them. Select one to read its whole conversation.
-- `done`: everything that ended, failed and stopped included. Work that waits for your accept, retry or drop is marked `to decide`.
+- `done`: everything else that ended, failed and stopped included. Jobs you stopped yourself, or that an agent decides, are marked `to decide`.
 
 Flow runs show their steps, one row per step.
+
+A done job whose work is in a copy says so on its row: `not in your folder yet`, `merged`, `undone`, `conflicted with main` when its last merge stopped on a conflict, or `only a part merged` when it committed again after its merge. One that is [sent back](https://antctl.com/docs/guides/review-with-another-model.md) says `being fixed by <id>`, `fixed by <id>`, then `merged with <id>`, or that its fix stopped short or waits for an answer.
 
 Each row has two lines. The first starts with a state icon:
 
@@ -44,9 +46,9 @@ Each row has two lines. The first starts with a state icon:
 
 At the end of an ended row's first line you see how it ended, for instance `→ done` or `→ failed`.
 
-The second line is dim: the time span, why it failed if it did, what started it, and more.
+The second line is dim: the time span, why it failed if it did, what started it, and more. A task that only your cap on a model holds back reads `waits: capped by you`, with the command that lifts it.
 
-**The right side** shows the selected agent, step or run. For something that waits for you it says why, what is asked, and in which session to answer. An agent reads like a chat, while it works and after: what it says in full, and the tools it used between two messages as one line with their count:
+**The right side** shows the selected agent, step or run. For something that waits for you it says why, what is asked, and in which session to answer. For a job to decide it shows the command to go on with, ready to copy: `antctl merge <id>`, or `antctl task <id> retry`, `accept`, `fail` or `drop`. A question shows none: it is answered in the session. An agent reads like a chat, while it works and after: what it says in full, and the tools it used between two messages as one line with their count:
 
 ```
 The tests need a small change first.
@@ -69,17 +71,26 @@ A command step shows its command and what it prints while it runs. Press `enter`
 | `w`           | Go to the next thing that waits for you. A click on `N wait for you` too.  |
 | `t`           | Open or close every count of tool uses.                                    |
 | `s`           | Stop the agent, or the flow run, and everything under it. It asks first.   |
+| `m`           | Put a finished change in your folder, as `antctl merge` does. It asks first. |
+| `v`           | See what the job or the flow changed. `v` or `esc` goes back.              |
+| `o`           | Open a file the job made or changed in its usual program.                  |
+| `r`           | Try a job again that stopped short, with the same model. It asks first.    |
+| `d`           | Drop a job that stopped short or has not started. It asks first.           |
 | `pgup` `pgdn` | Page the tree. In the full-size view, scroll it.                           |
 | `[` `]`       | Scroll the right side. The mouse wheel works there too.                    |
 | `home` `end`  | The first and the last row (`g` and `G` do the same).                      |
-| `x`           | Hide the row and everything under it. Only the view changes.               |
+| `x`           | Hide the row and everything under it. What is open there still counts.     |
 | `X`           | Show or hide the hidden items.                                             |
 | `tab`         | Open Setup, and go back. A click on `[ Setup ]` opens it too.              |
 | `f`           | Open `Suggest flows` on Setup.                                             |
 | `?`           | Show the icons and keys. The arrows, page keys and the wheel scroll them.  |
 | `q`           | Close the UI. The work goes on.                                            |
 
+The keys `m`, `v`, `o`, `r` and `d` show in the key bar only when they work on the row you picked. What came of one shows on the right side. After a merge the row says how to undo it: `antctl undo <id>`. With several files, `o` lists them to pick from. A file that could run, such as a script or a program, is never opened: its folder is.
+
 In a narrow window the key bar at the bottom leaves some keys out; `?` lists them all. A click on a key in the bar does the same as pressing it, on Setup too.
+
+When hidden rows have something open, the button says so: `show 2 hidden, 1 waits for you, 1 to decide`.
 
 A click selects a row. A click on an arrow or a group row folds it. Older sessions show 10 at a time under a row `show 10 more`.
 
@@ -118,7 +129,7 @@ Setup is a second screen, for looking at what you have set up. Open it with `tab
 - **Runs by itself:** jobs that start on a schedule or on an event, the next one first. The group shows only when there is one.
 - **Agents:** the model with how much of its plan is used, what takes over when that plan is empty, where it works, its limits, how often it was used, its rules, what it can do, and the flows that use it.
 - **Flows:** every step in order, who does it, and where it can go back or end. Click a step to see what it is told, what it gets and gives, and what happens when it takes too long.
-- **Jobs:** how a job starts, its model, where it works and who it reports to.
+- **Standing jobs:** jobs that start by themselves or that you keep. Each shows how it starts, its model, where it works and who it reports to.
 - **Models and plans:** how much of each plan is used, and who uses which model.
 
 Agents and jobs that work only in other projects are behind `▸ N more in other projects` at the end of their group.
@@ -145,4 +156,4 @@ The UI also opens by itself, once, when an agent session starts work in a folder
 
 ---
 
-For antctl 0.15.0. This page: https://antctl.com/docs/the-ui/
+For antctl 0.16.0. This page: https://antctl.com/docs/the-ui/

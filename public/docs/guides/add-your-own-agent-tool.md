@@ -149,7 +149,9 @@ antctl task <task>
 ```
 
 ```
-  state: done, not checked
+done by quill/quill-mini
+changed   nothing
+nobody checked it
   ...
   report (run ...):
     STATUS: done
@@ -683,4 +685,4 @@ The other input: `parseDetect` gets `{ found: false }`, or `{ found: true, progr
 
 ---
 
-For antctl 0.15.0. This page: https://antctl.com/docs/guides/add-your-own-agent-tool/
+For antctl 0.16.0. This page: https://antctl.com/docs/guides/add-your-own-agent-tool/

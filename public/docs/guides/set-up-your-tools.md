@@ -79,4 +79,4 @@ The check runs a small job on the tool. For a tool that isn't in the list, or wh
 
 ---
 
-For antctl 0.15.0. This page: https://antctl.com/docs/guides/set-up-your-tools/
+For antctl 0.16.0. This page: https://antctl.com/docs/guides/set-up-your-tools/

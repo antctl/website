@@ -32,7 +32,7 @@ antctl is not a sandbox. The agents run as you, so they can read and change what
 
 **Still, don't rely on your agent tools' own settings to limit an agent.** It acts as you without asking, not every tool can take every part, and `own_setup` can leave them out. For a rule every agent should follow, use `antctl rule add everyone "<rule>"`, or `antctl rule add project:<name> "<rule>"` for one project. A rule is an instruction the agent reads, not a lock.
 
-A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/docs-0.15.0/SECURITY.md).
+A project's own `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` reaches every agent that works there. One in a folder above the project doesn't: the first job in the project names it and prints the command that makes it a rule. See [Security](https://github.com/antctl/antctl/blob/v0.16.0/SECURITY.md).
 
 ## Check the machine
 
@@ -84,6 +84,8 @@ antctl assign --bare --lane claude-code/haiku --check "npm test" --task "Add pri
 antctl wait <task>
 antctl assign --bare --lane claude-code/haiku --review built-in --task "Review what I haven't committed."
 ```
+
+`antctl wait` on the review prints its verdict, `approve` or `changes-requested`, with the findings, and exits 1 unless it approves.
 
 **To use only cheap models** from now on:
 
@@ -137,9 +139,9 @@ Your stored passwords are hidden in what it reads (they show as `[hidden: <name>
 
 ## Watching it
 
-- Open the UI with `antctl`. Pick an agent in the tree to follow what it says and does.
+- Open the UI with `antctl`. Pick an agent in the tree to follow what it says and does. When its job is done, `m` puts the change in your folder, `v` shows it and `o` opens its files.
 - `antctl status` lists what is running, what is done and what waits for you.
-- `antctl wait <id>` waits until the task is done or needs someone, then prints its result. It exits 0 when the task ended done.
+- `antctl wait <id>` waits until the task is done or needs someone, then prints its result. It exits 0 when the task ended done; for a review, when the reviewer approves.
 - `antctl diff <id>` shows what a task changed.
 
 ## Answering a question
@@ -196,4 +198,4 @@ antctl adds nothing to your agent tools. These stay behind, if you had them:
 
 ---
 
-For antctl 0.15.0. This page: https://antctl.com/docs/getting-started/
+For antctl 0.16.0. This page: https://antctl.com/docs/getting-started/

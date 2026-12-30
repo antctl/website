@@ -88,7 +88,7 @@
 </tr>
 <tr>
 <td><code>wait &lt;id&gt;</code></td>
-<td>Wait until a task, goal or flow run is done or needs someone.</td>
+<td>Wait until a task, goal or flow run is done or needs someone; several as <code>wait a,b,c</code>.</td>
 </tr>
 <tr>
 <td><code>goal</code></td>
@@ -118,11 +118,15 @@
 <td><code>watch</code></td>
 <td>Follow an agent live.</td>
 </tr>
+<tr>
+<td><code>second-opinion [id]</code></td>
+<td>Have <a href="/docs/guides/review-with-another-model/#for-one-job">another company&#39;s model review a job&#39;s change</a>; <code>--send</code> gives its findings back to the author.</td>
+</tr>
 </tbody></table>
-</div><p><code>assign</code> options include <code>--lane &lt;model&gt;</code> (for example <code>claude-code/haiku</code>), <code>--effort</code>, <code>--tools</code> (<code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code>, <code>full</code>), <code>--done-when</code>, <code>--check &quot;&lt;command&gt;&quot;</code>, <code>--waits-for</code> and <code>--worktree &lt;which&gt;</code>. By default a job works in the project&#39;s folder; <code>--worktree fresh</code> gives it a new copy to work in (also <code>own</code>, <code>mine</code> or <code>on:&lt;task&gt;</code>). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>). <code>--expect &lt;time&gt;</code> (<code>90s</code>, <code>10m</code>, <code>2h</code>) says how long the job should take, so you are told when it runs far longer. <code>--review built-in</code> has the tool&#39;s own reviewer look, only reading, at the work of the task <code>--reviews</code> names, else at what isn&#39;t committed in the project&#39;s folder; see <a href="/docs/guides/review-with-another-model/">Who reviews</a>.</p>
+</div><p><code>assign</code> options include <code>--lane &lt;model&gt;</code> (for example <code>claude-code/haiku</code>), <code>--effort</code>, <code>--tools</code> (<code>none</code>, <code>read</code>, <code>edit</code>, <code>shell</code>, <code>full</code>), <code>--done-when</code>, <code>--check &quot;&lt;command&gt;&quot;</code>, <code>--waits-for</code> and <code>--worktree &lt;which&gt;</code>. By default a job works in the project&#39;s folder; <code>--worktree fresh</code> gives it a new copy to work in (also <code>own</code>, <code>mine</code> or <code>on:&lt;task&gt;</code>). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see <a href="https://github.com/antctl/antctl/blob/v0.16.0/SECURITY.md" target="_blank" rel="noopener" aria-describedby="newtab">Security</a>). <code>--expect &lt;time&gt;</code> (<code>90s</code>, <code>10m</code>, <code>2h</code>) says how long the job should take, so you are told when it runs far longer. <code>--review built-in</code> has the tool&#39;s own reviewer look, only reading, at the work of the task <code>--reviews</code> names, else at what isn&#39;t committed in the project&#39;s folder; see <a href="/docs/guides/review-with-another-model/">Who reviews</a>. When the job&#39;s model is capped, <code>assign</code> says which model takes it, or that it waits. Once five or more finished jobs in the project used the same model, effort and tools, it also says what they took: <code>jobs like this used 12k to 30k tokens here</code>.</p>
 <p><code>--effort</code> is <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> or <code>max</code>. The nearest one named wins: the job&#39;s <code>--effort</code>, then the flow step&#39;s <code>effort</code>, then the agent&#39;s own (<code>antctl person set &lt;name&gt; --effort high</code>, <code>antctl process set &lt;name&gt; --effort high</code>), then <code>[runs] effort</code> in the settings, which is <code>medium</code>. A model that doesn&#39;t offer that level runs at the nearest one it has.</p>
 <h3 id="what-done-means"><a href="#what-done-means">What &quot;done&quot; means</a></h3>
-<p>An agent says it is done; antctl says what was checked. <code>task</code> and <code>wait</code> show it after &quot;done&quot;:</p>
+<p>An agent says it is done; antctl says what was checked. <code>task</code> and <code>wait</code> show it after &quot;done&quot; (see <a href="#when-a-job-ends">When a job ends</a>):</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -150,8 +154,127 @@
 </div><p>To have a job checked, give the command with it:</p>
 <div class="code"><pre tabindex="0"><code>antctl assign &quot;make total multiply each price by its count&quot; --check &quot;npm test&quot;</code></pre><button class="copy" type="button">Copy</button></div>
 <p>When the agent says done, antctl runs the command where the work was done. A command of several lines passes only when every line does, and names the first that fails. A failure goes back to the agent once, with the end of the output. If it fails again, the job waits for you: <code>antctl task &lt;id&gt; accept</code>, <code>retry</code> or <code>drop</code>. Jobs that wait for this one wait for the check too. <code>later</code> takes <code>--check</code> as well.</p>
-<p>A passed check isn&#39;t proof: the agent can edit what the command runs, its tests included. When a mistake is expensive, have <a href="/docs/guides/review-with-another-model/">another model review the work</a>. <code>antctl stats</code> counts how much of your finished work was checked.</p>
-<p>A process given a job with <code>assign</code> does it for whoever asked: the report goes to them. Without <code>--task</code> it does its usual job.</p>
+<p>antctl also tries the check once as the job starts, in a copy of the folder, so nothing waits and nothing of yours changes. When its command can&#39;t run at all, for example because of a typing mistake, <code>task</code> and the UI say so while the job runs, and you get a note in the inbox. It is not tried in a folder without git, in a very big project, or for longer than two minutes. <code>antctl task &lt;id&gt; --json</code> says which under <code>checkBefore</code>.</p>
+<p>A passed check isn&#39;t proof: the agent can edit what the command runs, its tests included. When a mistake is expensive, have <a href="/docs/guides/review-with-another-model/">another model review the work</a>: <code>antctl second-opinion &lt;task&gt;</code>. <code>antctl stats</code> counts how much of your finished work was checked.</p>
+<h3 id="when-a-job-ends"><a href="#when-a-job-ends">When a job ends</a></h3>
+<p><code>wait</code> and <code>task</code> start with the same few lines. The agent&#39;s own words come below, and the technical lines only with <code>task</code>.</p>
+<div class="code"><pre tabindex="0"><code>done by claude-code/haiku · 14k tokens
+changed   price.js, TODO.md
+checked   npm test passed
+yours?    not in your folder yet: antctl merge 1a2b3c4d</code></pre></div>
+<p>Once it is merged:</p>
+<div class="code"><pre tabindex="0"><code>yours?    merged into your folder
+undo      antctl undo 1a2b3c4d</code></pre></div>
+<ul>
+<li>When another model took over, the first line says which and why: <code class="long">done by &lt;model&gt;, because claude-code/sonnet is capped by you</code>.</li>
+<li><code>changed</code> lists the job&#39;s files. A file that changed while the job worked, but that neither its actions nor its report name, says <code>(maybe not by this job)</code>: it may be yours or another job&#39;s. A long list is cut short, with the command that shows all.</li>
+<li><code>nobody checked it</code> stands there when the job had no check. With a check, the line after it can say <code>it failed before the job</code> or <code class="long">it passed before the job too, so this proves little</code>.</li>
+<li><code>outside the project: &lt;path&gt;</code> names a file written outside the project. It comes from the agent&#39;s recorded actions, so a file that some shell commands wrote can be missed. Temporary folders and antctl&#39;s own folder don&#39;t count.</li>
+<li><code>undo</code> takes back what this job changed in your folder, by a merge or by working in the folder itself. It runs <code>merge --undo</code> or <code>history --run &lt;run&gt; --undo</code> for you. It takes back only what the job surely wrote. Before a merge there is none, as nothing of yours changed. A <code>--worktree copy</code> job joined into your folder has no undo, and the card says so.</li>
+</ul>
+<p>A job that reviews another (<code>--reviews</code>, <code>--review built-in</code>) also gives a verdict, <code>approve</code> or <code>changes-requested</code>, and each finding with its file, line and text, in place of the changed files. The review job itself stays <code>done</code>: it did its work. A review that asks for changes ends with <code class="long">send them back: antctl second-opinion &lt;task&gt; --send</code>, while that can be done.</p>
+<p>The card of a <a href="/docs/guides/review-with-another-model/#send-it-back">fix</a> says <code>fixes &lt;id&gt;</code>. The <code>yours?</code> line of the job it fixes, when that job worked in a copy, says <code>being fixed by &lt;fix&gt;</code>, then <code>fixed by &lt;fix&gt;: antctl merge &lt;fix&gt;</code>, then <code>merged with &lt;fix&gt;</code>, with <code>antctl merge &lt;fix&gt; --undo</code> to take it back. When the fix was stopped or asks something, the line says so and names the command to go on: <code>antctl task &lt;fix&gt; retry</code>, or <code>drop</code> to be free of it.</p>
+<p>When a job commits again after its merge, the line says <code class="long">only a part is in your folder: antctl merge &lt;id&gt;</code>. That merge brings in the rest, and <code>--undo</code> takes back both.</p>
+<h3 id="exit-codes-of-wait-and-merge"><a href="#exit-codes-of-wait-and-merge">Exit codes of <code>wait</code> and <code>merge</code></a></h3>
+<p><code>second-opinion</code> waits for its review: 0 on <code>approve</code>, 1 on <code>changes-requested</code> or with no verdict.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Exit</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>wait</code></td>
+<td>0</td>
+<td>The task or goal ended <code>done</code>. For a review: the verdict is <code>approve</code>.</td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td>1</td>
+<td>It ended another way, waits for you or the time ran out; a helper looks odd; only your cap holds it; a review asks for changes or gave no verdict that can be read.</td>
+</tr>
+<tr>
+<td><code>merge</code></td>
+<td>0</td>
+<td>Merged, or the work was in place already. Also while a pull request waits for its checks.</td>
+</tr>
+<tr>
+<td><code>merge</code></td>
+<td>1</td>
+<td>A conflict, or the merge is handed to you (for example unsaved edits of yours are in the way). Nothing was merged.</td>
+</tr>
+<tr>
+<td><code>merge</code></td>
+<td>3</td>
+<td>A rule refused it.</td>
+</tr>
+</tbody></table>
+</div><p><code>merge</code> prints the whole result before it ends with 1, with <code>--json</code> too. Waiting for the goal of a single review job gives the same exit code as waiting for the job.</p>
+<p><code>wait a,b,c</code> (or <code>wait a b c</code>) waits for several. Each result is printed in the order given, with a line between, and <code>--json</code> gives one array of them. It ends when each has ended or waits for someone, and exits 0 only when all ended done. <code>--timeout</code> counts for all of them together.</p>
+<p><code>wait --json</code> is short; <code>--full</code> gives everything. For a task, the short form has these besides the id, state, summary, outputs and tokens:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>by</code>, <code>insteadOf</code></td>
+<td>The model that did the job, and the one it took over from.</td>
+</tr>
+<tr>
+<td><code>changed</code></td>
+<td>The files, as <code>[{ &quot;path&quot;: …, &quot;maybe&quot;: … }]</code>; <code>maybe</code> marks one antctl isn&#39;t sure of.</td>
+</tr>
+<tr>
+<td><code>outside</code></td>
+<td>Files written outside the project.</td>
+</tr>
+<tr>
+<td><code>checked</code>, <code>merged</code></td>
+<td>What was checked, and whether its change is in your folder by a merge: its own, or its fix&#39;s.</td>
+</tr>
+<tr>
+<td><code>fixes</code></td>
+<td>The job this one fixes.</td>
+</tr>
+<tr>
+<td><code>fixedBy</code></td>
+<td>The newest job that fixes this one, as <code>{ &quot;task&quot;: …, &quot;done&quot;: …, &quot;merged&quot;: … }</code>; <code>&quot;undone&quot;: true</code> too when its merge was taken back.</td>
+</tr>
+<tr>
+<td><code>conflict</code></td>
+<td>Only when its last merge stopped on a conflict: with which branch, <code>main</code>, and in which <code>files</code>.</td>
+</tr>
+<tr>
+<td><code>noChangeFix</code></td>
+<td>The newest job that was to fix this one, when it ended with nothing changed; else <code>null</code>.</td>
+</tr>
+<tr>
+<td><code>sendBack</code></td>
+<td>The command that sends a review&#39;s findings back to the author, while that can be done.</td>
+</tr>
+<tr>
+<td><code>undo</code></td>
+<td>The command that takes it back.</td>
+</tr>
+<tr>
+<td><code>checkBefore</code></td>
+<td>What its check gave as the job started: <code>state</code> (<code>passed</code>, <code>failed</code>, <code>cant-run</code> or <code>skipped</code>) and <code>why</code>.</td>
+</tr>
+<tr>
+<td><code>verdict</code>, <code>findings</code></td>
+<td>A review&#39;s verdict (<code>null</code> when none can be read) and its findings, as <code>[{ &quot;file&quot;: …, &quot;line&quot;: …, &quot;text&quot;: … }]</code>.</td>
+</tr>
+<tr>
+<td><code>exit</code></td>
+<td>The same number <code>wait</code> ends with.</td>
+</tr>
+</tbody></table>
+</div><p>A process given a job with <code>assign</code> does it for whoever asked: the report goes to them. Without <code>--task</code> it does its usual job.</p>
 <p>For a held flow run, the answer is the step to go on at (a flow written as a script: <code>go</code>), or <code>end</code>. <code>answer</code> takes <code>--note &quot;&lt;text&gt;&quot;</code>: when a flow&#39;s step waits for you, the next step gets your note too, for example what to change.</p>
 <p>While a task runs, <code>task &lt;id&gt;</code> shows what its agent does now and did last. <code>watch &lt;task&gt; --last &lt;n&gt;</code> also lists what it did in the turn it is in, and the commands still running.</p>
 <h3 id="work-that-can-wait"><a href="#work-that-can-wait">Work that can wait</a></h3>
@@ -291,7 +414,7 @@ antctl off coder                        <i># ends it; the agent, its rules and i
 <td>Bring this session back.</td>
 </tr>
 </tbody></table>
-</div><p><code>antctl history --undo</code> leaves a file you edited after the job as it is and names it; <code>--over-my-edits</code> undoes it too, and your version stays in the history. If an agent works in that folder at that moment, the undo is done and says so.</p>
+</div><p><code>antctl history --undo</code> leaves a file you edited after the job as it is and names it; <code>--over-my-edits</code> undoes it too, and your version stays in the history. With <code>--run</code>, it also leaves a file that may be someone else&#39;s, and prints the command that undoes that one. If an agent works in that folder at that moment, the undo is done and says so.</p>
 <p>In a folder that was never set up and has past agent sessions, <code>guide</code>, <code>here</code> and the end of other commands ask your agent session to ask you about <code>sync</code>.</p>
 <h3 id="the-check-up"><a href="#the-check-up">The check-up</a></h3>
 <p>Your agents and flows are looked over when an agent tool offers a new model, and every 30 days. No model is called, and nothing changes without your yes. When there are suggestions, <code>antctl status</code> and <code>antctl here</code> say so in one line, and your session is told once.</p>
@@ -370,11 +493,15 @@ antctl checkup --answered    <i># your yes and no so far</i></code></pre></div>
 </thead>
 <tbody><tr>
 <td><code>diff</code></td>
-<td>Show what a task or run changed.</td>
+<td>Show what a task, a run or a whole flow run changed.</td>
 </tr>
 <tr>
 <td><code>merge</code></td>
 <td>Merge the commit a task handed in. <code>--undo</code> reverts a local merge.</td>
+</tr>
+<tr>
+<td><code>undo</code></td>
+<td>Take back what a job changed in your folder. Edits that are not the job&#39;s stay.</td>
 </tr>
 <tr>
 <td><code>worktree</code></td>
@@ -394,6 +521,8 @@ antctl checkup --answered    <i># your yes and no so far</i></code></pre></div>
 </tr>
 </tbody></table>
 </div><p>A job that needs its own copy of the project works in a git worktree: <code>--worktree fresh</code> starts from the main branch, <code>--worktree copy</code> from your folder as it is now, changes you have not committed included. <code>antctl merge</code> puts the work of such a <code>copy</code> into your folder, not on a branch. New worktrees go in antctl&#39;s own folder; <code class="long">antctl project set &lt;name&gt; --worktrees &lt;folder&gt;</code> puts them in <code>&lt;folder&gt;/&lt;name&gt;</code> instead, and <code>--worktrees default</code> goes back.</p>
+<p><code>antctl diff &lt;task&gt;</code> shows all the commits a task made, also after its copy was removed. <code>antctl diff &lt;flow run&gt;</code> shows all a flow run changed, new files included, and names the files it cannot show (see <a href="/docs/flows/#while-it-runs-and-after">While it runs, and after</a>).</p>
+<p>A <a href="/docs/guides/review-with-another-model/#merge-both">fix</a> in a copy holds the first job&#39;s change too: <code>antctl diff &lt;fix&gt;</code> shows both, and <code>antctl merge &lt;fix&gt;</code> brings in both. <code>antctl merge &lt;first&gt;</code> is then refused and names the newest fix.</p>
 <p>Nothing of yours or of an agent&#39;s is deleted or written over by itself. A merge leaves your files that git ignores (such as <code>.env</code>) as they are and names what it left out. A copy with unsaved work is kept, and so is one whose <code>.git</code> is gone, since nobody can tell what it holds: <code>antctl status</code> names it, and <code>antctl worktree remove &lt;folder&gt;</code> removes it when you say so. If a finished job&#39;s work can&#39;t be committed, it is tried once more, and then the job says <code>done, not saved</code>, why, and which folder holds the work. A git repository an agent made inside its copy has its files saved as normal files.</p>
 <h2 id="setup-and-limits"><a href="#setup-and-limits">Setup and limits</a></h2>
 <div class="table" tabindex="0"><table>
@@ -459,6 +588,7 @@ antctl checkup --answered    <i># your yes and no so far</i></code></pre></div>
 <h3 id="when-a-plan-is-used-up"><a href="#when-a-plan-is-used-up">When a plan is used up</a></h3>
 <p>With nothing named, the job goes on by itself with an equal model on another plan, also another company&#39;s: only tools you set up, never against a project&#39;s limit, and it is said each time. Equal means of the same level, never up or down. When no equal model is free, the job waits and says until when.</p>
 <p><code>antctl lane similar</code> shows the groups of equal models and whether each can be used now. <code>antctl lane similar mid add &lt;model&gt;</code>, <code>remove</code> and <code>reset</code> change a group; you can also write it in <code>antctl.toml</code> under <code>[similar]</code>, where <code>*</code> stands for a version: <code>codex/gpt-*-luna</code> is the newest Luna you have. <code>add</code> and <code>remove</code> take a <code>*</code> too, in quotes. A group you wrote stays as you wrote it, the others get new models by themselves. Groups of your own work too.</p>
+<p>A model you capped (<code>lane cap</code>) doesn&#39;t stop a job either: an equal one goes on. When none can, the task reads <code>waits: capped by you</code> with the command that lifts the cap, <code>antctl lane cap &lt;tool&gt; all</code>, and <code>wait</code> ends at once with exit code 1, since only you can change that. When another model is only out of quota, the job waits and both reasons are named.</p>
 <p>To have it otherwise, name what takes over: models in order, a group, or <code>&quot;none&quot;</code> (wait for its own plan). What you name is never broken. The nearest saying wins:</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -542,7 +672,7 @@ antctl checkup --answered    <i># your yes and no so far</i></code></pre></div>
 </tr>
 <tr>
 <td><code>stop [task]</code></td>
-<td>Stop a task and everything under it, or everything with <code>--all</code>.</td>
+<td>Stop a task and everything under it, or everything with <code>--all</code>. A job that never ran is dropped at once.</td>
 </tr>
 <tr>
 <td><code>resume</code></td>
@@ -575,7 +705,7 @@ antctl checkup --answered    <i># your yes and no so far</i></code></pre></div>
 </tr>
 <tr>
 <td><code>guide</code></td>
-<td>One page for agents: how to work with antctl, flows and fleets.</td>
+<td>One page for agents: how to work with antctl, flows and fleets. <code>guide jobs</code> is a short one, only for handing out jobs.</td>
 </tr>
 </tbody></table>
 </div><h3 id="ready-setups"><a href="#ready-setups">Ready setups</a></h3>
@@ -590,7 +720,7 @@ antctl fleet apply -f https://…/my-team.toml --dry-run   <i># shows one from a
 <p>A fleet from a link is shown first, starting with what can do harm: the commands it runs, agents that can do anything (also the ones that can by your default), steps that may spend money or ask for your own setup, what starts by itself, and the credentials and sites it asks for. Then comes everything its agents are told. Each line of the file&#39;s own text stands behind a <code>|</code>, and a character that can&#39;t be seen is shown as its code. With <code>--json</code>, <code>harm</code> and <code>told</code> hold the same. The preview ends with the command that applies exactly that file. If the file changed since, antctl refuses it. Links must be https, and a file is at most 256 KB.</p>
 <h2 id="used-by-agents"><a href="#used-by-agents">Used by agents</a></h2>
 <p><code>report</code>, <code>request</code>, <code>escalate</code> and <code>lesson</code> are for the agents antctl runs: they hand in a report, ask for a decision, pass a problem up, or write a lesson.</p>
-<footer><p>For antctl 0.15.0. <a href="/docs/commands.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/docs/commands.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.16.0. <a href="/docs/commands.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.16.0/docs/commands.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

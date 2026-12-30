@@ -160,22 +160,29 @@ antctl flow start fix-and-review --input &quot;Add a FRIEND5 code that takes 5% 
 <p>Flows are files. antctl comes with two examples: <code>summary</code>, and <code>until-done</code>, a <a href="/docs/flow-scripts/#round-by-round-until-it-is-done">script that goes round by round until a goal is reached</a>. Ready flows, with the models you have, come from <code>antctl setups</code>: see <a href="/docs/setups/">Ready setups</a>.</p>
 <div class="code"><pre tabindex="0"><code>antctl flow list                  <i># your flows, then the examples and how to copy each</i>
 antctl flow explain &lt;name&gt;        <i># the flow in words: who does what, in which order</i>
-antctl flow check &lt;name&gt;          <i># errors and warnings, with the line and how to fix it</i>
+antctl flow check &lt;name&gt;          <i># errors and warnings, with the line and how to fix it (-f &lt;file&gt; for one not saved)</i>
 antctl flow start &lt;name&gt;          <i># start a run (--dry-run shows what a start would do; --budget 2M limits a script's tokens)</i>
+antctl flow start -f &lt;file&gt;       <i># the same for a flow you have not saved, with --dry-run too</i>
 antctl flow runs                  <i># your flow runs, newest first</i>
-antctl flow show &lt;run&gt;            <i># each step's state, answer, cost and outputs</i>
+antctl flow show &lt;run&gt;            <i># each step's state, answer, cost and outputs, and who took over when another model did it</i>
 antctl wait &lt;run&gt;                 <i># wait until the run ends, a step waits for you or it is held</i>
 antctl answer &lt;run&gt; &lt;text&gt;        <i># answer a step that is for you; --note &quot;&lt;text&gt;&quot; tells the next step more</i>
-antctl flow output &lt;run&gt; [name]   <i># a run's latest output of that name</i>
+antctl flow output &lt;run&gt; [name]   <i># a run's latest output of that name; &lt;name&gt;@&lt;step&gt; for one step's, input for what it started with</i>
+antctl diff &lt;run&gt;                 <i># all the run changed, new files included</i>
 antctl flow change &lt;run&gt; -f &lt;file&gt; # give a script's run a repaired script; what is done is kept
+antctl flow output &lt;run&gt; --script --diff # what changed in that script since the run started
 antctl flow parts                 <i># flows and steps other work can take in</i>
 antctl flow stop &lt;run&gt;            <i># stop a run, and the flows that are parts of it</i>
 antctl flow schema                <i># a flow file's keys and what they mean</i></code></pre></div>
+<p>A flow with errors does not start: <code>flow start</code> shows the first three with their line and how to fix them. A model you do not have is an error, so you find out before a token is used. A person or a job that does not exist yet is only a warning, since you may still make it. <code>--force</code> starts the flow anyway. A flow that starts by its schedule goes on with a model that is missing, and you are told once.</p>
 <h2 id="while-it-runs-and-after"><a href="#while-it-runs-and-after">While it runs, and after</a></h2>
+<p>At a step that waits for you, <code>antctl wait</code> and the UI show what there is to judge: the texts the step gets, and <code>antctl diff &lt;run&gt;</code> for the changes. A long text is cut at 40 lines, with the command that prints all of it.</p>
+<p><code>antctl diff &lt;run&gt;</code> leaves out binary files, large files, those past the first 200 and files that were already changed before the run started, and names them. A file changed before the start is named only when the run is on record as having touched it. When a command of the run left no record, one line gives the count of the others, since it may have changed them; <code>--json</code> has their names in <code>before</code>. After the run has ended it compares with your folder as it is now, so your later edits show too. In a folder without git it shows what antctl recorded for the run&#39;s agents.</p>
 <p>Files a run leaves behind (long outputs and what its commands printed) are deleted 30 days after it ended. <code>flow_files_days</code> under <code>[disk]</code> in <code>antctl.toml</code> changes that.</p>
+<p>The plan of a <a href="/docs/flow-scripts/">flow script</a> can be changed while it runs. <code>flow show</code> and <code>wait</code> then say in one line which steps were added, dropped or reworded, a dropped review or check first, and a step that was done already does not count as dropped. <code>antctl flow output &lt;run&gt; --script --diff</code> shows the script you started with against the one it goes by now.</p>
 <p>A flow run shows in the UI under the session that started it, with one row per step. A step that waits for you shows as <code>waits for you</code>.</p>
 <p>Your agent session can also write a flow for you from a plain request. <code>antctl guide</code> gives agents the commands and examples for that.</p>
-<footer><p>For antctl 0.15.0. <a href="/docs/flows.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/docs/flows.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.16.0. <a href="/docs/flows.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.16.0/docs/flows.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

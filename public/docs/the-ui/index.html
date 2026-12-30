@@ -45,21 +45,22 @@
 <details class="here"><summary>On this page</summary><ul><li><a href="#what-it-shows">What it shows</a></li><li><a href="#keys">Keys</a></li><li><a href="#colors">Colors</a></li><li><a href="#suggest-flows">Suggest flows</a></li><li><a href="#copying-text">Copying text</a></li><li><a href="#setup">Setup</a></li><li><a href="#answering">Answering</a></li><li><a href="#sessions">Sessions</a></li></ul></details>
 <div class="code"><pre tabindex="0"><code>antctl</code></pre><button class="copy" type="button">Copy</button></div>
 <p>The antctl UI shows, in a terminal, what all your coding agents are doing: Claude Code, Codex, Antigravity CLI, OpenCode and <a href="/docs/guides/add-your-own-agent-tool/">any you added</a>, in one tree. <code>antctl</code> with no command opens it. <code>antctl ui [folder]</code> opens it for another folder. The UI works in any terminal. Open it in a terminal window of its own, such as a second PowerShell window, next to your agent session.</p>
-<p>The UI is for watching. It starts nothing. Closing it stops nothing, and opening it again shows everything as it is. The window must be at least 60 columns wide and 12 rows high.</p>
+<p>The UI is for watching, and for finishing what a job left: merge it, look at its change, open its files, try it again or drop it. You give jobs and answer questions in your session. Closing the UI stops nothing, and opening it again shows everything as it is. The window must be at least 60 columns wide and 12 rows high.</p>
 <p><img src="/assets/ui.png" alt="The antctl UI: a flow of five steps on the left, and on the right what the reviewer said"></p>
 <h2 id="what-it-shows"><a href="#what-it-shows">What it shows</a></h2>
 <p>The UI shows the work of one folder&#39;s project: the tree of agents, tasks and flow runs on the left, and the one you select on the right.</p>
-<p><strong>The header</strong> shows the folder, how many agent sessions are open, how many agents are working (and how many are queued), how many things wait for you, the tokens used, and the clock. It warns when the background helper is not running while something waits for it and, where there is room, names the command that starts it. The <code>[ Setup ]</code> button at its right end opens <a href="#setup">Setup</a>. In a narrow window the header shortens or leaves out the less needed words; the button, what waits for you and the warning stay.</p>
+<p><strong>The header</strong> shows the folder, how many agent sessions are open, how many agents are working (and how many are queued), how many things wait for you, how many finished changes are not in your folder yet (<code>1 to merge</code>), the tokens used, and the clock. It warns when the background helper is not running while something waits for it and, where there is room, names the command that starts it. The <code>[ Setup ]</code> button at its right end opens <a href="#setup">Setup</a>. In a narrow window the header shortens or leaves out the less needed words; the button, what waits for you and the warning stay.</p>
 <p>In a folder where nothing has run yet, the UI says how to begin and which of your agent tools are ready.</p>
 <p><strong>The tree</strong> starts with sessions: the agent sessions you work in. Work hangs under the session that started it. Work started from a terminal with no session shows under <code>started without a session</code>.</p>
 <p>Under each session the work is in groups, in this order:</p>
 <ul>
-<li><code>waits for you</code>: a live agent is waiting for an answer from you.</li>
+<li><code>waits for you</code>: questions a live agent asks you, and ended jobs that are yours to decide: stopped short, blocked or waiting for a review.</li>
 <li><code>working now</code>: what runs or is queued.</li>
 <li><code>on, nothing to do</code>: agents that <a href="/docs/commands/#agents-that-stay-on">stay on</a> and wait or sleep. Nothing runs for them. Select one to read its whole conversation.</li>
-<li><code>done</code>: everything that ended, failed and stopped included. Work that waits for your accept, retry or drop is marked <code>to decide</code>.</li>
+<li><code>done</code>: everything else that ended, failed and stopped included. Jobs you stopped yourself, or that an agent decides, are marked <code>to decide</code>.</li>
 </ul>
 <p>Flow runs show their steps, one row per step.</p>
+<p>A done job whose work is in a copy says so on its row: <code>not in your folder yet</code>, <code>merged</code>, <code>undone</code>, <code>conflicted with main</code> when its last merge stopped on a conflict, or <code>only a part merged</code> when it committed again after its merge. One that is <a href="/docs/guides/review-with-another-model/#send-it-back">sent back</a> says <code>being fixed by &lt;id&gt;</code>, <code>fixed by &lt;id&gt;</code>, then <code>merged with &lt;id&gt;</code>, or that its fix stopped short or waits for an answer.</p>
 <p>Each row has two lines. The first starts with a state icon:</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -102,8 +103,8 @@
 </tr>
 </tbody></table>
 </div><p>At the end of an ended row&#39;s first line you see how it ended, for instance <code>→ done</code> or <code>→ failed</code>.</p>
-<p>The second line is dim: the time span, why it failed if it did, what started it, and more.</p>
-<p><strong>The right side</strong> shows the selected agent, step or run. For something that waits for you it says why, what is asked, and in which session to answer. An agent reads like a chat, while it works and after: what it says in full, and the tools it used between two messages as one line with their count:</p>
+<p>The second line is dim: the time span, why it failed if it did, what started it, and more. A task that only your cap on a model holds back reads <code>waits: capped by you</code>, with the command that lifts it.</p>
+<p><strong>The right side</strong> shows the selected agent, step or run. For something that waits for you it says why, what is asked, and in which session to answer. For a job to decide it shows the command to go on with, ready to copy: <code>antctl merge &lt;id&gt;</code>, or <code>antctl task &lt;id&gt; retry</code>, <code>accept</code>, <code>fail</code> or <code>drop</code>. A question shows none: it is answered in the session. An agent reads like a chat, while it works and after: what it says in full, and the tools it used between two messages as one line with their count:</p>
 <div class="code"><pre tabindex="0"><code>The tests need a small change first.
 ▸ 25 tool uses · 1 failed
 Now the login page.
@@ -143,6 +144,26 @@ Now the login page.
 <td>Stop the agent, or the flow run, and everything under it. It asks first.</td>
 </tr>
 <tr>
+<td><code>m</code></td>
+<td>Put a finished change in your folder, as <code>antctl merge</code> does. It asks first.</td>
+</tr>
+<tr>
+<td><code>v</code></td>
+<td>See what the job or the flow changed. <code>v</code> or <code>esc</code> goes back.</td>
+</tr>
+<tr>
+<td><code>o</code></td>
+<td>Open a file the job made or changed in its usual program.</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>Try a job again that stopped short, with the same model. It asks first.</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>Drop a job that stopped short or has not started. It asks first.</td>
+</tr>
+<tr>
 <td><code>pgup</code> <code>pgdn</code></td>
 <td>Page the tree. In the full-size view, scroll it.</td>
 </tr>
@@ -156,7 +177,7 @@ Now the login page.
 </tr>
 <tr>
 <td><code>x</code></td>
-<td>Hide the row and everything under it. Only the view changes.</td>
+<td>Hide the row and everything under it. What is open there still counts.</td>
 </tr>
 <tr>
 <td><code>X</code></td>
@@ -179,7 +200,9 @@ Now the login page.
 <td>Close the UI. The work goes on.</td>
 </tr>
 </tbody></table>
-</div><p>In a narrow window the key bar at the bottom leaves some keys out; <code>?</code> lists them all. A click on a key in the bar does the same as pressing it, on Setup too.</p>
+</div><p>The keys <code>m</code>, <code>v</code>, <code>o</code>, <code>r</code> and <code>d</code> show in the key bar only when they work on the row you picked. What came of one shows on the right side. After a merge the row says how to undo it: <code>antctl undo &lt;id&gt;</code>. With several files, <code>o</code> lists them to pick from. A file that could run, such as a script or a program, is never opened: its folder is.</p>
+<p>In a narrow window the key bar at the bottom leaves some keys out; <code>?</code> lists them all. A click on a key in the bar does the same as pressing it, on Setup too.</p>
+<p>When hidden rows have something open, the button says so: <code>show 2 hidden, 1 waits for you, 1 to decide</code>.</p>
 <p>A click selects a row. A click on an arrow or a group row folds it. Older sessions show 10 at a time under a row <code>show 10 more</code>.</p>
 <h2 id="colors"><a href="#colors">Colors</a></h2>
 <p>The UI asks your terminal whether its background is light or dark and picks its colors to match; when the terminal doesn&#39;t answer, it uses the dark ones. To choose yourself, set <code>colors</code> under <code>[ui]</code> in <code>~/.antctl/colonies/main/antctl.toml</code> to <code>light</code> or <code>dark</code>. With <code>NO_COLOR</code> set it uses none.</p>
@@ -208,7 +231,7 @@ Now the login page.
 <li><strong>Runs by itself:</strong> jobs that start on a schedule or on an event, the next one first. The group shows only when there is one.</li>
 <li><strong>Agents:</strong> the model with how much of its plan is used, what takes over when that plan is empty, where it works, its limits, how often it was used, its rules, what it can do, and the flows that use it.</li>
 <li><strong>Flows:</strong> every step in order, who does it, and where it can go back or end. Click a step to see what it is told, what it gets and gives, and what happens when it takes too long.</li>
-<li><strong>Jobs:</strong> how a job starts, its model, where it works and who it reports to.</li>
+<li><strong>Standing jobs:</strong> jobs that start by themselves or that you keep. Each shows how it starts, its model, where it works and who it reports to.</li>
 <li><strong>Models and plans:</strong> how much of each plan is used, and who uses which model.</li>
 </ul>
 <p>Agents and jobs that work only in other projects are behind <code>▸ N more in other projects</code> at the end of their group.</p>
@@ -222,7 +245,7 @@ Now the login page.
 <h2 id="sessions"><a href="#sessions">Sessions</a></h2>
 <p><code>antctl here</code> lists what runs in a folder and what waits for each open session. <code>antctl leave</code> takes the current session out of antctl without closing it; its open questions go to another session. <code>antctl join</code> brings it back.</p>
 <p>The UI also opens by itself, once, when an agent session starts work in a folder and no UI is open for it: in a new PowerShell window on Windows, in Terminal on macOS, and in the desktop&#39;s terminal on Linux (skipped when none is found). To turn this off, set <code>ui_auto_open = false</code> in <code>~/.antctl/colonies/main/antctl.toml</code>.</p>
-<footer><p>For antctl 0.15.0. <a href="/docs/the-ui.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.15.0/docs/the-ui.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+<footer><p>For antctl 0.16.0. <a href="/docs/the-ui.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/v0.16.0/docs/the-ui.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
 </main>
 </div>
 <script src="/docs/docs.js"></script>

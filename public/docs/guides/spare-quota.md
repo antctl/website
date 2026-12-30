@@ -19,6 +19,8 @@ antctl lane cap all cheap
 antctl lane cap all all     # every model again
 ```
 
+A job whose own model is above the cap goes to an equal model that isn't. When there is none, it [waits until you lift the cap](https://antctl.com/docs/commands.md).
+
 In a [flow](https://antctl.com/docs/flows.md), give each step the model it needs: a strong one to plan, a cheap one to read a log, and none at all to run the tests.
 
 ### What it was worth on three small jobs
@@ -66,4 +68,4 @@ antctl stats --tokens      # tokens per model
 
 ---
 
-For antctl 0.15.0. This page: https://antctl.com/docs/guides/spare-quota/
+For antctl 0.16.0. This page: https://antctl.com/docs/guides/spare-quota/
