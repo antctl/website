@@ -64,7 +64,7 @@ async function screens() {
     const line = (id) => p.evaluate((id) => parseFloat(document.querySelector(id + ' .line span').style.width), id);
     await p.goto(url); await p.waitForTimeout(1500); const a = await line('#flow'); await p.waitForTimeout(900);
     const flow = await line('#flow') > a; await p.locator('#tunnels').scrollIntoViewIfNeeded(); const under = await moves('#tunnels svg > g:has(animateMotion)'), plays = await p.locator('#tunnels .now, #tunnels .done').count() > 0;
-    await p.locator('.trail').scrollIntoViewIfNeeded(); const over = await moves('.trail svg'); let rest = true; for (const id of ['#check', '#takeover', '#skill', '#setup']) { await p.locator(id + ' .windows').scrollIntoViewIfNeeded(); await p.waitForTimeout(1200); rest &&= (await line(id)) > 0; }
+    await p.locator('.trail').scrollIntoViewIfNeeded(); const over = await moves('.trail svg'); let rest = true; for (const id of ['#check', '#takeover', '#skill', '#can-use', '#setup']) { await p.locator(id + ' .windows').scrollIntoViewIfNeeded(); await p.waitForTimeout(1200); rest &&= (await line(id)) > 0; }
     const side = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     say(flow && rest && under && over && plays && side <= 0 && !wrong.length && hosts.size === 1, `${w} wide`, `recordings ${flow && rest}, ants ${under && over}, the run plays ${plays}, sideways ${side}, hosts ${[...hosts]}, errors ${wrong.join('; ') || 'none'}`);
   }));

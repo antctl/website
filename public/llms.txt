@@ -11,6 +11,7 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 - When a plan is used up, an equal model on another plan takes the job, unless you named the only model it may use.
 - Other agent tools: nine known ones (GitHub Copilot CLI, Factory Droid, Kimi Code, Pi, Mistral Vibe, Qwen Code, Grok Build, Goose, Gemini CLI) have a ready adapter, made from their docs and not tried by us; `antctl create tool --list` shows them, and https://antctl.com/works-with.md has the list. For any other, `antctl create tool <name>` writes an adapter to fill in, `antctl check --tool <name>` tests it step by step and says what to fix. An agent can do both by following the guide: https://antctl.com/docs/guides/add-your-own-agent-tool.md
 - Your own setup comes along: skills, tool servers, hooks and instructions you have in your agent tools work in agents too, and a skill made for one of the four built-in tools works with all of them. Online accounts only when you name them.
+- What an agent can use: a browser of antctl's own, a website you logged in to once (`antctl browser open <site>`, then `antctl grant <agent> site <site>`), a key from the system's credential store (`antctl credential set <name>`, then `antctl grant <agent> credential <name>`), web search, and a memory. They belong to the agent, so they come along when it moves to another built-in agent tool. Only the person stores keys and logs in, never an agent.
 - Limits: antctl is not a sandbox. Agents run as your user; a job's tool limits are applied as far as the agent tool allows.
 - Licence: Apache-2.0. An early release (0.x).
 
@@ -23,6 +24,7 @@ This is not Antrea's antctl, which is a tool for Kubernetes networks. The two ar
 - [Commands](https://antctl.com/docs/commands.md): every command
 - [The UI](https://antctl.com/docs/the-ui.md): the tree, an agent's side, the Setup screen, and the keys, which also merge, show, open, retry or drop a finished job
 - [Your own setup](https://antctl.com/docs/your-own-setup.md): what agents get of your skills, tool servers and hooks, and how to give less
+- [What an agent can use](https://antctl.com/docs/what-an-agent-can-use.md): a browser, website logins, keys, web search and a memory, and how to give and take them back
 - [Ready setups](https://antctl.com/docs/setups.md): flows and agents you can use as they are
 - [Security](https://raw.githubusercontent.com/antctl/antctl/main/SECURITY.md): what antctl does not protect against, and how to report a problem
 

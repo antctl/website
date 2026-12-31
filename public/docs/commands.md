@@ -29,7 +29,7 @@ These options work on every command:
 | `watch`                | Follow an agent live.                                               |
 | `second-opinion [id]`  | Have [another company's model review a job's change](https://antctl.com/docs/guides/review-with-another-model.md); `--send` gives its findings back to the author. |
 
-`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/v0.16.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md). When the job's model is capped, `assign` says which model takes it, or that it waits. Once five or more finished jobs in the project used the same model, effort and tools, it also says what they took: `jobs like this used 12k to 30k tokens here`.
+`assign` options include `--lane <model>` (for example `claude-code/haiku`), `--effort`, `--tools` (`none`, `read`, `edit`, `shell`, `full`), `--done-when`, `--check "<command>"`, `--waits-for` and `--worktree <which>`. By default a job works in the project's folder; `--worktree fresh` gives it a new copy to work in (also `own`, `mine` or `on:<task>`). A tool limit holds as far as the agent tool allows: antctl is not a sandbox (see [Security](https://github.com/antctl/antctl/blob/docs-0.16.0/SECURITY.md)). `--expect <time>` (`90s`, `10m`, `2h`) says how long the job should take, so you are told when it runs far longer. `--review built-in` has the tool's own reviewer look, only reading, at the work of the task `--reviews` names, else at what isn't committed in the project's folder; see [Who reviews](https://antctl.com/docs/guides/review-with-another-model.md). When the job's model is capped, `assign` says which model takes it, or that it waits. Once five or more finished jobs in the project used the same model, effort and tools, it also says what they took: `jobs like this used 12k to 30k tokens here`.
 
 `--effort` is `low`, `medium`, `high`, `xhigh` or `max`. The nearest one named wins: the job's `--effort`, then the flow step's `effort`, then the agent's own (`antctl person set <name> --effort high`, `antctl process set <name> --effort high`), then `[runs] effort` in the settings, which is `medium`. A model that doesn't offer that level runs at the nearest one it has.
 
@@ -270,7 +270,7 @@ Rules load whole at each start. Everything else an agent knows (knowledge, lesso
 | `worktree` | List the copies kept for unsaved work. `worktree remove` removes one. |
 | `project` | Add, change, remove, list or show projects.                        |
 | `helpers` | List the helpers (subagents) of every agent session in the folder. |
-| `browser` | antctl's browser profile: log in once, or finish a step by hand.   |
+| `browser` | antctl's browser profile: log in once, or finish a step by hand. See [What an agent can use](https://antctl.com/docs/what-an-agent-can-use.md). |
 
 A job that needs its own copy of the project works in a git worktree: `--worktree fresh` starts from the main branch, `--worktree copy` from your folder as it is now, changes you have not committed included. `antctl merge` puts the work of such a `copy` into your folder, not on a branch. New worktrees go in antctl's own folder; `antctl project set <name> --worktrees <folder>` puts them in `<folder>/<name>` instead, and `--worktrees default` goes back.
 
@@ -293,7 +293,7 @@ Nothing of yours or of an agent's is deleted or written over by itself. A merge 
 | `check --tool <name>`           | Check one tool's adapter step by step, with two short turns of its cheapest model. |
 | `lane flags`                    | Show or set a tool's "don't ask" flags. Only you can change them. |
 | `limit`                         | Set or remove a limit on a person, process or project.                                                            |
-| `grant`, `revoke`, `credential` | Give an agent a credential, a site or a person to run as; take it back; store a value in your OS credential store. |
+| `grant`, `revoke`, `credential` | Give an agent a credential, a site or a person to run as; take it back; store a value in your OS credential store. See [What an agent can use](https://antctl.com/docs/what-an-agent-can-use.md). |
 | `mods`                          | List modifications.                                                                                               |
 | `sync`                          | Learn from this folder's past work, or sync what is new; it can also propose a ready setup. See [Getting started](https://antctl.com/docs/getting-started.md). |
 

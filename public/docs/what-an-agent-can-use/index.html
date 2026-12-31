@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give a coding agent a browser, logins and keys - antctl</title>
+<meta name="description" content="Give an agent a browser, a website you are logged in to, a key, web search or a memory. They stay with the agent when you move it to another agent tool.">
+<link rel="canonical" href="https://antctl.com/docs/what-an-agent-can-use/">
+<link rel="alternate" type="text/markdown" href="/docs/what-an-agent-can-use.md">
+<meta property="og:title" content="Give a coding agent a browser, logins and keys - antctl">
+<meta property="og:description" content="Give an agent a browser, a website you are logged in to, a key, web search or a memory. They stay with the agent when you move it to another agent tool.">
+<meta property="og:image" content="https://antctl.com/assets/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The antctl UI: one request as a flow of five steps, done by Claude, GPT and Gemini">
+<meta property="og:site_name" content="antctl">
+<meta property="og:url" content="https://antctl.com/docs/what-an-agent-can-use/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15a36d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch.png">
+<link rel="stylesheet" href="/docs/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Give a coding agent a browser, logins and keys - antctl","description":"Give an agent a browser, a website you are logged in to, a key, web search or a memory. They stay with the agent when you move it to another agent tool.","url":"https://antctl.com/docs/what-an-agent-can-use/","dateModified":"2027-01-01","about":{"@id":"https://antctl.com/#antctl"},"author":{"@type":"Organization","name":"antctl","url":"https://antctl.com/"},"isPartOf":{"@id":"https://antctl.com/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antctl","item":"https://antctl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://antctl.com/docs/"},{"@type":"ListItem","position":3,"name":"What an agent can use","item":"https://antctl.com/docs/what-an-agent-can-use/"}]}]}
+</script>
+</head>
+<body>
+<span id="newtab" hidden>opens in a new tab</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="head" viewBox="50 70 430 392">
+    <g fill="currentColor">
+      <path d="M242 194C216 138 186 92 142 82 108 74 78 92 62 118 55 129 63 144 77 144 94 144 108 128 130 120 154 112 182 148 208 202Z"/>
+      <path d="M316 190C338 134 370 94 408 90 434 88 456 106 464 128 468 139 458 150 446 148 432 144 422 128 404 126 382 124 358 156 340 202Z"/>
+      <path fill-rule="evenodd" d="M254 174C334 174 396 212 412 268 424 312 412 362 386 408 376 426 364 440 352 446 345 449 340 443 343 436 356 408 360 384 348 370 338 358 320 362 306 374 292 386 288 412 298 442 301 450 294 456 286 454 246 446 192 424 146 388 94 346 74 294 86 246 98 198 168 174 254 174ZM268 317C256 340 220 345 187 328 155 311 139 278 152 255 164 232 200 227 233 244 265 261 281 294 268 317ZM394 286C394 314 376 336 354 336 332 336 314 314 314 286 314 258 332 236 354 236 376 236 394 258 394 286Z"/>
+    </g>
+  </symbol></svg>
+<a class="skip" href="#text">Skip to the text</a>
+<header><nav aria-label="Main"><a class="brand" href="/"><svg aria-hidden="true"><use href="#head"/></svg>antctl</a><a href="/docs/" aria-current="true">Docs</a><a href="https://www.npmjs.com/package/antctl" target="_blank" rel="noopener" aria-describedby="newtab">npm</a><a href="https://github.com/antctl/antctl" target="_blank" rel="noopener" aria-describedby="newtab">GitHub</a></nav></header>
+<div class="page">
+<nav class="side" aria-label="Docs"><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/flow-scripts/">Flows written as a script</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/your-own-setup/">Your own setup</a></li><li><a href="/docs/what-an-agent-can-use/" aria-current="page">What an agent can use</a><ul><li><a href="#a-browser">A browser</a></li><li><a href="#a-login-to-a-website">A login to a website</a></li><li><a href="#a-key">A key</a></li><li><a href="#web-search">Web search</a></li><li><a href="#a-memory">A memory</a></li><li><a href="#take-it-back">Take it back</a></li><li><a href="#good-to-know">Good to know</a></li></ul></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li><li><a href="/docs/guides/add-your-own-agent-tool/">Add your own agent tool</a></li></ul></nav>
+<main id="text">
+<details class="here menu"><summary>All docs and guides</summary><ul><li><a href="/docs/getting-started/">Getting started</a></li><li><a href="/docs/flows/">Flows</a></li><li><a href="/docs/flow-scripts/">Flows written as a script</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/setups/">Ready setups</a></li><li><a href="/docs/your-own-setup/">Your own setup</a></li><li><a href="/docs/what-an-agent-can-use/" aria-current="page">What an agent can use</a><ul><li><a href="#a-browser">A browser</a></li><li><a href="#a-login-to-a-website">A login to a website</a></li><li><a href="#a-key">A key</a></li><li><a href="#web-search">Web search</a></li><li><a href="#a-memory">A memory</a></li><li><a href="#take-it-back">Take it back</a></li><li><a href="#good-to-know">Good to know</a></li></ul></li><li><a href="/docs/the-ui/">The UI</a></li></ul><p>Guides</p><ul><li><a href="/docs/guides/set-up-from-your-past-work/">Flows from your past work</a></li><li><a href="/docs/guides/review-with-another-model/">Another model reviews it</a></li><li><a href="/docs/guides/codex-and-gemini-from-claude-code/">Codex and Gemini from Claude Code</a></li><li><a href="/docs/guides/parallel-agents/">Several agents at once</a></li><li><a href="/docs/guides/reusable-agents/">A reusable agent</a></li><li><a href="/docs/guides/nightly-agent/">An agent every night</a></li><li><a href="/docs/guides/spare-quota/">Cheap models and spare quota</a></li><li><a href="/docs/guides/set-up-your-tools/">Set up all four tools</a></li><li><a href="/docs/guides/add-your-own-agent-tool/">Add your own agent tool</a></li></ul></details>
+<h1>What an agent can use</h1>
+<details class="here"><summary>On this page</summary><ul><li><a href="#a-browser">A browser</a></li><li><a href="#a-login-to-a-website">A login to a website</a></li><li><a href="#a-key">A key</a></li><li><a href="#web-search">Web search</a></li><li><a href="#a-memory">A memory</a></li><li><a href="#take-it-back">Take it back</a></li><li><a href="#good-to-know">Good to know</a></li></ul></details>
+<p>An agent with a name can get more than a model and rules: a browser, a login to a website, a key, web search and a memory. You give these to the agent, not to its agent tool. When you move the agent from Claude Code to Codex, Antigravity or OpenCode, they come along.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Give it with</th>
+<th>What the agent can do then</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A browser</td>
+<td><code>--ability browser</code></td>
+<td>open pages, read them, click, type and download</td>
+</tr>
+<tr>
+<td>A login</td>
+<td><code>antctl grant &lt;agent&gt; site &lt;site&gt;</code></td>
+<td>use a website as you, where you logged in once</td>
+</tr>
+<tr>
+<td>A key</td>
+<td><code>antctl grant &lt;agent&gt; credential &lt;name&gt;</code></td>
+<td>use a key or token without seeing it in a file</td>
+</tr>
+<tr>
+<td>Web search</td>
+<td><code>--ability web-search</code></td>
+<td>search the web and read pages</td>
+</tr>
+<tr>
+<td>A memory</td>
+<td><code>--ability learning</code></td>
+<td>write down what it learned, for its next jobs</td>
+</tr>
+</tbody></table>
+</div><p>The commands below are for you. You can also ask your agent session to make the agent: &quot;Use antctl to make an agent that checks my status page in a browser.&quot; Storing a key and logging in stay with you: an agent can&#39;t do either.</p>
+<h2 id="a-browser"><a href="#a-browser">A browser</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl create person checker --lane claude-code/haiku --ability browser --about &quot;Checks web pages and says what is wrong.&quot;
+antctl assign checker --task &quot;Open https://example.com in your browser and say what the page is for.&quot; --done-when &quot;The summary says what the page is for.&quot;</code></pre></div>
+<p>Say &quot;in your browser&quot; in the job. Without it, a small model may fetch the page with a command instead, and that has no login.</p>
+<p>The browser runs hidden and is antctl&#39;s own, never the one you use yourself. An agent without a granted login starts with an empty one. The first use downloads it once.</p>
+<p><code>--ability browser --ability computer-use</code> also lets the agent click by what it sees on a screenshot, and save a page as PDF. This is for web pages only, not for other programs on your computer.</p>
+<h2 id="a-login-to-a-website"><a href="#a-login-to-a-website">A login to a website</a></h2>
+<p>Log in once, in a window that antctl opens:</p>
+<div class="code"><pre tabindex="0"><code>antctl browser open example.com</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Log in there and close the window. Then say which agent may use that login:</p>
+<div class="code"><pre tabindex="0"><code>antctl grant checker site example.com</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Each job works in its own copy of the browser, with only the logins its agent was granted. Here is a real run, on a made-up shop page that has no API and wants a login:</p>
+<div class="code"><pre tabindex="0"><code>antctl assign checker --task &quot;Open http://localhost:4180/ in your browser and tell me only what is wrong there.&quot; --done-when &quot;The summary names each service that is not OK, or says all is fine.&quot;</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="code"><pre tabindex="0"><code>SUMMARY: Opened http://localhost:4180/ (&quot;Shop status&quot;, logged in as demo). Nightly backup is FAILED: disk full (last run 02:10). Checkout and Emails are OK. No console errors.</code></pre></div>
+<p>Then the agent moved from Claude Code to Gemini, with <code>antctl handoff checker --lane &lt;model&gt;</code>. It was still logged in and gave the same answer:</p>
+<div class="code"><pre tabindex="0"><code>SUMMARY: Nightly backup is not OK (FAILED: disk full, last run 02:10).</code></pre></div>
+<ul>
+<li><strong>The site is its name only,</strong> such as <code>example.com</code>, not a full address. It covers its subdomains too.</li>
+<li><strong>When a login has run out,</strong> the agent asks you. <code>antctl browser open --task &lt;id&gt; &lt;site&gt;</code> opens that job&#39;s browser; log in, close it, and the job goes on.</li>
+<li><strong>Some sites forget you when the browser closes.</strong> Such a login isn&#39;t there for the next job.</li>
+<li><strong>The first time, the window can close after 30 seconds</strong> with <code>Timeout 30000ms exceeded</code>. Run the same command again: then it stays open. This is a fault of 0.16.0, fixed in the next version.</li>
+<li><strong>Check the site&#39;s terms</strong> before an agent uses it as you.</li>
+</ul>
+<h2 id="a-key"><a href="#a-key">A key</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl create person poster --lane claude-code/haiku --ability credentials --about &quot;Sends notes to the shop.&quot;
+antctl credential set shop-key --env SHOP_KEY
+antctl grant poster credential shop-key</code></pre></div>
+<p>The second command asks for the value and doesn&#39;t show it. It is kept in your system&#39;s credential store: Windows Credential Manager, the macOS Keychain or libsecret on Linux. The jobs of <code>poster</code> get it as the variable <code>SHOP_KEY</code>; other agents&#39; jobs don&#39;t. Without <code>--env</code> the variable has the key&#39;s own name.</p>
+<p>In a real run the agent sent a note to an address that wants a key, and the key was in none of the files antctl wrote:</p>
+<div class="code"><pre tabindex="0"><code>SUMMARY: Posted the note &quot;Stock count is done&quot; as JSON to http://localhost:4180/notes, sending the key from the SHOP_KEY environment variable in the x-shop-key header. The shop answered HTTP 201 with {&quot;saved&quot;:true,&quot;id&quot;:17}.</code></pre></div>
+<ul>
+<li><strong>antctl passes the key on; the agent uses it.</strong> antctl has no connection of its own to any service.</li>
+<li><strong>A step of a flow that is a command gets no key,</strong> only an agent does.</li>
+<li><strong>An agent that has a key can use it for anything the key allows.</strong> Make a key that can do little, and set a spending limit at the service.</li>
+</ul>
+<h2 id="web-search"><a href="#web-search">Web search</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl create person finder --lane claude-code/haiku --ability web-search --ability learning --about &quot;Looks things up.&quot;</code></pre><button class="copy" type="button">Copy</button></div>
+<p>It uses the search of its agent tool, and names the pages it relied on.</p>
+<h2 id="a-memory"><a href="#a-memory">A memory</a></h2>
+<p>Without <code>learning</code>, an agent remembers nothing between jobs. With it, the agent writes short lessons, and reads them in its next job. In a real run, <code>finder</code> was asked about Node.js release lines and wrote down that the Node.js website doesn&#39;t say which line is &quot;Active LTS&quot;, and that the release schedule on GitHub does. Asked again in a new job, it started from that schedule.</p>
+<p><code>antctl review</code> shows the lessons nobody has looked at yet, to keep, change or drop.</p>
+<h2 id="take-it-back"><a href="#take-it-back">Take it back</a></h2>
+<div class="code"><pre tabindex="0"><code>antctl revoke checker site example.com
+antctl revoke poster credential shop-key
+antctl status checker</code></pre></div>
+<p>The last one shows what an agent has. A job that is running with it is ended. <code>antctl person set &lt;name&gt; --ability &lt;ability&gt;</code> sets the abilities; it replaces the ones it has, so name all of them.</p>
+<h2 id="good-to-know"><a href="#good-to-know">Good to know</a></h2>
+<ul>
+<li>antctl is not a sandbox. Agents run as your user, so programs you are logged in to are open to them as well. A grant decides what antctl hands over.</li>
+<li>A web page can hold text that tries to give an agent orders. Agents are told not to follow it, but that is an instruction, not a lock. Give an agent that reads the web only the logins and keys its job needs.</li>
+<li>An agent tool you added yourself takes these only when its adapter says so: see <code>supports</code> in <a href="/docs/guides/add-your-own-agent-tool/#the-functions">Add your own agent tool</a>.</li>
+<li>Tool servers and skills you already have come along by themselves: <a href="/docs/your-own-setup/">Your own setup</a>.</li>
+</ul>
+<footer><p>For antctl 0.16.0. <a href="/docs/what-an-agent-can-use.md">This page as Markdown</a>. <a href="https://github.com/antctl/antctl/blob/docs-0.16.0/docs/what-an-agent-can-use.md" target="_blank" rel="noopener" aria-describedby="newtab">On GitHub</a>. Something wrong? <a href="https://github.com/antctl/antctl/issues" target="_blank" rel="noopener" aria-describedby="newtab">Tell us</a>.</p></footer>
+</main>
+</div>
+<script src="/docs/docs.js"></script>
+</body>
+</html>

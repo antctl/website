@@ -31,6 +31,13 @@ self.STORIES = {
     { rec: 'skill-ui', who: 'ui', narrow: RIGHT, from: 17.5, to: 28.3, speed: 3.4, say: 'Gemini reads the skill and does what it says.', step: 'Review' },
     { rec: 'skill-ui', who: 'ui', narrow: RIGHT, from: 32.4, to: 36.6, speed: 1.5, hold: 5, say: 'At most three findings, worst first, and “Not yet” at the end: the skill’s own rules.', step: 'Done' },
   ],
+  browser: [
+    { rec: 'browser-shell', who: 'you', from: 5.4, to: 9.8, speed: 1.4, rows: [0, 21], say: 'Make an agent with a browser.', step: 'Browser' },
+    { rec: 'browser-shell', who: 'you', from: 11.2, to: 14, speed: 1, hold: 0.8, rows: [0, 21], say: 'Let it use one website as you. You logged in there once.', step: 'Login' },
+    { rec: 'browser-shell', who: 'you', from: 15.4, to: 21.4, speed: 1.6, rows: [4, 25], say: 'Give it the job. The page has no API and wants a login.', step: 'Assign' },
+    { rec: 'browser-ui', who: 'ui', narrow: RIGHT, from: 24.4, to: 31.2, speed: 1.5, say: 'It opens the page in its own hidden browser, already logged in.', step: 'Read' },
+    { rec: 'browser-ui', who: 'ui', narrow: RIGHT, from: 36, to: 40, speed: 1.5, hold: 5, say: 'One thing is wrong: the nightly backup failed, the disk is full.', step: 'Done' },
+  ],
   setup: [
     { rec: 'setup-ui', who: 'ui', from: 2, to: 3.7, speed: 1, say: 'Press tab, and the UI shows how everything is set up.', step: 'Work' },
     { rec: 'setup-ui', who: 'ui', from: 4, narrow: PAGE, to: 11.9, speed: 1.3, say: 'Each agent: its model, who takes over when the plan is empty, its limits.', step: 'Agents' },
